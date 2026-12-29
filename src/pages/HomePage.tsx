@@ -157,7 +157,7 @@ const FEATURE_CARDS: Array<{
 export function HomePage({ onNavigate }: HomePageProps) {
   const stats = useReveal<HTMLDivElement>();
   const syllabus = useReveal<HTMLElement>();
-  const cards = useReveal<HTMLElement>();
+  const cards = useReveal<HTMLElement>(0.38);
   const cta = useReveal<HTMLElement>(0.35);
 
   return (
@@ -255,7 +255,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {/* 3. Syllabus / Sticky Woman Clicking Tablet + Scrolling Zig-Zag Steps */}
       <section
         ref={syllabus.ref}
-        className="relative z-20 -mt-[88px] rounded-b-[88px] bg-cream pt-[128px] pb-24 [overflow-x:clip] sm:-mt-[116px] sm:rounded-b-[116px] sm:pt-[160px] sm:pb-28"
+        className="relative z-20 -mt-[120px] rounded-b-[88px] bg-cream pt-[52px] pb-24 [overflow-x:clip] sm:-mt-[168px] sm:rounded-b-[116px] sm:pt-[64px] sm:pb-28"
       >
         <div className="mx-auto grid max-w-6xl items-start gap-14 px-5 sm:px-8 lg:grid-cols-[0.88fr_1.12fr] lg:gap-24">
           {/* Sticky animated woman: stays pinned in view while the steps scroll past */}
@@ -380,7 +380,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       <section
         id="features"
         ref={cards.ref}
-        className="band-gradient-reverse relative z-10 -mt-[88px] overflow-hidden rounded-b-[72px] px-5 pt-[152px] pb-0 sm:-mt-[116px] sm:rounded-b-[96px] sm:px-8 sm:pt-[192px]"
+        className="band-gradient-reverse relative z-10 -mt-[112px] overflow-hidden rounded-b-[72px] px-5 pt-[52px] pb-0 sm:-mt-[148px] sm:rounded-b-[96px] sm:px-8 sm:pt-[68px]"
       >
         <div className="relative mx-auto max-w-6xl">
           <div className="grid gap-7 md:grid-cols-3">
@@ -411,7 +411,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
                   <div
-                    style={{ transitionDelay: `${220 + i * 120}ms` }}
+                    style={{ transitionDelay: `${420 + i * 150}ms` }}
                     className={`card-art-up -mr-4 -mb-4 ${cards.visible ? "is-visible" : ""}`}
                   >
                     <img

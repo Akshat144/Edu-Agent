@@ -75,12 +75,12 @@ export function SplitPageLayout({
   return (
     <div
       className={`hero-gradient relative overflow-hidden pt-20 ${
-        below ? "min-h-screen pb-12" : "min-h-screen pb-6 lg:h-screen lg:pb-0"
+        below ? "min-h-screen pb-12 sm:pb-16" : "min-h-screen pb-10 lg:h-screen lg:pb-12"
       }`}
     >
       <HeroBackgroundArcs />
 
-      <div className="relative z-10 mx-auto grid min-h-[calc(100vh-5rem)] max-w-6xl items-end gap-8 px-5 sm:px-8 lg:h-[calc(100vh-5rem)] lg:grid-cols-[1.04fr_0.96fr]">
+      <div className="relative z-10 mx-auto grid min-h-[calc(100vh-8rem)] max-w-6xl items-end gap-8 px-5 sm:px-8 lg:h-[calc(100vh-8rem)] lg:grid-cols-[1.04fr_0.96fr]">
         {/* Left column: Eyebrow, Heading, Subtitle, White Form Card */}
         <div className="self-start pt-2 pb-4 lg:self-center lg:pt-0 lg:pb-8">
           <span className="font-condensed text-[12px] font-bold uppercase tracking-[0.14em] text-white/90">
