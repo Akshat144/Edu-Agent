@@ -176,7 +176,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
   return (
     <div className="bg-cream text-ink">
       {/* 1 + 2. Unified Hero + Numbers Section on ONE seamless gradient */}
-      <section className="hero-gradient relative overflow-hidden rounded-b-[56px] pt-24 pb-12 sm:pt-28 sm:pb-16">
+      <section className="hero-gradient relative z-30 overflow-hidden rounded-b-[88px] pt-24 pb-12 sm:rounded-b-[116px] sm:pt-28 sm:pb-16">
         <div className="relative mx-auto grid max-w-6xl items-end gap-8 px-5 sm:px-8 lg:grid-cols-[1.06fr_0.94fr]">
           <div className="self-start pt-4 pb-8 lg:pt-10 lg:pb-12">
             <h1 className="animate-drop delay-100 font-display text-[44px] font-normal leading-[1.12] tracking-[-0.01em] text-white sm:text-[54px] lg:text-[62px]">
@@ -222,7 +222,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             stats.visible ? "is-visible" : ""
           }`}
         >
-          <div className="rounded-[52px] bg-[#f8f0e8] px-6 py-12 shadow-[0_14px_40px_rgba(22,60,72,0.08)] sm:px-12 sm:py-16">
+          <div className="rounded-[64px] bg-[#f8f0e8] px-6 py-12 shadow-[0_14px_40px_rgba(22,60,72,0.08)] sm:rounded-[84px] sm:px-12 sm:py-16">
             <div className="grid gap-10 sm:grid-cols-3 sm:gap-0">
               {[
                 {
@@ -279,18 +279,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 3. Syllabus / Animated Woman Clicking Tablet + Zig-Zag Steps with Curved Dashed Arrows */}
+      {/* 3. Syllabus / Sticky Woman Clicking Tablet + Scrolling Zig-Zag Steps */}
       <section
         ref={syllabus.ref}
-        className="relative overflow-hidden bg-cream pt-16 pb-20 sm:pt-20 sm:pb-24"
+        className="relative z-20 -mt-[88px] rounded-b-[88px] bg-cream pt-[128px] pb-24 [overflow-x:clip] sm:-mt-[116px] sm:rounded-b-[116px] sm:pt-[160px] sm:pb-28"
       >
-        <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[0.88fr_1.12fr] lg:gap-24">
-          {/* Animated woman: table-aligned so hand raises & clicks + graph draws with 0px jump! */}
-          <div
-            className={`reveal-up relative flex justify-center lg:justify-start ${
-              syllabus.visible ? "is-visible" : ""
-            }`}
-          >
+        <div className="mx-auto grid max-w-6xl items-start gap-14 px-5 sm:px-8 lg:grid-cols-[0.88fr_1.12fr] lg:gap-24">
+          {/* Sticky animated woman: stays pinned in view while the steps scroll past */}
+          <div className="relative flex justify-center lg:sticky lg:top-28 lg:justify-start lg:self-start">
             <div className="relative w-full max-w-[460px]">
               <img
                 src="/assets/syllabus-woman-up.png"
@@ -396,11 +392,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 4. Tall Feature Cards flush to bottom border */}
+      {/* 4. Tall Feature Cards uncovering from behind the rounded Syllabus sheet */}
       <section
         id="features"
         ref={cards.ref}
-        className="band-gradient-reverse relative overflow-hidden rounded-b-[48px] px-5 pt-20 pb-0 sm:px-8 sm:pt-24"
+        className="band-gradient-reverse relative z-10 -mt-[88px] overflow-hidden rounded-b-[72px] px-5 pt-[152px] pb-0 sm:-mt-[116px] sm:rounded-b-[96px] sm:px-8 sm:pt-[192px]"
       >
         <div className="relative mx-auto max-w-6xl">
           <div className="grid gap-7 md:grid-cols-3">
@@ -442,10 +438,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 5. Closing Brand Band */}
+      {/* 5. Closing Brand Band uncovering from behind the rounded Feature Cards sheet */}
       <section
         ref={cta.ref}
-        className="hero-gradient relative mt-24 overflow-hidden px-5 pt-0 pb-0 sm:mt-32 sm:px-10"
+        className="hero-gradient relative z-0 -mt-[72px] overflow-hidden px-5 pt-[132px] pb-0 sm:-mt-[96px] sm:px-10 sm:pt-[172px]"
       >
         <div className="relative mx-auto grid max-w-6xl items-end gap-10 lg:grid-cols-[1.05fr_0.95fr]">
           <div
