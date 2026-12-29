@@ -200,8 +200,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
   const stats = useReveal<HTMLDivElement>();
   const cta = useReveal<HTMLElement>(0.2);
 
-  const syllabusUncover = useUncoverProgress<HTMLElement>(1.0, -0.45);
-  const cardsUncover = useUncoverProgress<HTMLElement>(1.05, -0.2);
+  const syllabusUncover = useUncoverProgress<HTMLDivElement>(1.0, -0.45);
+  const cardsUncover = useUncoverProgress<HTMLDivElement>(1.05, -0.2);
   const ctaUncover = useUncoverProgress<HTMLElement>(1.05, 0.3);
 
   const setCtaRef = (node: HTMLElement | null) => {
@@ -210,7 +210,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
   };
 
   const womanOffset = Math.round((1 - syllabusUncover.progress) * -360);
-  const syllabusTextOffset = Math.round((1 - syllabusUncover.progress) * -760);
+  const syllabusTextOffset = Math.round((1 - syllabusUncover.progress) * -2000);
   const cardsOffset = Math.round((1 - cardsUncover.progress) * -320);
   const ctaOffset = Math.round((1 - ctaUncover.progress) * -380);
 
@@ -307,35 +307,36 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* 3. Syllabus / Sticky Woman Clicking Tablet + Scrolling Zig-Zag Steps */}
-      <section
+      <div
         ref={syllabusUncover.ref}
-        className="relative z-20 -mt-[88px] rounded-b-[88px] bg-cream pt-[128px] pb-24 [overflow-x:clip] sm:-mt-[116px] sm:rounded-b-[116px] sm:pt-[168px] sm:pb-28"
+        className="relative z-20 -mt-[88px] sm:-mt-[116px]"
       >
-        <div className="mx-auto grid max-w-6xl items-start gap-12 px-5 sm:px-8 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12">
-          {/* Sticky animated woman: starts deeper behind the upper sheet and uncovers downward on scroll */}
-          <div className="relative flex justify-center lg:sticky lg:top-24 lg:justify-start lg:self-start">
-            <div
-              style={{ transform: `translateY(${womanOffset}px)` }}
-              className="relative w-full max-w-[660px] transition-transform duration-[2000ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform lg:max-w-[700px]"
-            >
-              <img
-                src="/assets/syllabus-woman-up.png"
-                alt="Learner raising hand toward tablet"
-                className="woman-frame-a block w-full select-none object-contain"
-              />
-              <img
-                src="/assets/syllabus-woman-click.png"
-                alt=""
-                aria-hidden="true"
-                className="woman-frame-b absolute inset-0 block w-full select-none object-contain"
-              />
+        <section
+          style={{ transform: `translateY(${womanOffset}px)` }}
+          className="rounded-b-[88px] bg-cream pt-[128px] pb-24 transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform [overflow-x:clip] sm:rounded-b-[116px] sm:pt-[168px] sm:pb-28"
+        >
+          <div className="mx-auto grid max-w-6xl items-start gap-12 px-5 sm:px-8 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12">
+            {/* Sticky animated woman: moves together with the Syllabus card */}
+            <div className="relative flex justify-center lg:sticky lg:top-24 lg:justify-start lg:self-start">
+              <div className="relative w-full max-w-[660px] lg:max-w-[700px]">
+                <img
+                  src="/assets/syllabus-woman-up.png"
+                  alt="Learner raising hand toward tablet"
+                  className="woman-frame-a block w-full select-none object-contain"
+                />
+                <img
+                  src="/assets/syllabus-woman-click.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="woman-frame-b absolute inset-0 block w-full select-none object-contain"
+                />
+              </div>
             </div>
-          </div>
 
-          <div
-            style={{ transform: `translateY(${syllabusTextOffset}px)` }}
-            className="transition-transform duration-[2000ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform"
-          >
+            <div
+              style={{ transform: `translateY(${syllabusTextOffset}px)` }}
+              className="transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform"
+            >
             <h2 className="mb-10 font-display text-[38px] font-normal tracking-[-0.01em] text-ink sm:text-[48px]">
               How EduAgent works
             </h2>
@@ -424,66 +425,70 @@ export function HomePage({ onNavigate }: HomePageProps) {
               ))}
             </div>
           </div>
-        </div>
-      </section>
+          </div>
+        </section>
+      </div>
 
       {/* 4. Tall Feature Cards uncovering from behind the rounded Syllabus sheet */}
-      <section
+      <div
         id="features"
         ref={cardsUncover.ref}
-        className="band-gradient-reverse relative z-10 -mt-[88px] overflow-hidden rounded-b-[72px] px-5 pt-[128px] pb-0 sm:-mt-[116px] sm:rounded-b-[96px] sm:px-8 sm:pt-[156px]"
+        className="relative z-10 -mt-[88px] sm:-mt-[116px]"
       >
-        <div
+        <section
           style={{ transform: `translateY(${cardsOffset}px)` }}
-          className="relative mx-auto max-w-6xl transition-transform duration-[2000ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform"
+          className="band-gradient-reverse overflow-hidden rounded-b-[72px] px-5 pt-[128px] pb-0 transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform sm:rounded-b-[96px] sm:px-8 sm:pt-[156px]"
         >
-          <div className="grid gap-7 md:grid-cols-3">
-            {FEATURE_CARDS.map((card) => (
-              <button
-                key={card.id}
-                onClick={() => onNavigate(card.id)}
-                className="feature-card-fill group relative flex min-h-[480px] flex-col justify-between rounded-t-[24px] rounded-b-none p-8 text-left shadow-[0_14px_38px_rgba(22,60,72,0.12)]"
-              >
-                <div className="relative z-10">
-                  <span className="font-condensed text-[15px] font-semibold uppercase tracking-[0.08em] text-secondary">
-                    {card.tag}
-                  </span>
-                  <h3 className="mt-3 text-[24px] font-semibold leading-snug text-ink">
-                    {card.title}
-                  </h3>
-                  <p className="mt-4 text-[14px] leading-relaxed text-secondary">
-                    {card.description}
-                  </p>
-                </div>
-
-                <div className="relative z-10 mt-12 flex items-end justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 font-condensed text-[16px] font-bold uppercase tracking-[0.08em] text-teal">
-                    Read more
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </span>
-                  <div className="-mr-4 -mb-4">
-                    <img
-                      src={card.art}
-                      alt={card.artAlt}
-                      className="pointer-events-none w-36 select-none object-contain transition-transform duration-300 group-hover:scale-105"
-                    />
+          <div className="relative mx-auto max-w-6xl">
+            <div className="grid gap-7 md:grid-cols-3">
+              {FEATURE_CARDS.map((card) => (
+                <button
+                  key={card.id}
+                  onClick={() => onNavigate(card.id)}
+                  className="feature-card-fill group relative flex min-h-[480px] flex-col justify-between rounded-t-[24px] rounded-b-none p-8 text-left shadow-[0_14px_38px_rgba(22,60,72,0.12)]"
+                >
+                  <div className="relative z-10">
+                    <span className="font-condensed text-[15px] font-semibold uppercase tracking-[0.08em] text-secondary">
+                      {card.tag}
+                    </span>
+                    <h3 className="mt-3 text-[24px] font-semibold leading-snug text-ink">
+                      {card.title}
+                    </h3>
+                    <p className="mt-4 text-[14px] leading-relaxed text-secondary">
+                      {card.description}
+                    </p>
                   </div>
-                </div>
-              </button>
-            ))}
+
+                  <div className="relative z-10 mt-12 flex items-end justify-between gap-2">
+                    <span className="inline-flex items-center gap-2 font-condensed text-[16px] font-bold uppercase tracking-[0.08em] text-teal">
+                      Read more
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                    <div className="-mr-4 -mb-4">
+                      <img
+                        src={card.art}
+                        alt={card.artAlt}
+                        className="pointer-events-none w-36 select-none object-contain transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                  </div>
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       {/* 5. Closing Brand Band uncovering from behind the rounded Feature Cards sheet */}
-      <section
+      <div
         ref={setCtaRef}
-        className="hero-gradient relative z-0 -mt-[72px] overflow-hidden px-5 pt-[132px] pb-0 sm:-mt-[96px] sm:px-10 sm:pt-[172px]"
+        className="relative z-0 -mt-[72px] sm:-mt-[96px]"
       >
-        <div
+        <section
           style={{ transform: `translateY(${ctaOffset}px)` }}
-          className="relative mx-auto grid max-w-6xl items-end gap-10 transition-transform duration-[2500ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform lg:grid-cols-[1.05fr_0.95fr]"
+          className="hero-gradient overflow-hidden px-5 pt-[132px] pb-0 transition-transform duration-[2500ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform sm:px-10 sm:pt-[172px]"
         >
+          <div className="relative mx-auto grid max-w-6xl items-end gap-10 lg:grid-cols-[1.05fr_0.95fr]">
           <div
             className={`reveal-up flex flex-col items-start gap-6 py-16 sm:py-20 ${
               cta.visible ? "is-visible" : ""
@@ -575,7 +580,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </div>
           </div>
         </div>
-      </section>
+        </section>
+      </div>
     </div>
   );
 }
