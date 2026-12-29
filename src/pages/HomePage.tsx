@@ -1,15 +1,77 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import {
-  CardMiniArt,
-  HeroIllustration,
-  SyllabusIllustration,
-} from "../components/Illustrations";
 import { BrandMark } from "../components/Navbar";
 import type { PageId } from "../types";
 
 interface HomePageProps {
   onNavigate: (page: PageId, initialTopic?: string) => void;
+}
+
+function useReveal<T extends HTMLElement>() {
+  const ref = useRef<T | null>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.unobserve(el);
+        }
+      },
+      { threshold: 0.16 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return { ref, visible };
+}
+
+function CountNumber({
+  target,
+  prefix = ".",
+  suffix = "",
+  pad = 2,
+  active,
+}: {
+  target: number;
+  prefix?: string;
+  suffix?: string;
+  pad?: number;
+  active: boolean;
+}) {
+  const [val, setVal] = useState(0);
+
+  useEffect(() => {
+    if (!active) return;
+    let start: number | null = null;
+    const duration = 900;
+    let raf = 0;
+
+    const tick = (ts: number) => {
+      if (start === null) start = ts;
+      const progress = Math.min((ts - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setVal(Math.round(eased * target));
+      if (progress < 1) {
+        raf = requestAnimationFrame(tick);
+      }
+    };
+
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [active, target]);
+
+  return (
+    <span>
+      {prefix}
+      {String(val).padStart(pad, "0")}
+      {suffix}
+    </span>
+  );
 }
 
 const STEPS: Array<{
@@ -52,41 +114,48 @@ const FEATURE_CARDS: Array<{
   id: PageId;
   tag: string;
   title: string;
-  description: string;
-  variant: "research" | "technical" | "hr" | "resume";
+  art: string;
+  artAlt: string;
 }> = [
   {
     id: "research",
     tag: "RESEARCH",
-    title: "Structured study guides on any topic",
-    description: "Deep explanations broken into clear headers and takeaways.",
-    variant: "research",
+    title: "Structured study guides on any topic in seconds",
+    art: "/assets/card-clock.png",
+    artAlt: "Clock illustration",
   },
   {
     id: "technical",
     tag: "TECHNICAL",
-    title: "Coding interviews with live evaluation",
-    description: "Role-specific problems, countdown timer, and complexity review.",
-    variant: "technical",
+    title: "Timed coding rounds with instant evaluation",
+    art: "/assets/card-window.png",
+    artAlt: "Code interface illustration",
   },
   {
     id: "hr",
-    tag: "HR INTERVIEW",
-    title: "Realistic behavioral mock sessions",
-    description: "Multi-turn interviewer chat ending with actionable feedback.",
-    variant: "hr",
+    tag: "HR & RESUME",
+    title: "Mock behavioral chats & ATS-ready PDF resumes",
+    art: "/assets/card-pie.png",
+    artAlt: "Analytics chart illustration",
   },
-  {
-    id: "resume",
-    tag: "RESUME BUILDER",
-    title: "Classic single-page ATS PDF resumes",
-    description: "Live A4 preview with optional AI polish for your target role.",
-    variant: "resume",
-  },
+];
+
+const MOSAIC_CIRCLES = [
+  { left: "4%", top: "14%", size: 42, opacity: 0.16 },
+  { left: "14%", top: "68%", size: 68, opacity: 0.12 },
+  { left: "28%", top: "10%", size: 28, opacity: 0.2 },
+  { left: "44%", top: "78%", size: 52, opacity: 0.14 },
+  { left: "62%", top: "16%", size: 36, opacity: 0.16 },
+  { left: "78%", top: "64%", size: 84, opacity: 0.11 },
+  { left: "90%", top: "18%", size: 46, opacity: 0.18 },
 ];
 
 export function HomePage({ onNavigate }: HomePageProps) {
   const [quickTopic, setQuickTopic] = useState("");
+  const stats = useReveal<HTMLElement>();
+  const syllabus = useReveal<HTMLElement>();
+  const cards = useReveal<HTMLElement>();
+  const cta = useReveal<HTMLElement>();
 
   function handleQuickStart(e: React.FormEvent) {
     e.preventDefault();
@@ -95,251 +164,356 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
   return (
     <div className="bg-cream text-ink">
-      {/* 1. Hero Section (Teal → Peach gradient with curved bottom) */}
-      <section className="hero-gradient relative overflow-hidden pt-10 pb-24 sm:pt-14 sm:pb-32">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.05fr_0.95fr]">
+      {/* 1. Hero Section (transparent Navbar floats directly inside) */}
+      <section className="hero-gradient relative overflow-hidden pt-32 pb-16 sm:pt-36 sm:pb-24">
+        {/* Subtle cream mosaic circles */}
+        {MOSAIC_CIRCLES.slice(0, 4).map((c, i) => (
+          <span
+            key={i}
+            className="mosaic-circle bg-cream"
+            style={{
+              left: c.left,
+              top: c.top,
+              width: c.size,
+              height: c.size,
+              opacity: c.opacity,
+            }}
+          />
+        ))}
+
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[0.95fr_1.05fr]">
           <div>
-            <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[56px]">
-              Your next career move starts here
+            <h1 className="animate-drop delay-100 text-[44px] font-medium leading-[1.08] tracking-[-0.02em] text-white sm:text-[58px] lg:text-[66px]">
+              Your next big idea starts here
             </h1>
-            <p className="mt-5 max-w-md text-[15px] leading-relaxed text-white/90 sm:text-base">
-              One focused platform to research concepts, practice technical and
-              HR interviews, and build clean ATS resumes.
+            <p className="animate-drop delay-200 mt-5 max-w-md text-[17px] leading-relaxed text-white/95 sm:text-[19px]">
+              The ideal workspace to research topics, crack interviews, and
+              build clean ATS resumes.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="animate-drop delay-300 mt-9 flex flex-wrap items-center gap-4">
               <a
                 href="#features"
-                className="btn-peach inline-flex items-center px-8 py-3.5 text-xs uppercase"
+                className="btn-peach inline-flex items-center px-11 py-4 text-[16px] uppercase"
               >
-                Explore tools
+                <span>Start for free</span>
               </a>
               <button
-                onClick={() => onNavigate("technical")}
-                className="rounded-full border border-white/40 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition-colors hover:bg-white/10"
+                onClick={() => onNavigate("resume")}
+                className="rounded-full border border-white/50 px-8 py-4 font-condensed text-[15px] font-bold uppercase tracking-[0.09em] text-white transition-colors hover:bg-white/15"
               >
-                Start interview
+                Resume builder
               </button>
             </div>
           </div>
 
-          <div className="flex justify-center lg:justify-end">
-            <HeroIllustration />
+          <div className="relative flex items-end justify-center lg:justify-end">
+            {/* Actual flying paper plane copied from video */}
+            <img
+              src="/assets/paper-plane.png"
+              alt=""
+              className="animate-plane pointer-events-none absolute -top-2 right-0 z-10 w-24 select-none sm:w-28"
+            />
+            {/* Actual hero illustration copied from video */}
+            <img
+              src="/assets/hero-man.png"
+              alt="Student working on a laptop"
+              className="animate-drop delay-200 relative z-0 w-full max-w-[460px] select-none object-contain"
+            />
           </div>
         </div>
+      </section>
 
-        {/* Soft cream wave cut */}
-        <svg
-          viewBox="0 0 1440 90"
-          className="pointer-events-none absolute -bottom-1 left-0 w-full"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M0,42 C320,104 980,0 1440,56 L1440,90 L0,90 Z"
-            fill="#fdf5ef"
+      {/* 2. Gradient-backed Numbers Card with cream mosaic random circles */}
+      <section
+        ref={stats.ref}
+        className="band-gradient relative overflow-hidden px-5 pt-8 pb-16 sm:px-8 sm:pt-10 sm:pb-20"
+      >
+        {/* Cream mosaic random circles in gradient background */}
+        {MOSAIC_CIRCLES.map((c, i) => (
+          <span
+            key={i}
+            className="mosaic-circle bg-cream"
+            style={{
+              left: c.left,
+              top: c.top,
+              width: c.size,
+              height: c.size,
+              opacity: c.opacity * 1.35,
+            }}
           />
-        </svg>
-      </section>
+        ))}
 
-      {/* 2. Stats / Highlights Strip */}
-      <section className="mx-auto max-w-5xl px-5 py-12 sm:px-8 sm:py-16">
-        <div className="grid gap-8 sm:grid-cols-3 sm:gap-0">
-          {[
-            {
-              value: ".04",
-              text: "Specialized tools covering research, coding rounds, HR prep, and resume building.",
-            },
-            {
-              value: ".05+",
-              text: "Programming languages supported for instant technical code evaluation.",
-            },
-            {
-              value: ".01",
-              text: "Clean single-page ATS navy serif resume format ready for PDF export.",
-            },
-          ].map((item, idx) => (
-            <div
-              key={item.value}
-              className={`px-6 text-center ${
-                idx < 2 ? "sm:border-r sm:border-dashed sm:border-line-strong" : ""
-              }`}
-            >
-              <div className="relative inline-block text-4xl font-extrabold tracking-tight text-ink sm:text-[42px]">
-                {item.value}
-                <span
-                  className="absolute -right-4 top-0 h-3 w-3 rounded-full border-2 border-ink/70"
-                  aria-hidden="true"
-                />
-              </div>
-              <p className="mx-auto mt-3 max-w-[230px] text-xs leading-relaxed text-secondary">
-                {item.text}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 3. How It Works / Numbered Learning Path */}
-      <section id="workflow" className="relative mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-        <div className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
-          <div>
-            <h2 className="mb-8 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-              How EduAgent works
-            </h2>
-            <SyllabusIllustration />
-          </div>
-
-          <div className="space-y-6">
-            {STEPS.map((step) => (
-              <button
-                key={step.num}
-                onClick={() => onNavigate(step.page)}
-                className="group flex w-full items-start gap-4 rounded-2xl p-3 text-left transition-colors hover:bg-white/80"
+        <div
+          className={`reveal-up relative mx-auto max-w-6xl rounded-[44px] bg-cream px-6 py-12 shadow-[0_18px_48px_rgba(22,60,72,0.12)] sm:px-12 sm:py-16 ${
+            stats.visible ? "is-visible" : ""
+          }`}
+        >
+          <div className="grid gap-10 sm:grid-cols-3 sm:gap-0">
+            {[
+              {
+                target: 4,
+                prefix: ".",
+                suffix: "",
+                pad: 2,
+                text: "Specialized tools covering research, coding rounds, HR prep, and ATS resume building.",
+              },
+              {
+                target: 5,
+                prefix: ".",
+                suffix: "+",
+                pad: 2,
+                text: "Programming languages supported for instant technical code evaluation.",
+              },
+              {
+                target: 1,
+                prefix: ".",
+                suffix: "",
+                pad: 2,
+                text: "Classic single-page navy serif resume format ready for clean PDF export.",
+              },
+            ].map((item, idx) => (
+              <div
+                key={idx}
+                className={`px-6 text-center ${
+                  idx < 2 ? "sm:border-r sm:border-dashed sm:border-line-strong" : ""
+                }`}
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-soft font-mono text-xs font-bold text-teal">
-                  {step.num}
-                </span>
-                <div className="flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-[17px] font-bold text-ink group-hover:text-teal">
-                      {step.title}
-                    </h3>
-                    <ArrowRight className="h-4 w-4 text-muted transition-transform group-hover:translate-x-1 group-hover:text-teal" />
-                  </div>
-                  <p className="mt-1 text-sm leading-relaxed text-secondary">
-                    {step.description}
-                  </p>
+                <div className="relative inline-block text-[48px] font-bold tracking-tight text-ink sm:text-[56px]">
+                  <CountNumber
+                    target={item.target}
+                    prefix={item.prefix}
+                    suffix={item.suffix}
+                    pad={item.pad}
+                    active={stats.visible}
+                  />
+                  <span
+                    className="absolute -right-5 top-1 h-4 w-4 rounded-full border-2 border-ink/80"
+                    aria-hidden="true"
+                  />
                 </div>
-              </button>
+                <p className="mx-auto mt-3 max-w-[240px] text-[13px] leading-relaxed text-secondary">
+                  {item.text}
+                </p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4. Feature Cards Band (Teal → Peach Gradient) */}
+      {/* 3. Syllabus / Woman Clicking Tablet Section */}
       <section
-        id="features"
-        className="band-gradient relative overflow-hidden py-20 sm:py-24"
+        ref={syllabus.ref}
+        className="relative overflow-hidden bg-cream pt-16 pb-20 sm:pt-20 sm:pb-24"
       >
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/85">
-                All tools in one place
-              </span>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-                Pick a section to open
-              </h2>
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[0.95fr_1.05fr]">
+          {/* Animated woman clicking tablet (real frames copied from video!) */}
+          <div
+            className={`reveal-up relative flex justify-center lg:justify-start ${
+              syllabus.visible ? "is-visible" : ""
+            }`}
+          >
+            <div className="woman-bob relative w-full max-w-[460px]">
+              <img
+                src="/assets/syllabus-woman-1.png"
+                alt="Learner tapping tablet"
+                className="woman-frame-a block w-full select-none object-contain"
+              />
+              <img
+                src="/assets/syllabus-woman-2.png"
+                alt=""
+                aria-hidden="true"
+                className="woman-frame-b absolute inset-0 block w-full select-none object-contain"
+              />
             </div>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {FEATURE_CARDS.map((card) => (
+          <div className={`reveal-down ${syllabus.visible ? "is-visible" : ""}`}>
+            <h2 className="mb-8 text-[36px] font-medium tracking-[-0.02em] text-ink sm:text-[46px]">
+              How EduAgent works
+            </h2>
+
+            <div className="space-y-6">
+              {STEPS.map((step, i) => (
+                <button
+                  key={step.num}
+                  onClick={() => onNavigate(step.page)}
+                  style={{ transitionDelay: `${i * 80}ms` }}
+                  className="group flex w-full items-start gap-4 rounded-2xl p-3 text-left transition-colors hover:bg-white/75"
+                >
+                  <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-teal font-condensed text-base font-bold text-white">
+                    {step.num}
+                    <span className="absolute -left-1.5 -top-1.5 h-2.5 w-2.5 rounded-full border border-ink/70" />
+                  </span>
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="text-[19px] font-semibold text-ink transition-colors group-hover:text-teal">
+                        {step.title}
+                      </h3>
+                      <ArrowRight className="h-4 w-4 text-muted transition-transform group-hover:translate-x-1 group-hover:text-teal" />
+                    </div>
+                    <p className="mt-1 text-[14px] leading-relaxed text-secondary">
+                      {step.description}
+                    </p>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Feature Cards Section (Teal → Peach rounded wave band matching video!) */}
+      <section
+        id="features"
+        ref={cards.ref}
+        className="band-gradient-reverse relative overflow-hidden rounded-b-[48px] px-5 py-20 sm:px-8 sm:py-24"
+      >
+        {/* Subtle cream mosaic circles */}
+        {MOSAIC_CIRCLES.map((c, i) => (
+          <span
+            key={i}
+            className="mosaic-circle bg-cream"
+            style={{
+              left: c.left,
+              top: c.top,
+              width: c.size,
+              height: c.size,
+              opacity: c.opacity * 1.15,
+            }}
+          />
+        ))}
+
+        <div className="relative mx-auto max-w-6xl">
+          <div className="grid gap-7 md:grid-cols-3">
+            {FEATURE_CARDS.map((card, i) => (
               <button
                 key={card.id}
                 onClick={() => onNavigate(card.id)}
-                className="group flex flex-col justify-between rounded-[22px] bg-[#fdfaf7] p-6 text-left shadow-[0_14px_34px_rgba(24,35,40,0.08)] transition-transform hover:-translate-y-1"
+                style={{ transitionDelay: `${i * 110}ms` }}
+                className={`reveal-up group relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-[22px] bg-[#f8f0e8] p-7 text-left shadow-[0_14px_38px_rgba(22,60,72,0.12)] transition-transform hover:-translate-y-1.5 ${
+                  cards.visible ? "is-visible" : ""
+                }`}
               >
-                <div>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-teal">
+                <div className="relative z-10">
+                  <span className="font-condensed text-[15px] font-semibold uppercase tracking-[0.08em] text-secondary">
                     {card.tag}
                   </span>
-                  <h3 className="mt-2.5 text-[18px] font-bold leading-snug text-ink">
+                  <h3 className="mt-2.5 text-[22px] font-semibold leading-snug text-ink">
                     {card.title}
                   </h3>
-                  <p className="mt-2 text-[13px] leading-relaxed text-secondary">
-                    {card.description}
-                  </p>
                 </div>
 
-                <div className="mt-6 flex items-end justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-teal">
-                    Open
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                <div className="relative z-10 mt-10 flex items-end justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 font-condensed text-[16px] font-bold uppercase tracking-[0.08em] text-teal">
+                    Read more
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
-                  <CardMiniArt variant={card.variant} />
+                  <img
+                    src={card.art}
+                    alt={card.artAlt}
+                    className="pointer-events-none -mr-4 -mb-4 w-32 select-none object-contain transition-transform duration-300 group-hover:scale-105"
+                  />
                 </div>
               </button>
             ))}
           </div>
+
+          {/* Direct quick-open strip for Resume Builder */}
+          <div className="mt-7 flex justify-center">
+            <button
+              onClick={() => onNavigate("resume")}
+              className="btn-peach inline-flex items-center gap-2 px-9 py-3.5 text-[15px] uppercase"
+            >
+              <span>Open Resume Builder</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
         </div>
       </section>
 
-      {/* 5. Quick Research CTA Band */}
-      <section className="hero-gradient relative overflow-hidden pt-16 pb-20 sm:pt-20 sm:pb-24">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.1fr_0.9fr]">
+      {/* 5. Bottom CTA Band */}
+      <section
+        ref={cta.ref}
+        className="hero-gradient relative mx-0 mt-12 overflow-hidden rounded-[44px] px-5 pt-16 pb-16 sm:mx-6 sm:px-12 sm:pt-20 sm:pb-20"
+      >
+        <div
+          className={`reveal-up mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] ${
+            cta.visible ? "is-visible" : ""
+          }`}
+        >
           <div>
-            <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-              Want to study a topic right now?
+            <h2 className="text-[36px] font-medium tracking-[-0.02em] text-white sm:text-[46px]">
+              Still have a topic to study?
             </h2>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-white/90">
-              Enter any subject below and jump straight into the Research Agent
-              with a structured study guide.
+            <p className="mt-3 max-w-md text-[15px] leading-relaxed text-white/90">
+              Type any subject below and jump straight into the Research Agent
+              for a structured study guide.
             </p>
-
             <form
               onSubmit={handleQuickStart}
-              className="mt-7 flex flex-col gap-3 sm:flex-row sm:max-w-lg"
+              className="mt-8 flex flex-col gap-3 sm:max-w-lg sm:flex-row"
             >
               <input
                 type="text"
                 value={quickTopic}
                 onChange={(e) => setQuickTopic(e.target.value)}
-                placeholder="e.g. Dynamic programming, SQL joins"
-                className="flex-1 rounded-full border border-white/50 bg-white/15 px-5 py-3.5 text-sm text-white placeholder:text-white/75 focus:border-white focus:bg-white/20 focus:outline-none"
+                placeholder="Your topic"
+                className="flex-1 rounded-full border border-white/60 bg-white/10 px-6 py-4 text-sm text-white placeholder:text-white/80 focus:border-white focus:bg-white/20 focus:outline-none"
               />
               <button
                 type="submit"
-                className="btn-peach px-8 py-3.5 text-xs uppercase whitespace-nowrap"
+                className="btn-peach px-10 py-4 text-[15px] uppercase whitespace-nowrap"
               >
-                Open guide
+                <span>Open guide</span>
               </button>
             </form>
           </div>
 
-          <div className="hidden justify-end lg:flex">
-            <div className="w-[300px] rounded-[24px] bg-white/95 p-5 shadow-[0_20px_50px_rgba(24,35,40,0.16)]">
-              <div className="mb-3 flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-teal">
-                  EduAgent
-                </span>
-                <span className="h-2.5 w-2.5 rounded-full bg-peach-strong" />
-              </div>
-              <div className="space-y-2.5">
-                {FEATURE_CARDS.map((c) => (
-                  <button
-                    key={c.id}
-                    onClick={() => onNavigate(c.id)}
-                    className="flex w-full items-center justify-between rounded-xl border border-line bg-cream-soft px-3.5 py-2.5 text-left text-xs font-semibold text-ink transition-colors hover:border-teal hover:bg-teal-soft"
-                  >
-                    <span>{c.tag}</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-teal" />
-                  </button>
-                ))}
+          <div className="relative hidden justify-end lg:flex">
+            <img
+              src="/assets/paper-plane.png"
+              alt=""
+              className="animate-plane pointer-events-none absolute -left-4 top-6 w-20 select-none"
+            />
+            <div className="w-[290px] rounded-[28px] bg-teal p-5 shadow-[0_24px_56px_rgba(16,52,64,0.22)]">
+              <img
+                src="/assets/hero-man.png"
+                alt=""
+                className="mx-auto mb-3 w-44 select-none object-contain"
+              />
+              <div className="text-sm font-medium leading-snug text-white">
+                The ideal workspace to prepare for technical & HR interviews.
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 6. Clean Warm Cream Footer */}
-      <footer className="bg-cream py-10">
+      {/* 6. Warm Cream Footer */}
+      <footer className="bg-cream py-12">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-5 sm:flex-row sm:px-8">
           <div className="flex flex-col items-center gap-1.5 sm:items-start">
-            <BrandMark />
-            <span className="text-[11px] text-muted">
-              © {new Date().getFullYear()} EduAgent. Interview & study workspace.
+            <BrandMark size="md" />
+            <span className="text-[11px] uppercase tracking-[0.06em] text-muted">
+              © {new Date().getFullYear()} EduAgent. All rights reserved.
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-6">
-            {FEATURE_CARDS.map((item) => (
+          <div className="flex flex-wrap items-center justify-center gap-7">
+            {(
+              [
+                ["research", "RESEARCH"],
+                ["technical", "TECHNICAL"],
+                ["hr", "HR"],
+                ["resume", "RESUME"],
+              ] as Array<[PageId, string]>
+            ).map(([id, label]) => (
               <button
-                key={item.id}
-                onClick={() => onNavigate(item.id)}
-                className="text-[11px] font-bold uppercase tracking-[0.12em] text-secondary transition-colors hover:text-teal"
+                key={id}
+                onClick={() => onNavigate(id)}
+                className="font-condensed text-[15px] font-semibold uppercase tracking-[0.08em] text-secondary transition-colors hover:text-teal"
               >
-                {item.tag}
+                {label}
               </button>
             ))}
           </div>

@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { X } from "lucide-react";
 import type { PageId } from "../types";
 
 interface NavbarProps {
@@ -5,26 +7,36 @@ interface NavbarProps {
   onNavigate: (page: PageId) => void;
 }
 
-export function BrandMark({ light = false }: { light?: boolean }) {
-  const fill = light ? "#ffffff" : "#277e8d";
+export function BrandMark({
+  light = false,
+  size = "md",
+}: {
+  light?: boolean;
+  size?: "md" | "lg";
+}) {
+  const fill = light ? "#ffffff" : "#248296";
+  const iconSize = size === "lg" ? 42 : 30;
+  const textSize = size === "lg" ? "text-[30px]" : "text-[22px]";
+
   return (
-    <span className="flex items-center gap-2.5">
+    <span className="flex items-center gap-3">
       <svg
-        width="26"
-        height="26"
-        viewBox="0 0 28 28"
+        width={iconSize}
+        height={iconSize}
+        viewBox="0 0 36 36"
         fill="none"
         aria-hidden="true"
       >
-        <circle cx="8" cy="8" r="3.4" fill={fill} />
-        <circle cx="17" cy="6.5" r="2.8" fill={fill} opacity="0.88" />
-        <circle cx="6.5" cy="17.5" r="2.8" fill={fill} opacity="0.88" />
-        <circle cx="14.5" cy="14.5" r="3.4" fill={fill} />
-        <circle cx="22.5" cy="13.5" r="2.2" fill={fill} opacity="0.72" />
-        <circle cx="13.5" cy="22.5" r="2.3" fill={fill} opacity="0.78" />
+        <circle cx="10.5" cy="9.5" r="4.2" fill={fill} />
+        <circle cx="21.5" cy="7.8" r="3.6" fill={fill} />
+        <circle cx="8" cy="20.5" r="3.7" fill={fill} />
+        <circle cx="18" cy="18" r="4.4" fill={fill} />
+        <circle cx="28" cy="16.5" r="3.1" fill={fill} opacity="0.92" />
+        <circle cx="15.5" cy="28" r="3.4" fill={fill} opacity="0.95" />
+        <circle cx="25.5" cy="26.2" r="2.8" fill={fill} opacity="0.86" />
       </svg>
       <span
-        className={`text-[19px] font-extrabold tracking-tight ${
+        className={`${textSize} font-medium tracking-[-0.02em] ${
           light ? "text-white" : "text-ink"
         }`}
       >
@@ -43,83 +55,121 @@ const NAV_LINKS: Array<{ id: PageId; label: string }> = [
 
 export function Navbar({ activePage, onNavigate }: NavbarProps) {
   const isHome = activePage === "home";
+  const [signInOpen, setSignInOpen] = useState(false);
 
   return (
-    <header
-      className={`no-print sticky top-0 z-40 transition-colors ${
-        isHome
-          ? "border-b border-white/15 bg-[#267b89]/90 backdrop-blur-md"
-          : "border-b border-line bg-cream/95 backdrop-blur-md"
-      }`}
-    >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-        <button
-          onClick={() => onNavigate("home")}
-          className="text-left focus:outline-none"
-        >
-          <BrandMark light={isHome} />
-        </button>
+    <>
+      <header
+        className={`no-print z-40 w-full transition-colors ${
+          isHome
+            ? "absolute top-0 left-0 right-0 bg-transparent"
+            : "sticky top-0 border-b border-line bg-cream/95 backdrop-blur-md"
+        }`}
+      >
+        <div className="animate-drop mx-auto flex h-24 max-w-6xl items-center justify-between px-5 sm:px-8">
+          <button
+            onClick={() => onNavigate("home")}
+            className="text-left focus:outline-none"
+          >
+            <BrandMark light={isHome} size="lg" />
+          </button>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-10 md:flex" aria-label="Primary">
+            {NAV_LINKS.map(({ id, label }) => {
+              const active = activePage === id;
+              return (
+                <button
+                  key={id}
+                  onClick={() => onNavigate(id)}
+                  className={`font-condensed text-[17px] font-semibold tracking-[0.07em] transition-opacity ${
+                    isHome
+                      ? active
+                        ? "text-white underline underline-offset-4"
+                        : "text-white/95 hover:text-peach"
+                      : active
+                        ? "text-teal underline underline-offset-4"
+                        : "text-secondary hover:text-teal"
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </nav>
+
+          <button
+            onClick={() => setSignInOpen(true)}
+            className={`btn-signin px-10 py-3.5 text-[16px] uppercase ${
+              isHome
+                ? "bg-white text-ink shadow-sm"
+                : "border border-line-strong bg-white text-ink shadow-sm"
+            }`}
+          >
+            Sign in
+          </button>
+        </div>
+
+        {/* Mobile nav */}
+        <div className="flex items-center gap-2 overflow-x-auto px-5 pb-3 md:hidden">
           {NAV_LINKS.map(({ id, label }) => {
             const active = activePage === id;
             return (
               <button
                 key={id}
                 onClick={() => onNavigate(id)}
-                className={`text-[11px] font-bold tracking-[0.12em] transition-opacity ${
+                className={`shrink-0 rounded-full px-3.5 py-1 font-condensed text-xs font-bold tracking-[0.08em] ${
                   isHome
                     ? active
-                      ? "text-white underline underline-offset-4"
-                      : "text-white/85 hover:text-white"
+                      ? "bg-white text-ink"
+                      : "border border-white/30 text-white"
                     : active
-                      ? "text-teal underline underline-offset-4"
-                      : "text-secondary hover:text-teal"
+                      ? "bg-teal text-white"
+                      : "border border-line text-secondary"
                 }`}
               >
                 {label}
               </button>
             );
           })}
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => onNavigate("technical")}
-            className={`rounded-full px-5 py-2 text-[11px] font-bold tracking-[0.1em] transition-colors ${
-              isHome
-                ? "bg-white text-ink hover:bg-peach"
-                : "bg-teal text-white hover:bg-teal-dark"
-            }`}
-          >
-            START
-          </button>
         </div>
-      </div>
+      </header>
 
-      {/* Compact mobile nav */}
-      <div className="flex items-center gap-1 overflow-x-auto border-t border-white/10 px-4 py-2 md:hidden">
-        {NAV_LINKS.map(({ id, label }) => {
-          const active = activePage === id;
-          return (
+      {/* Lightweight Sign In modal */}
+      {signInOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4 backdrop-blur-sm"
+          onClick={() => setSignInOpen(false)}
+        >
+          <div
+            className="panel w-full max-w-sm p-6"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-4 flex items-center justify-between">
+              <h2 className="text-lg font-semibold text-ink">Sign in</h2>
+              <button
+                onClick={() => setSignInOpen(false)}
+                className="rounded-full p-1 text-muted hover:bg-cream hover:text-ink"
+                aria-label="Close"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <p className="mb-4 text-xs leading-relaxed text-secondary">
+              Accounts are coming soon. All EduAgent tools are open and free to
+              use right now without signing in.
+            </p>
             <button
-              key={id}
-              onClick={() => onNavigate(id)}
-              className={`shrink-0 rounded-full px-3 py-1 text-[10px] font-bold tracking-[0.1em] ${
-                isHome
-                  ? active
-                    ? "bg-white text-ink"
-                    : "text-white/85"
-                  : active
-                    ? "bg-teal text-white"
-                    : "text-secondary"
-              }`}
+              onClick={() => {
+                setSignInOpen(false);
+                onNavigate("technical");
+              }}
+              className="btn-teal w-full py-3 text-sm uppercase"
             >
-              {label}
+              Continue as guest
             </button>
-          );
-        })}
-      </div>
-    </header>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
