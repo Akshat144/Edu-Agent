@@ -200,19 +200,18 @@ export function HomePage({ onNavigate }: HomePageProps) {
   const stats = useReveal<HTMLDivElement>();
   const cta = useReveal<HTMLElement>(0.2);
 
-  const syllabusUncover = useUncoverProgress<HTMLDivElement>(1.0, -0.45);
-  const cardsUncover = useUncoverProgress<HTMLDivElement>(1.05, -0.2);
-  const ctaUncover = useUncoverProgress<HTMLElement>(1.05, 0.3);
+  const syllabusUncover = useUncoverProgress<HTMLDivElement>(0.75, 0.15);
+  const cardsUncover = useUncoverProgress<HTMLDivElement>(0.75, 0.15);
+  const ctaUncover = useUncoverProgress<HTMLElement>(0.75, 0.42);
 
   const setCtaRef = (node: HTMLElement | null) => {
     cta.ref.current = node;
     ctaUncover.ref.current = node;
   };
 
-  const womanOffset = Math.round((1 - syllabusUncover.progress) * -360);
-  const syllabusTextOffset = Math.round((1 - syllabusUncover.progress) * -2000);
-  const cardsOffset = Math.round((1 - cardsUncover.progress) * -320);
-  const ctaOffset = Math.round((1 - ctaUncover.progress) * -380);
+  const syllabusOffset = Math.round((1 - syllabusUncover.progress) * -220);
+  const cardsOffset = Math.round((1 - cardsUncover.progress) * -220);
+  const ctaOffset = Math.round((1 - ctaUncover.progress) * -180);
 
   return (
     <div className="bg-cream text-ink">
@@ -312,8 +311,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
         className="relative z-20 -mt-[88px] sm:-mt-[116px]"
       >
         <section
-          style={{ transform: `translateY(${womanOffset}px)` }}
-          className="rounded-b-[88px] bg-cream pt-[128px] pb-24 transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform [overflow-x:clip] sm:rounded-b-[116px] sm:pt-[168px] sm:pb-28"
+          style={{ transform: `translateY(${syllabusOffset}px)` }}
+          className="rounded-b-[88px] bg-cream pt-[128px] pb-24 will-change-transform [overflow-x:clip] sm:rounded-b-[116px] sm:pt-[168px] sm:pb-28"
         >
           <div className="mx-auto grid max-w-6xl items-start gap-12 px-5 sm:px-8 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12">
             {/* Sticky animated woman: moves together with the Syllabus card */}
@@ -333,10 +332,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </div>
             </div>
 
-            <div
-              style={{ transform: `translateY(${syllabusTextOffset}px)` }}
-              className="transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform"
-            >
+            <div>
             <h2 className="mb-10 font-display text-[38px] font-normal tracking-[-0.01em] text-ink sm:text-[48px]">
               How EduAgent works
             </h2>
@@ -437,7 +433,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       >
         <section
           style={{ transform: `translateY(${cardsOffset}px)` }}
-          className="band-gradient-reverse overflow-hidden rounded-b-[72px] px-5 pt-[128px] pb-0 transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform sm:rounded-b-[96px] sm:px-8 sm:pt-[156px]"
+          className="band-gradient-reverse overflow-hidden rounded-b-[72px] px-5 pt-[128px] pb-0 will-change-transform sm:rounded-b-[96px] sm:px-8 sm:pt-[156px]"
         >
           <div className="relative mx-auto max-w-6xl">
             <div className="grid gap-7 md:grid-cols-3">
@@ -486,7 +482,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       >
         <section
           style={{ transform: `translateY(${ctaOffset}px)` }}
-          className="hero-gradient overflow-hidden px-5 pt-[132px] pb-0 transition-transform duration-[2500ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform sm:px-10 sm:pt-[172px]"
+          className="hero-gradient overflow-hidden px-5 pt-[132px] pb-0 will-change-transform sm:px-10 sm:pt-[172px]"
         >
           <div className="relative mx-auto grid max-w-6xl items-end gap-10 lg:grid-cols-[1.05fr_0.95fr]">
           <div
