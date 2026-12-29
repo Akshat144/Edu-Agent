@@ -29,7 +29,11 @@ export function SplitPageLayout({
   below,
 }: SplitPageLayoutProps) {
   return (
-    <div className="hero-gradient relative min-h-screen overflow-hidden pt-24 pb-12 sm:pt-28 lg:pb-0">
+    <div
+      className={`hero-gradient relative overflow-hidden pt-20 ${
+        below ? "min-h-screen pb-12" : "min-h-screen pb-6 lg:h-screen lg:pb-0"
+      }`}
+    >
       {/* Concentric subtle white arcs in top-right background */}
       <span
         className="pointer-events-none absolute -right-24 -top-24 h-[460px] w-[460px] rounded-full border border-white/20"
@@ -44,20 +48,20 @@ export function SplitPageLayout({
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto grid min-h-[calc(100vh-7rem)] max-w-6xl items-end gap-10 px-5 sm:px-8 lg:grid-cols-[1.02fr_0.98fr]">
+      <div className="relative z-10 mx-auto grid min-h-[calc(100vh-5rem)] max-w-6xl items-end gap-8 px-5 sm:px-8 lg:h-[calc(100vh-5rem)] lg:grid-cols-[1.04fr_0.96fr]">
         {/* Left column: Eyebrow, Heading, Subtitle, White Form Card */}
-        <div className="self-center pb-8 lg:pb-16">
-          <span className="font-condensed text-[13px] font-bold uppercase tracking-[0.14em] text-white/90">
+        <div className="self-start pt-2 pb-4 lg:self-center lg:pt-0 lg:pb-8">
+          <span className="font-condensed text-[12px] font-bold uppercase tracking-[0.14em] text-white/90">
             {eyebrow}
           </span>
-          <h1 className="mt-2 font-display text-[40px] font-normal leading-[1.1] tracking-[-0.01em] text-white sm:text-[50px] lg:text-[56px]">
+          <h1 className="mt-1 font-display text-[34px] font-normal leading-[1.08] tracking-[-0.01em] text-white sm:text-[42px] lg:text-[46px]">
             {title}
           </h1>
-          <p className="mt-3.5 max-w-md text-[15px] font-light leading-relaxed text-white/90 sm:text-[16px]">
+          <p className="mt-2 max-w-md text-[14px] font-light leading-relaxed text-white/90 sm:text-[15px]">
             {subtitle}
           </p>
 
-          <div className="mt-7 max-w-lg rounded-[28px] bg-white p-6 shadow-[0_20px_50px_rgba(22,60,72,0.14)] sm:p-7">
+          <div className="mt-4 max-w-lg rounded-[24px] bg-white p-5 shadow-[0_20px_50px_rgba(22,60,72,0.14)] sm:p-6">
             {children}
           </div>
         </div>
@@ -65,17 +69,17 @@ export function SplitPageLayout({
         {/* Right column: Anchored hero man illustration with orbiting planets & paper plane */}
         <div className="relative hidden items-end justify-end lg:flex">
           <span
-            className="pointer-events-none absolute left-10 top-14 h-3.5 w-3.5 rounded-full bg-peach/90"
+            className="pointer-events-none absolute left-10 top-12 h-3.5 w-3.5 rounded-full bg-peach/90"
             aria-hidden="true"
           />
           <img
             src="/assets/paper-plane.png"
             alt=""
             aria-hidden="true"
-            className="animate-plane pointer-events-none absolute right-2 top-0 z-10 w-24 select-none"
+            className="animate-plane pointer-events-none absolute right-2 top-0 z-10 w-20 select-none"
           />
-          <div className="animate-man relative w-full max-w-[460px] xl:max-w-[500px]">
-            <OrbitPlanets className="absolute left-[13%] top-[12%] z-20 h-[66px] w-[66px]" />
+          <div className="animate-man relative w-full max-w-[390px] xl:max-w-[430px]">
+            <OrbitPlanets className="absolute left-[13%] top-[12%] z-20 h-[60px] w-[60px]" />
             <img
               src="/assets/hero-man.png"
               alt="Student working on a laptop"

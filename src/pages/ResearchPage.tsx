@@ -58,11 +58,11 @@ export function ResearchPage({ initialTopic = "" }: ResearchPageProps) {
         ) : undefined
       }
     >
-      <form onSubmit={handleResearch} className="space-y-4">
+      <form onSubmit={handleResearch} className="space-y-3">
         <div>
           <label
             htmlFor="research-topic"
-            className="mb-1.5 block font-condensed text-[13px] font-bold uppercase tracking-[0.08em] text-ink"
+            className="mb-1 block font-condensed text-[12px] font-bold uppercase tracking-[0.08em] text-ink"
           >
             Topic
           </label>
@@ -72,16 +72,16 @@ export function ResearchPage({ initialTopic = "" }: ResearchPageProps) {
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
             placeholder="e.g. Dynamic programming, SQL joins"
-            className="field w-full px-4 py-3 text-sm"
+            className="field w-full px-3.5 py-2.5 text-sm"
           />
         </div>
 
-        {error && <p className="alert-error px-4 py-2.5 text-xs">{error}</p>}
+        {error && <p className="alert-error px-3.5 py-2 text-xs">{error}</p>}
 
         <button
           type="submit"
           disabled={loading || !topic.trim()}
-          className="btn-peach flex w-full items-center justify-center gap-2 py-3.5 text-[15px] uppercase"
+          className="btn-peach flex w-full items-center justify-center gap-2 py-3 text-[14px] uppercase"
         >
           <span className="inline-flex items-center gap-2">
             {loading ? (

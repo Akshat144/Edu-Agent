@@ -105,11 +105,11 @@ export function HrPage() {
         title="Practice behavioral questions"
         subtitle="Have a realistic multi-turn conversation tailored to your role and experience."
       >
-        <form onSubmit={startInterview} className="space-y-4">
+        <form onSubmit={startInterview} className="space-y-3">
           <div>
             <label
               htmlFor="hr-name"
-              className="mb-1.5 block font-condensed text-[13px] font-bold uppercase tracking-[0.08em] text-ink"
+              className="mb-1 block font-condensed text-[12px] font-bold uppercase tracking-[0.08em] text-ink"
             >
               Your name
             </label>
@@ -119,7 +119,7 @@ export function HrPage() {
               value={config.name}
               onChange={(e) => setConfig({ ...config, name: e.target.value })}
               placeholder="e.g. Alex"
-              className="field w-full px-4 py-3 text-sm"
+              className="field w-full px-3.5 py-2.5 text-sm"
             />
           </div>
 
@@ -127,7 +127,7 @@ export function HrPage() {
             <div>
               <label
                 htmlFor="hr-role"
-                className="mb-1.5 block font-condensed text-[13px] font-bold uppercase tracking-[0.08em] text-ink"
+                className="mb-1 block font-condensed text-[12px] font-bold uppercase tracking-[0.08em] text-ink"
               >
                 Target role
               </label>
@@ -137,14 +137,14 @@ export function HrPage() {
                 value={config.role}
                 onChange={(e) => setConfig({ ...config, role: e.target.value })}
                 placeholder="e.g. Software Engineer"
-                className="field w-full px-4 py-3 text-sm"
+                className="field w-full px-3.5 py-2.5 text-sm"
               />
             </div>
 
             <div>
               <label
                 htmlFor="hr-exp"
-                className="mb-1.5 block font-condensed text-[13px] font-bold uppercase tracking-[0.08em] text-ink"
+                className="mb-1 block font-condensed text-[12px] font-bold uppercase tracking-[0.08em] text-ink"
               >
                 Experience level
               </label>
@@ -152,7 +152,7 @@ export function HrPage() {
                 id="hr-exp"
                 value={config.experience}
                 onChange={(e) => setConfig({ ...config, experience: e.target.value })}
-                className="field w-full px-3 py-3 text-sm"
+                className="field w-full px-3 py-2.5 text-sm"
               >
                 <option value="Fresher / Entry-level">Fresher / Entry-level</option>
                 <option value="1-3 years">1–3 years</option>
@@ -162,12 +162,12 @@ export function HrPage() {
             </div>
           </div>
 
-          {error && <p className="alert-error px-4 py-2.5 text-xs">{error}</p>}
+          {error && <p className="alert-error px-3.5 py-2 text-xs">{error}</p>}
 
           <button
             type="submit"
             disabled={loading || !config.name.trim() || !config.role.trim()}
-            className="btn-peach flex w-full items-center justify-center gap-2 py-3.5 text-[15px] uppercase"
+            className="btn-peach flex w-full items-center justify-center gap-2 py-3 text-[14px] uppercase"
           >
             <span className="inline-flex items-center gap-2">
               {loading ? (

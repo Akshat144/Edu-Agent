@@ -136,11 +136,11 @@ export function TechnicalPage() {
         title="Configure your coding session"
         subtitle="Enter a target role and difficulty to generate a fresh problem set with instant review."
       >
-        <form onSubmit={startInterview} className="space-y-4">
+        <form onSubmit={startInterview} className="space-y-3">
           <div>
             <label
               htmlFor="tech-role"
-              className="mb-1.5 block font-condensed text-[13px] font-bold uppercase tracking-[0.08em] text-ink"
+              className="mb-1 block font-condensed text-[12px] font-bold uppercase tracking-[0.08em] text-ink"
             >
               Target role
             </label>
@@ -150,7 +150,7 @@ export function TechnicalPage() {
               value={config.role}
               onChange={(e) => setConfig({ ...config, role: e.target.value })}
               placeholder="e.g. Software Engineer, Backend Intern"
-              className="field w-full px-4 py-3 text-sm"
+              className="field w-full px-3.5 py-2.5 text-sm"
             />
           </div>
 
@@ -158,7 +158,7 @@ export function TechnicalPage() {
             <div>
               <label
                 htmlFor="tech-difficulty"
-                className="mb-1.5 block font-condensed text-[13px] font-bold uppercase tracking-[0.08em] text-ink"
+                className="mb-1 block font-condensed text-[12px] font-bold uppercase tracking-[0.08em] text-ink"
               >
                 Difficulty
               </label>
@@ -171,7 +171,7 @@ export function TechnicalPage() {
                     difficulty: e.target.value as TechConfig["difficulty"],
                   })
                 }
-                className="field w-full px-3 py-2.5 text-sm"
+                className="field w-full px-3 py-2 text-sm"
               >
                 <option value="Easy">Easy</option>
                 <option value="Medium">Medium</option>
@@ -183,7 +183,7 @@ export function TechnicalPage() {
             <div>
               <label
                 htmlFor="tech-language"
-                className="mb-1.5 block font-condensed text-[13px] font-bold uppercase tracking-[0.08em] text-ink"
+                className="mb-1 block font-condensed text-[12px] font-bold uppercase tracking-[0.08em] text-ink"
               >
                 Language
               </label>
@@ -191,7 +191,7 @@ export function TechnicalPage() {
                 id="tech-language"
                 value={config.language}
                 onChange={(e) => setConfig({ ...config, language: e.target.value })}
-                className="field w-full px-3 py-2.5 text-sm"
+                className="field w-full px-3 py-2 text-sm"
               >
                 <option value="Python">Python</option>
                 <option value="JavaScript">JavaScript</option>
@@ -204,7 +204,7 @@ export function TechnicalPage() {
             <div>
               <label
                 htmlFor="tech-count"
-                className="mb-1.5 block font-condensed text-[13px] font-bold uppercase tracking-[0.08em] text-ink"
+                className="mb-1 block font-condensed text-[12px] font-bold uppercase tracking-[0.08em] text-ink"
               >
                 Questions
               </label>
@@ -214,7 +214,7 @@ export function TechnicalPage() {
                 onChange={(e) =>
                   setConfig({ ...config, numQuestions: Number(e.target.value) })
                 }
-                className="field w-full px-3 py-2.5 text-sm"
+                className="field w-full px-3 py-2 text-sm"
               >
                 <option value={3}>3</option>
                 <option value={5}>5</option>
@@ -223,12 +223,12 @@ export function TechnicalPage() {
             </div>
           </div>
 
-          {error && <p className="alert-error px-4 py-2.5 text-xs">{error}</p>}
+          {error && <p className="alert-error px-3.5 py-2 text-xs">{error}</p>}
 
           <button
             type="submit"
             disabled={loading || !config.role.trim()}
-            className="btn-peach flex w-full items-center justify-center gap-2 py-3.5 text-[15px] uppercase"
+            className="btn-peach flex w-full items-center justify-center gap-2 py-3 text-[14px] uppercase"
           >
             <span className="inline-flex items-center gap-2">
               {loading ? (
