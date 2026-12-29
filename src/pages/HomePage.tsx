@@ -194,14 +194,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
   return (
     <div className="reveal-wrapper bg-cream text-ink">
-      {/* Card 1 (z-index: 4): Hero — pure full-screen on mobile; desktop includes clean redesigned stats bar */}
+      {/* Card 1 (z-index: 4): Hero — pure full-screen on mobile; exact c27133a Hero + Numbers on laptop */}
       <div className="reveal-slot">
-        <section className="reveal-card hero-gradient flex flex-col justify-between overflow-hidden rounded-b-[36px] pt-[92px] pb-8 sm:rounded-b-[64px] sm:pt-28 sm:pb-10 lg:rounded-b-[72px] lg:pt-20 lg:pb-5">
+        <section className="reveal-card hero-gradient flex flex-col justify-between overflow-hidden rounded-b-[36px] pt-[92px] pb-8 sm:rounded-b-[64px] sm:pt-28 sm:pb-10 lg:rounded-b-[88px] lg:pt-24 lg:pb-8">
           <HeroBackgroundArcs />
 
-          <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-6 px-6 sm:px-8 lg:min-h-0 lg:grid-cols-[1.06fr_0.94fr]">
+          <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-6 px-6 sm:px-8 lg:grid-cols-[1.06fr_0.94fr]">
             <div className="order-2 py-2 text-center lg:order-1 lg:text-left">
-              <h1 className="animate-drop delay-100 font-display text-[38px] font-normal leading-[1.08] tracking-[-0.01em] text-white sm:text-[48px] lg:text-[clamp(42px,6vh,58px)]">
+              <h1 className="animate-drop delay-100 font-display text-[38px] font-normal leading-[1.08] tracking-[-0.01em] text-white sm:text-[48px] lg:text-[58px]">
                 Your next big
                 <br className="hidden sm:inline" /> idea starts here
               </h1>
@@ -209,7 +209,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 The ideal workspace to research topics, crack interviews, and
                 build clean ATS resumes.
               </p>
-              <div className="animate-drop delay-300 mt-6 sm:mt-7 lg:mt-5">
+              <div className="animate-drop delay-300 mt-6">
                 <a
                   href="#features"
                   className="btn-peach inline-flex items-center px-10 py-3.5 text-[15px] uppercase"
@@ -219,49 +219,51 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </div>
             </div>
 
-            <HeroIllustrationScene className="order-1 flex justify-center lg:order-2 lg:justify-end [&>div]:max-w-[270px] sm:[&>div]:max-w-[330px] lg:[&>div]:max-w-[clamp(240px,36vh,390px)]" />
+            <HeroIllustrationScene className="order-1 flex justify-center lg:order-2 lg:justify-end [&>div]:max-w-[270px] sm:[&>div]:max-w-[330px] lg:[&>div]:max-w-[400px]" />
           </div>
 
-          {/* Redesigned clean stats card on desktop (moved to Card 2 on mobile) */}
+          {/* Original Numbers card on laptop (exact c27133a design; mobile shows compact strip in Card 2) */}
           <div
-            className={`relative z-10 mx-auto mt-3 hidden w-full max-w-6xl shrink-0 px-8 transition-opacity duration-300 lg:block ${
-              statsVisible ? "opacity-100" : "opacity-0"
+            className={`reveal-up relative z-10 mx-auto mt-4 hidden w-full max-w-6xl px-5 sm:px-8 lg:block ${
+              statsVisible ? "is-visible" : ""
             }`}
           >
-            <div className="rounded-[32px] border border-white/60 bg-[#f8f0e8] px-8 py-5 shadow-[0_14px_40px_rgba(22,60,72,0.08)]">
-              <div className="grid grid-cols-3 divide-x divide-dashed divide-line-strong">
+            <div className="rounded-[44px] bg-[#f8f0e8] px-6 py-7 shadow-[0_14px_40px_rgba(22,60,72,0.08)] sm:rounded-[64px] sm:px-10 sm:py-9">
+              <div className="grid gap-6 sm:grid-cols-3 sm:gap-0">
                 {[
                   {
                     target: 4,
-                    prefix: "",
+                    prefix: ".",
                     suffix: "",
                     pad: 2,
-                    label: "AI Tools",
-                    text: "Research, coding rounds, HR prep, and ATS resume builder.",
+                    text: "Specialized tools covering research, coding rounds, HR prep, and ATS resume building.",
                   },
                   {
                     target: 5,
-                    prefix: "",
+                    prefix: ".",
                     suffix: "+",
                     pad: 2,
-                    label: "Languages",
-                    text: "Instant technical code review across top languages.",
+                    text: "Programming languages supported for instant technical code evaluation.",
                   },
                   {
                     target: 1,
-                    prefix: "",
+                    prefix: ".",
                     suffix: "",
                     pad: 2,
-                    label: "ATS Format",
-                    text: "Classic single-page navy serif resume PDF export.",
+                    text: "Classic single-page navy serif resume format ready for clean PDF export.",
                   },
                 ].map((item, idx) => (
                   <div
                     key={idx}
-                    className="flex flex-col items-center px-5 text-center"
+                    className={`px-5 text-center ${
+                      idx < 2
+                        ? "sm:border-r sm:border-dashed sm:border-line-strong"
+                        : ""
+                    }`}
                   >
-                    <div className="flex items-baseline gap-2.5">
-                      <span className="font-display text-[38px] leading-none tracking-tight text-teal">
+                    <div className="relative inline-flex items-center justify-center px-3 py-1">
+                      <span className="stat-blob" aria-hidden="true" />
+                      <span className="relative z-10 text-[40px] font-bold tracking-tight text-ink sm:text-[48px]">
                         <CountNumber
                           target={item.target}
                           prefix={item.prefix}
@@ -270,15 +272,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
                           active={statsVisible}
                         />
                       </span>
-                      <span className="font-condensed text-[14px] font-bold uppercase tracking-[0.1em] text-ink">
-                        {item.label}
-                      </span>
+                      <span
+                        className="absolute -right-2 top-1 z-10 h-3.5 w-3.5 rounded-full border-2 border-ink"
+                        aria-hidden="true"
+                      />
                     </div>
-                    <span
-                      className="mt-2 h-0.5 w-8 rounded-full bg-peach"
-                      aria-hidden="true"
-                    />
-                    <p className="mt-1.5 max-w-[220px] text-[12.5px] leading-snug text-secondary">
+                    <p className="relative z-10 mx-auto mt-2 max-w-[230px] text-[12px] leading-relaxed text-secondary sm:text-[13px]">
                       {item.text}
                     </p>
                   </div>
@@ -415,22 +414,22 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </section>
       </div>
 
-      {/* Card 3 (z-index: 2): Feature Cards — larger roomier cards on mobile & tall 78vh on laptop */}
+      {/* Card 3 (z-index: 2): Feature Cards — larger roomier cards on mobile; exact c27133a on laptop */}
       <div id="features" ref={cardsSlotRef} className="reveal-slot">
-        <section className="reveal-card reveal-card-static band-gradient-reverse flex flex-col justify-start overflow-hidden rounded-b-[28px] px-5 py-10 sm:rounded-b-[64px] sm:px-8 lg:justify-end lg:rounded-b-[88px] lg:pt-14 lg:pb-0">
+        <section className="reveal-card reveal-card-static band-gradient-reverse flex flex-col justify-start overflow-hidden rounded-b-[28px] px-5 py-10 sm:rounded-b-[64px] sm:px-8 lg:justify-end lg:rounded-b-[88px] lg:pt-20 lg:pb-0">
           <div className="relative mx-auto w-full max-w-6xl">
             <div className="grid gap-4 md:grid-cols-3 md:gap-7">
               {FEATURE_CARDS.map((card) => (
                 <button
                   key={card.id}
                   onClick={() => onNavigate(card.id)}
-                  className="relative flex min-h-[210px] flex-col justify-between rounded-[24px] bg-[#f8f0e8] p-6 text-left shadow-[0_14px_38px_rgba(22,60,72,0.12)] sm:p-7 lg:min-h-[78vh] lg:rounded-b-none lg:p-9"
+                  className="relative flex min-h-[210px] flex-col justify-between rounded-[24px] bg-[#f8f0e8] p-6 text-left shadow-[0_14px_38px_rgba(22,60,72,0.12)] sm:p-7 lg:min-h-[70vh] lg:rounded-t-[24px] lg:rounded-b-none lg:p-8"
                 >
                   <div className="relative z-10 pr-24 md:pr-0">
                     <span className="font-condensed text-[13px] font-semibold uppercase tracking-[0.08em] text-secondary sm:text-[15px]">
                       {card.tag}
                     </span>
-                    <h3 className="mt-1.5 text-[20px] font-semibold leading-snug text-ink sm:mt-2 sm:text-[22px] lg:mt-3 lg:text-[25px]">
+                    <h3 className="mt-1.5 text-[20px] font-semibold leading-snug text-ink sm:mt-2 sm:text-[22px] lg:mt-3 lg:text-[24px]">
                       {card.title}
                     </h3>
                     <p className="mt-2 text-[13.5px] leading-relaxed text-secondary sm:mt-3 sm:text-[14px] lg:mt-4">
@@ -445,7 +444,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     </span>
                     <div
                       style={{ transitionDelay: "130ms" }}
-                      className={`card-art-up ${
+                      className={`card-art-up -mr-2 -mb-2 lg:-mr-4 lg:-mb-4 ${
                         cardArtVisible ? "is-visible" : ""
                       }`}
                     >
@@ -463,7 +462,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </section>
       </div>
 
-      {/* Card 4 (z-index: 1): Footer / Closing Brand Band — clean, no link capsules */}
+      {/* Card 4 (z-index: 1): Footer / Closing Brand Band — exact c27133a on laptop, clean no-capsule on mobile */}
       <div className="reveal-slot">
         <section
           ref={cta.ref}
@@ -483,12 +482,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
           <div className="relative z-10 mx-auto grid w-full max-w-6xl items-end gap-6 lg:grid-cols-[1.08fr_0.92fr] lg:gap-8">
             <div
-              className={`reveal-up flex flex-col items-start gap-5 py-8 sm:py-10 ${
+              className={`reveal-up flex flex-col items-start gap-4 py-8 sm:py-10 ${
                 cta.visible ? "is-visible" : ""
               }`}
             >
-              <div className="flex w-full items-end justify-between gap-4 pb-2">
-                <div className="space-y-3">
+              <div className="flex w-full items-end justify-between gap-4 pb-3">
+                <div className="space-y-2.5">
                   <h2 className="font-display text-[28px] font-normal leading-tight text-white sm:text-[34px]">
                     Ready to ace your next interview?
                   </h2>
@@ -499,7 +498,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <div className="pt-1">
                     <button
                       onClick={() => onNavigate("technical")}
-                      className="btn-peach inline-flex items-center px-8 py-3 text-[14px] uppercase"
+                      className="btn-peach inline-flex items-center px-8 py-2.5 text-[14px] uppercase"
                     >
                       <span>Start practicing</span>
                     </button>
@@ -519,12 +518,28 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
               <div className="h-px w-full max-w-md bg-white/20" />
 
-              <div className="flex w-full flex-wrap items-center justify-between gap-3">
-                <BrandMark light size="md" />
-                <p className="text-[11px] uppercase tracking-[0.08em] text-white/75">
-                  © 2026 EduAgent. All rights reserved.
-                </p>
+              <BrandMark light size="md" />
+              <div className="hidden flex-wrap items-center gap-6 lg:flex">
+                {(
+                  [
+                    ["research", "RESEARCH"],
+                    ["technical", "TECHNICAL"],
+                    ["hr", "HR"],
+                    ["resume", "RESUME"],
+                  ] as Array<[PageId, string]>
+                ).map(([id, label]) => (
+                  <button
+                    key={id}
+                    onClick={() => onNavigate(id)}
+                    className="font-condensed text-[15px] font-semibold uppercase tracking-[0.08em] text-white/90 transition-colors hover:text-peach"
+                  >
+                    {label}
+                  </button>
+                ))}
               </div>
+              <p className="text-[11px] uppercase tracking-[0.08em] text-white/75">
+                © 2026 EduAgent. All rights reserved.
+              </p>
             </div>
 
             <div className="relative hidden min-h-[320px] items-end justify-center lg:flex">

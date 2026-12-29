@@ -481,28 +481,21 @@
 @media (min-width: 1024px) {
   .reveal-slot:nth-child(1) {
     height: 100vh;
-    height: 100svh;
   }
 
   .reveal-slot:nth-child(2) {
     margin-top: -100vh;
-    margin-top: -100svh;
-    height: 245vh;
-    height: 245svh;
+    height: 200vh;
   }
 
   .reveal-slot:nth-child(3) {
     margin-top: -100vh;
-    margin-top: -100svh;
-    height: 245vh;
-    height: 245svh;
+    height: 200vh;
   }
 
   .reveal-slot:nth-child(4) {
     margin-top: -100vh;
-    margin-top: -100svh;
     height: calc(100vh + 380px);
-    height: calc(100svh + 380px);
     display: flex;
     align-items: flex-end;
   }
@@ -511,7 +504,6 @@
     position: sticky;
     top: 0;
     height: 100vh;
-    height: 100svh;
     width: 100%;
     overflow: hidden;
   }
