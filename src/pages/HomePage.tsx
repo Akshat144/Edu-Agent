@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import { BrandMark } from "../components/Navbar";
 import {
   HeroBackgroundArcs,
@@ -194,76 +194,74 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
   return (
     <div className="reveal-wrapper bg-cream text-ink">
-      {/* Card 1 (z-index: 4): Hero + Numbers — scrolls up and away to reveal Card 2 */}
+      {/* Card 1 (z-index: 4): Hero — pure full-screen on mobile; desktop includes clean redesigned stats bar */}
       <div className="reveal-slot">
-        <section className="reveal-card hero-gradient flex flex-col justify-between overflow-hidden rounded-b-[36px] pt-[84px] pb-3 sm:rounded-b-[64px] sm:pt-28 sm:pb-6 lg:rounded-b-[88px] lg:pt-24 lg:pb-8">
+        <section className="reveal-card hero-gradient flex flex-col justify-between overflow-hidden rounded-b-[36px] pt-[92px] pb-8 sm:rounded-b-[64px] sm:pt-28 sm:pb-10 lg:rounded-b-[88px] lg:pt-24 lg:pb-8">
           <HeroBackgroundArcs />
 
-          <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-2 px-4 sm:gap-6 sm:px-8 lg:grid-cols-[1.06fr_0.94fr]">
-            <div className="order-2 py-1 text-center lg:order-1 lg:py-2 lg:text-left">
-              <h1 className="animate-drop delay-100 font-display text-[26px] font-normal leading-[1.1] tracking-[-0.01em] text-white sm:text-[46px] lg:text-[58px]">
+          <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-6 px-6 sm:px-8 lg:grid-cols-[1.06fr_0.94fr]">
+            <div className="order-2 py-2 text-center lg:order-1 lg:text-left">
+              <h1 className="animate-drop delay-100 font-display text-[38px] font-normal leading-[1.08] tracking-[-0.01em] text-white sm:text-[48px] lg:text-[58px]">
                 Your next big
                 <br className="hidden sm:inline" /> idea starts here
               </h1>
-              <p className="animate-drop delay-200 mx-auto mt-1.5 max-w-xs text-[12.5px] font-light leading-snug text-white/95 sm:mt-4 sm:max-w-md sm:text-[17px] sm:leading-relaxed lg:mx-0">
+              <p className="animate-drop delay-200 mx-auto mt-3.5 max-w-sm text-[15px] font-light leading-relaxed text-white/95 sm:mt-4 sm:max-w-md sm:text-[17px] lg:mx-0">
                 The ideal workspace to research topics, crack interviews, and
                 build clean ATS resumes.
               </p>
-              <div className="animate-drop delay-300 mt-3 sm:mt-6">
+              <div className="animate-drop delay-300 mt-6 sm:mt-7">
                 <a
                   href="#features"
-                  className="btn-peach inline-flex items-center px-7 py-2 text-[12.5px] uppercase sm:px-10 sm:py-3.5 sm:text-[15px]"
+                  className="btn-peach inline-flex items-center px-10 py-3.5 text-[15px] uppercase"
                 >
                   <span>Start for free</span>
                 </a>
               </div>
             </div>
 
-            <HeroIllustrationScene className="order-1 flex justify-center lg:order-2 lg:justify-end [&>div]:max-w-[180px] sm:[&>div]:max-w-[300px] lg:[&>div]:max-w-[400px]" />
+            <HeroIllustrationScene className="order-1 flex justify-center lg:order-2 lg:justify-end [&>div]:max-w-[270px] sm:[&>div]:max-w-[330px] lg:[&>div]:max-w-[400px]" />
           </div>
 
-          {/* Numbers card sits cleanly inside Card 1 and appears right away */}
+          {/* Redesigned clean stats card on desktop (moved to Card 2 on mobile) */}
           <div
-            className={`relative z-10 mx-auto mt-2 w-full max-w-6xl px-3 transition-opacity duration-300 sm:mt-4 sm:px-8 ${
+            className={`relative z-10 mx-auto mt-4 hidden w-full max-w-6xl px-8 transition-opacity duration-300 lg:block ${
               statsVisible ? "opacity-100" : "opacity-0"
             }`}
           >
-            <div className="rounded-[24px] bg-[#f8f0e8] px-2 py-3 shadow-[0_14px_40px_rgba(22,60,72,0.08)] sm:rounded-[64px] sm:px-10 sm:py-9">
-              <div className="grid grid-cols-3 gap-1 sm:gap-0">
+            <div className="rounded-[36px] border border-white/60 bg-[#f8f0e8] px-10 py-7 shadow-[0_14px_40px_rgba(22,60,72,0.08)]">
+              <div className="grid grid-cols-3 divide-x divide-dashed divide-line-strong">
                 {[
                   {
                     target: 4,
-                    prefix: ".",
+                    prefix: "",
                     suffix: "",
                     pad: 2,
-                    text: "Specialized tools covering research, coding rounds, HR prep, and ATS resume building.",
+                    label: "AI Tools",
+                    text: "Research, coding rounds, HR prep, and ATS resume builder.",
                   },
                   {
                     target: 5,
-                    prefix: ".",
+                    prefix: "",
                     suffix: "+",
                     pad: 2,
-                    text: "Programming languages supported for instant technical code evaluation.",
+                    label: "Languages",
+                    text: "Instant technical code review across top languages.",
                   },
                   {
                     target: 1,
-                    prefix: ".",
+                    prefix: "",
                     suffix: "",
                     pad: 2,
-                    text: "Classic single-page navy serif resume format ready for clean PDF export.",
+                    label: "ATS Format",
+                    text: "Classic single-page navy serif resume PDF export.",
                   },
                 ].map((item, idx) => (
                   <div
                     key={idx}
-                    className={`px-1.5 text-center sm:px-5 ${
-                      idx < 2
-                        ? "border-r border-dashed border-line-strong"
-                        : ""
-                    }`}
+                    className="flex flex-col items-center px-6 text-center"
                   >
-                    <div className="relative inline-flex items-center justify-center px-1.5 py-0.5 sm:px-3 sm:py-1">
-                      <span className="stat-blob" aria-hidden="true" />
-                      <span className="relative z-10 text-[22px] font-bold tracking-tight text-ink sm:text-[48px]">
+                    <div className="flex items-baseline gap-2.5">
+                      <span className="font-display text-[44px] leading-none tracking-tight text-teal">
                         <CountNumber
                           target={item.target}
                           prefix={item.prefix}
@@ -272,12 +270,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
                           active={statsVisible}
                         />
                       </span>
-                      <span
-                        className="absolute -right-1 top-0.5 z-10 h-2 w-2 rounded-full border border-ink sm:-right-2 sm:top-1 sm:h-3.5 sm:w-3.5 sm:border-2"
-                        aria-hidden="true"
-                      />
+                      <span className="font-condensed text-[14px] font-bold uppercase tracking-[0.1em] text-ink">
+                        {item.label}
+                      </span>
                     </div>
-                    <p className="relative z-10 mx-auto mt-1 max-w-[230px] text-[9px] leading-tight text-secondary sm:mt-2 sm:text-[13px] sm:leading-relaxed">
+                    <span
+                      className="mt-2.5 h-0.5 w-8 rounded-full bg-peach"
+                      aria-hidden="true"
+                    />
+                    <p className="mt-2 max-w-[220px] text-[13px] leading-snug text-secondary">
                       {item.text}
                     </p>
                   </div>
@@ -288,12 +289,30 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </section>
       </div>
 
-      {/* Card 2 (z-index: 3): Syllabus — completely static, revealed fixed under Card 1 */}
+      {/* Card 2 (z-index: 3): Syllabus — mobile includes compact stats strip + framed woman + styled step cards */}
       <div className="reveal-slot">
-        <section className="reveal-card reveal-card-static flex items-center rounded-b-[36px] bg-cream px-4 py-6 sm:rounded-b-[64px] sm:px-8 lg:rounded-b-[88px] lg:pt-16 lg:pb-8">
-          <div className="mx-auto grid w-full max-w-6xl items-center gap-4 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
-            <div className="flex justify-center lg:justify-start">
-              <div className="relative w-full max-w-[200px] sm:max-w-[360px] lg:max-w-[580px]">
+        <section className="reveal-card reveal-card-static flex items-center rounded-b-[36px] bg-cream px-4 py-5 sm:rounded-b-[64px] sm:px-8 lg:rounded-b-[88px] lg:pt-16 lg:pb-8">
+          <div className="mx-auto grid w-full max-w-6xl items-center gap-3 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
+            {/* Compact redesigned stats strip on mobile (hidden on desktop) */}
+            <div className="grid grid-cols-3 divide-x divide-line rounded-2xl border border-line/80 bg-white px-2 py-2.5 shadow-[0_6px_18px_rgba(22,60,72,0.05)] lg:hidden">
+              {[
+                { val: "04", label: "AI Tools" },
+                { val: "05+", label: "Languages" },
+                { val: "01", label: "ATS Format" },
+              ].map((stat) => (
+                <div key={stat.label} className="flex flex-col items-center px-1">
+                  <span className="font-display text-[22px] leading-none text-teal">
+                    {stat.val}
+                  </span>
+                  <span className="mt-1 font-condensed text-[11px] font-semibold uppercase tracking-[0.08em] text-secondary">
+                    {stat.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex justify-center rounded-3xl bg-peach/20 px-4 pt-2 pb-0 lg:justify-start lg:rounded-none lg:bg-transparent lg:p-0">
+              <div className="relative w-full max-w-[180px] sm:max-w-[260px] lg:max-w-[580px]">
                 <img
                   src="/assets/syllabus-woman-up.png"
                   alt="Learner raising hand toward tablet"
@@ -309,42 +328,39 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </div>
 
             <div>
-              <h2 className="mb-3 font-display text-[24px] font-normal tracking-[-0.01em] text-ink sm:mb-6 sm:text-[38px] lg:text-[44px]">
+              <h2 className="mb-2.5 font-display text-[24px] font-normal tracking-[-0.01em] text-ink sm:mb-5 sm:text-[38px] lg:mb-6 lg:text-[44px]">
                 How EduAgent works
               </h2>
 
-              <div className="relative space-y-2 sm:space-y-4">
+              <div className="relative space-y-2 lg:space-y-4">
                 {STEPS.map((step, i) => (
                   <div
                     key={step.num}
                     className={`relative ${
-                      step.offset ? "sm:pl-14" : "sm:pr-10"
+                      step.offset ? "lg:pl-14" : "lg:pr-10"
                     }`}
                   >
                     <button
                       onClick={() => onNavigate(step.page)}
-                      className="flex w-full items-start gap-3 rounded-2xl p-1 text-left sm:gap-4 sm:p-1.5"
+                      className="flex w-full items-center gap-3 rounded-2xl border border-line/80 bg-white px-3 py-2 text-left shadow-[0_4px_14px_rgba(22,60,72,0.05)] lg:items-start lg:gap-4 lg:border-0 lg:bg-transparent lg:p-1.5 lg:shadow-none"
                     >
-                      <span className="relative mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[48%_52%_58%_42%/52%_44%_56%_48%] bg-[#368da1] font-condensed text-[12px] font-bold text-white sm:h-10 sm:w-10 sm:text-[14px]">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#368da1] font-condensed text-[13px] font-bold text-white lg:mt-0.5 lg:h-10 lg:w-10 lg:rounded-[48%_52%_58%_42%/52%_44%_56%_48%] lg:text-[14px]">
                         {step.num}
-                        <span
-                          className="absolute -left-1.5 -top-0.5 h-2 w-2 rounded-full border border-ink/80 sm:-left-2 sm:-top-1 sm:h-2.5 sm:w-2.5"
-                          aria-hidden="true"
-                        />
-                        <span
-                          className="absolute -bottom-0.5 right-0 h-1.5 w-1.5 rounded-full bg-ink/85 sm:-bottom-1"
-                          aria-hidden="true"
-                        />
                       </span>
 
-                      <div className="flex-1">
-                        <h3 className="text-[14px] font-semibold leading-tight text-ink sm:text-[18px]">
+                      <div className="min-w-0 flex-1">
+                        <h3 className="text-[14px] font-semibold leading-tight text-ink lg:text-[18px]">
                           {step.title}
                         </h3>
-                        <p className="mt-0.5 max-w-md text-[11px] leading-snug text-secondary sm:mt-1 sm:text-[13px] sm:leading-relaxed">
+                        <p className="mt-0.5 line-clamp-2 max-w-md text-[11px] leading-snug text-secondary lg:mt-1 lg:line-clamp-none lg:text-[13px] lg:leading-relaxed">
                           {step.description}
                         </p>
                       </div>
+
+                      <ChevronRight
+                        className="h-4 w-4 shrink-0 text-teal/70 lg:hidden"
+                        aria-hidden="true"
+                      />
                     </button>
 
                     {i < STEPS.length - 1 && !step.offset && (
@@ -352,7 +368,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                         viewBox="0 0 80 96"
                         fill="none"
                         aria-hidden="true"
-                        className="pointer-events-none absolute -right-2 top-6 hidden h-20 w-14 text-[#368da1]/70 sm:block"
+                        className="pointer-events-none absolute -right-2 top-6 hidden h-20 w-14 text-[#368da1]/70 lg:block"
                       >
                         <path
                           d="M6 6 C68 12, 68 62, 42 88"
@@ -374,7 +390,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                         viewBox="0 0 80 96"
                         fill="none"
                         aria-hidden="true"
-                        className="pointer-events-none absolute -left-2 top-6 hidden h-20 w-14 text-[#368da1]/70 sm:block"
+                        className="pointer-events-none absolute -left-2 top-6 hidden h-20 w-14 text-[#368da1]/70 lg:block"
                       >
                         <path
                           d="M74 6 C12 12, 12 62, 38 88"
@@ -451,36 +467,60 @@ export function HomePage({ onNavigate }: HomePageProps) {
       <div className="reveal-slot">
         <section
           ref={cta.ref}
-          className="reveal-card-footer hero-gradient flex items-end overflow-hidden px-5 pt-8 pb-0 sm:px-10 sm:pt-10"
+          className="reveal-card-footer hero-gradient relative flex items-end overflow-hidden px-5 pt-6 pb-0 sm:px-10 sm:pt-10"
         >
-          <div className="relative mx-auto grid w-full max-w-6xl items-end gap-8 lg:grid-cols-[1.08fr_0.92fr]">
+          {/* Subtle decorative rings on mobile so footer never feels flat */}
+          <span
+            className="pointer-events-none -right-20 -top-20 h-60 w-60 rounded-full border border-white/15 lg:hidden"
+            aria-hidden="true"
+            style={{ position: "absolute" }}
+          />
+          <span
+            className="pointer-events-none -bottom-16 -left-16 h-52 w-52 rounded-full border border-white/10 lg:hidden"
+            aria-hidden="true"
+            style={{ position: "absolute" }}
+          />
+
+          <div className="relative z-10 mx-auto grid w-full max-w-6xl items-end gap-6 lg:grid-cols-[1.08fr_0.92fr] lg:gap-8">
             <div
-              className={`reveal-up flex flex-col items-start gap-4 py-8 sm:py-10 ${
+              className={`reveal-up flex flex-col items-start gap-3.5 py-6 sm:gap-4 sm:py-10 ${
                 cta.visible ? "is-visible" : ""
               }`}
             >
-              <div className="space-y-2.5 pb-3">
-                <h2 className="font-display text-[28px] font-normal leading-tight text-white sm:text-[34px]">
-                  Ready to ace your next interview?
-                </h2>
-                <p className="max-w-md text-[14px] leading-relaxed text-white/85">
-                  Research any topic, solve timed coding rounds, rehearse HR
-                  chats, and export a clean ATS resume.
-                </p>
-                <div className="pt-1">
-                  <button
-                    onClick={() => onNavigate("technical")}
-                    className="btn-peach inline-flex items-center px-8 py-2.5 text-[14px] uppercase"
-                  >
-                    <span>Start practicing</span>
-                  </button>
+              <div className="flex w-full items-end justify-between gap-4 pb-2">
+                <div className="space-y-2">
+                  <h2 className="font-display text-[24px] font-normal leading-tight text-white sm:text-[34px]">
+                    Ready to ace your next interview?
+                  </h2>
+                  <p className="max-w-md text-[12.5px] leading-relaxed text-white/85 sm:text-[14px]">
+                    Research any topic, solve timed coding rounds, rehearse HR
+                    chats, and export a clean ATS resume.
+                  </p>
+                  <div className="pt-1">
+                    <button
+                      onClick={() => onNavigate("technical")}
+                      className="btn-peach inline-flex items-center px-6 py-2 text-[13px] uppercase sm:px-8 sm:py-2.5 sm:text-[14px]"
+                    >
+                      <span>Start practicing</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Compact illustrated card accent visible on mobile/tablet */}
+                <div className="hidden shrink-0 flex-col items-center rounded-t-2xl border border-b-0 border-white/25 bg-teal/70 px-2.5 pt-2.5 pb-1 shadow-lg sm:flex lg:hidden">
+                  <img
+                    src="/assets/hero-man.png"
+                    alt=""
+                    aria-hidden="true"
+                    className="w-24 select-none object-contain"
+                  />
                 </div>
               </div>
 
               <div className="h-px w-full max-w-md bg-white/20" />
 
-              <BrandMark light size="md" />
-              <div className="flex flex-wrap items-center gap-6">
+              {/* Mobile: polished 2x2 glass tile links; Desktop: crisp inline row */}
+              <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-6">
                 {(
                   [
                     ["research", "RESEARCH"],
@@ -492,15 +532,19 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <button
                     key={id}
                     onClick={() => onNavigate(id)}
-                    className="font-condensed text-[15px] font-semibold uppercase tracking-[0.08em] text-white/90 transition-colors hover:text-peach"
+                    className="rounded-xl border border-white/25 bg-white/10 px-3 py-2 text-center font-condensed text-[13px] font-semibold uppercase tracking-[0.08em] text-white backdrop-blur-sm transition-colors hover:border-peach hover:text-peach sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:text-[15px] sm:text-white/90 sm:backdrop-blur-none"
                   >
                     {label}
                   </button>
                 ))}
               </div>
-              <p className="text-[11px] uppercase tracking-[0.08em] text-white/75">
-                © 2026 EduAgent. All rights reserved.
-              </p>
+
+              <div className="flex w-full flex-wrap items-center justify-between gap-2 pt-1">
+                <BrandMark light size="md" />
+                <p className="text-[10.5px] uppercase tracking-[0.08em] text-white/75 sm:text-[11px]">
+                  © 2026 EduAgent. All rights reserved.
+                </p>
+              </div>
             </div>
 
             <div className="relative hidden min-h-[320px] items-end justify-center lg:flex">

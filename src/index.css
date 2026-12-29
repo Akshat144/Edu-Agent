@@ -448,16 +448,16 @@
   z-index: 3;
   margin-top: -100vh;
   margin-top: -100dvh;
-  height: 200vh;
-  height: 200dvh;
+  height: 245vh;
+  height: 245dvh;
 }
 
 .reveal-slot:nth-child(3) {
   z-index: 2;
   margin-top: -100vh;
   margin-top: -100dvh;
-  height: 200vh;
-  height: 200dvh;
+  height: 245vh;
+  height: 245dvh;
 }
 
 .reveal-slot:nth-child(4) {
