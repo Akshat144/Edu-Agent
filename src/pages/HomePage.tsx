@@ -157,6 +157,35 @@ const FEATURE_CARDS: Array<{
 export function HomePage({ onNavigate }: HomePageProps) {
   const stats = useReveal<HTMLDivElement>();
   const cta = useReveal<HTMLElement>(0.2);
+  const cardsSlotRef = useRef<HTMLDivElement | null>(null);
+  const [cardArtVisible, setCardArtVisible] = useState(false);
+
+  useEffect(() => {
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const el = cardsSlotRef.current;
+      if (!el) return;
+      const top = el.getBoundingClientRect().top;
+      const vh = window.innerHeight || 1;
+      if (top <= -vh * 0.45) {
+        setCardArtVisible(true);
+      } else if (top >= -vh * 0.05) {
+        setCardArtVisible(false);
+      }
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
 
   return (
     <div className="reveal-wrapper bg-cream text-ink">
@@ -260,11 +289,19 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <section className="reveal-card reveal-card-static flex items-center rounded-b-[56px] bg-cream px-5 pt-16 pb-8 sm:rounded-b-[88px] sm:px-8">
           <div className="mx-auto grid w-full max-w-6xl items-center gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
             <div className="flex justify-center lg:justify-start">
-              <img
-                src="/assets/syllabus-woman-up.png"
-                alt="Learner raising hand toward tablet"
-                className="block w-full max-w-[460px] select-none object-contain lg:max-w-[600px]"
-              />
+              <div className="relative w-full max-w-[460px] lg:max-w-[600px]">
+                <img
+                  src="/assets/syllabus-woman-up.png"
+                  alt="Learner raising hand toward tablet"
+                  className="woman-frame-a block w-full select-none object-contain"
+                />
+                <img
+                  src="/assets/syllabus-woman-click.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="woman-frame-b absolute inset-0 block w-full select-none object-contain"
+                />
+              </div>
             </div>
 
             <div>
@@ -358,12 +395,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </section>
       </div>
 
-      {/* Card 3 (z-index: 2): Feature Cards — completely static, revealed fixed under Card 2 */}
-      <div id="features" className="reveal-slot">
+      {/* Card 3 (z-index: 2): Feature Cards — text static, bottom images animate upward later */}
+      <div id="features" ref={cardsSlotRef} className="reveal-slot">
         <section className="reveal-card reveal-card-static band-gradient-reverse flex flex-col justify-end overflow-hidden rounded-b-[56px] px-5 pt-20 pb-0 sm:rounded-b-[88px] sm:px-8">
           <div className="relative mx-auto w-full max-w-6xl">
             <div className="grid gap-7 md:grid-cols-3">
-              {FEATURE_CARDS.map((card) => (
+              {FEATURE_CARDS.map((card, i) => (
                 <button
                   key={card.id}
                   onClick={() => onNavigate(card.id)}
@@ -386,7 +423,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       Read more
                       <ArrowRight className="h-4 w-4" />
                     </span>
-                    <div className="-mr-4 -mb-4">
+                    <div
+                      style={{ transitionDelay: `${260 + i * 160}ms` }}
+                      className={`card-art-up -mr-4 -mb-4 ${
+                        cardArtVisible ? "is-visible" : ""
+                      }`}
+                    >
                       <img
                         src={card.art}
                         alt={card.artAlt}

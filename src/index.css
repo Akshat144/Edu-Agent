@@ -462,11 +462,25 @@
   width: 100%;
 }
 
-/* Middle cards (Syllabus & Feature Cards): completely static, no fade/scale/parallax/transitions */
+/* Middle cards (Syllabus & Feature Cards): keep text/layout static, allow woman click loop & card art upward reveal */
 .reveal-card-static,
-.reveal-card-static * {
+.reveal-card-static *:not(.woman-frame-a):not(.woman-frame-b):not(.card-art-up) {
   transition: none !important;
   animation: none !important;
+}
+
+/* ── Upward appearing animation for bottom images inside feature cards ── */
+.card-art-up {
+  opacity: 0;
+  transform: translateY(56px);
+  transition:
+    opacity 780ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 840ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-art-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* ── Subtle inner-page header banner ── */
