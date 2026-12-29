@@ -615,7 +615,7 @@
 @media print {
   @page {
     size: A4 portrait;
-    margin: 0.35in 0.42in;
+    margin: 0;
   }
 
   html,
@@ -639,10 +639,11 @@
   }
 
   .resume-sheet {
+    box-sizing: border-box !important;
     box-shadow: none !important;
     border: none !important;
     border-radius: 0 !important;
-    padding: 0 !important;
+    padding: 0.35in 0.42in !important;
     margin: 0 !important;
     max-width: none !important;
     min-height: 0 !important;
