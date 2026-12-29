@@ -51,7 +51,9 @@ function useUncoverProgress<T extends HTMLElement>(
       const start = vh * startRatio;
       const end = vh * endRatio;
       const raw = (start - rect.top) / Math.max(1, start - end);
-      const clamped = Math.max(0, Math.min(1, raw));
+      const atBottom =
+        window.scrollY + vh >= document.documentElement.scrollHeight - 4;
+      const clamped = atBottom ? 1 : Math.max(0, Math.min(1, raw));
       setProgress(clamped);
     };
 
@@ -200,9 +202,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
   const cards = useReveal<HTMLElement>(0.1);
   const cta = useReveal<HTMLElement>(0.2);
 
-  const syllabusUncover = useUncoverProgress<HTMLElement>(0.78, 0.04);
-  const cardsUncover = useUncoverProgress<HTMLElement>(1.0, 0.12);
-  const ctaUncover = useUncoverProgress<HTMLElement>(1.0, 0.18);
+  const syllabusUncover = useUncoverProgress<HTMLElement>(0.86, 0.08);
+  const cardsUncover = useUncoverProgress<HTMLElement>(0.92, 0.28);
+  const ctaUncover = useUncoverProgress<HTMLElement>(0.95, 0.46);
 
   const setSyllabusRef = (node: HTMLElement | null) => {
     syllabus.ref.current = node;
@@ -219,10 +221,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
     ctaUncover.ref.current = node;
   };
 
-  const womanOffset = Math.round((1 - syllabusUncover.progress) * -520);
-  const syllabusTextOffset = Math.round((1 - syllabusUncover.progress) * -520);
-  const cardsOffset = Math.round((1 - cardsUncover.progress) * -420);
-  const ctaOffset = Math.round((1 - ctaUncover.progress) * -320);
+  const womanOffset = Math.round((1 - syllabusUncover.progress) * -720);
+  const syllabusTextOffset = Math.round((1 - syllabusUncover.progress) * -760);
+  const cardsOffset = Math.round((1 - cardsUncover.progress) * -640);
+  const ctaOffset = Math.round((1 - ctaUncover.progress) * -520);
 
   return (
     <div className="bg-cream text-ink">
@@ -321,12 +323,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
         ref={setSyllabusRef}
         className="relative z-20 -mt-[88px] rounded-b-[88px] bg-cream pt-[128px] pb-24 [overflow-x:clip] sm:-mt-[116px] sm:rounded-b-[116px] sm:pt-[168px] sm:pb-28"
       >
-        <div className="mx-auto grid max-w-6xl items-start gap-14 px-5 sm:px-8 lg:grid-cols-[0.88fr_1.12fr] lg:gap-24">
+        <div className="mx-auto grid max-w-6xl items-start gap-12 px-5 sm:px-8 lg:grid-cols-[1.06fr_0.94fr] lg:gap-14">
           {/* Sticky animated woman: starts deeper behind the upper sheet and uncovers downward on scroll */}
-          <div className="relative flex justify-center lg:sticky lg:top-28 lg:justify-start lg:self-start">
+          <div className="relative flex justify-center lg:sticky lg:top-24 lg:justify-start lg:self-start">
             <div
               style={{ transform: `translateY(${womanOffset}px)` }}
-              className="relative w-full max-w-[460px] will-change-transform"
+              className="relative w-full max-w-[600px] lg:max-w-[640px] will-change-transform"
             >
               <img
                 src="/assets/syllabus-woman-up.png"
