@@ -54,24 +54,17 @@ const NAV_LINKS: Array<{ id: PageId; label: string }> = [
 ];
 
 export function Navbar({ activePage, onNavigate }: NavbarProps) {
-  const isHome = activePage === "home";
   const [signInOpen, setSignInOpen] = useState(false);
 
   return (
     <>
-      <header
-        className={`no-print z-40 w-full transition-colors ${
-          isHome
-            ? "absolute top-0 left-0 right-0 bg-transparent"
-            : "sticky top-0 border-b border-line bg-cream/95 backdrop-blur-md"
-        }`}
-      >
+      <header className="no-print absolute top-0 left-0 right-0 z-40 w-full bg-transparent">
         <div className="animate-drop mx-auto flex h-20 max-w-6xl items-center justify-between px-5 sm:px-8">
           <button
             onClick={() => onNavigate("home")}
             className="text-left focus:outline-none"
           >
-            <BrandMark light={isHome} size="lg" />
+            <BrandMark light size="lg" />
           </button>
 
           <nav className="hidden items-center gap-10 md:flex" aria-label="Primary">
@@ -82,13 +75,9 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                   key={id}
                   onClick={() => onNavigate(id)}
                   className={`font-condensed text-[17px] font-semibold tracking-[0.07em] transition-opacity ${
-                    isHome
-                      ? active
-                        ? "text-white underline underline-offset-4"
-                        : "text-white/95 hover:text-peach"
-                      : active
-                        ? "text-teal underline underline-offset-4"
-                        : "text-secondary hover:text-teal"
+                    active
+                      ? "text-white underline underline-offset-4"
+                      : "text-white/95 hover:text-peach"
                   }`}
                 >
                   {label}
@@ -99,11 +88,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
 
           <button
             onClick={() => setSignInOpen(true)}
-            className={`btn-signin px-10 py-3.5 text-[16px] uppercase ${
-              isHome
-                ? "bg-white text-ink shadow-sm"
-                : "border border-line-strong bg-white text-ink shadow-sm"
-            }`}
+            className="btn-signin bg-white px-10 py-3.5 text-[16px] uppercase text-ink shadow-sm"
           >
             Sign in
           </button>
@@ -118,13 +103,9 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                 key={id}
                 onClick={() => onNavigate(id)}
                 className={`shrink-0 rounded-full px-3.5 py-1 font-condensed text-xs font-bold tracking-[0.08em] ${
-                  isHome
-                    ? active
-                      ? "bg-white text-ink"
-                      : "border border-white/30 text-white"
-                    : active
-                      ? "bg-teal text-white"
-                      : "border border-line text-secondary"
+                  active
+                    ? "bg-white text-ink"
+                    : "border border-white/30 text-white"
                 }`}
               >
                 {label}

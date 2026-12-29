@@ -92,7 +92,7 @@ export function ResumePage() {
   }
 
   return (
-    <div className="min-h-[calc(100vh-96px)] bg-cream pb-12 print-only-full">
+    <div className="hero-gradient min-h-screen pb-12 print:min-h-0 print:bg-white print:bg-none print:pb-0 print-only-full">
       <PageHeader
         eyebrow="ATS Resume Builder"
         title="Single-page navy serif resume"
@@ -124,7 +124,7 @@ export function ResumePage() {
         }
       />
 
-      <div className="relative z-10 mx-auto -mt-10 max-w-[1520px] px-5 sm:px-8 print-only-full">
+      <div className="relative z-10 mx-auto max-w-[1520px] px-5 sm:px-8 print-only-full">
         <div className="grid gap-6 xl:grid-cols-[minmax(380px,460px)_1fr] print-only-full">
         {/* Left: Editor Panel */}
         <div className="no-print space-y-4">

@@ -100,14 +100,14 @@ export function HrPage() {
 
   if (stage === "setup") {
     return (
-      <div className="min-h-[calc(100vh-96px)] bg-cream pb-16">
+      <div className="hero-gradient min-h-screen pb-16">
         <PageHeader
           eyebrow="HR Interview"
           title="Practice behavioral questions"
           subtitle="Have a realistic multi-turn conversation tailored to your role and experience."
         />
 
-        <div className="relative z-10 mx-auto -mt-10 max-w-xl px-5 sm:px-8">
+        <div className="relative z-10 mx-auto max-w-xl px-5 sm:px-8">
           <form onSubmit={startInterview} className="panel space-y-5 p-6 sm:p-7">
           <div>
             <label
@@ -189,8 +189,8 @@ export function HrPage() {
 
   if (stage === "report") {
     return (
-      <div className="mx-auto max-w-4xl px-5 py-10 sm:px-8">
-        <div className="panel prose-doc p-6 sm:p-8">
+      <div className="hero-gradient min-h-screen px-5 pt-28 pb-16 sm:px-8">
+        <div className="panel prose-doc mx-auto max-w-4xl p-6 sm:p-8">
           <div className="mb-5 flex items-center justify-between border-b border-line pb-4">
             <span className="text-base font-bold text-ink">
               HR feedback report
@@ -210,7 +210,8 @@ export function HrPage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-5 py-8 sm:px-8">
+    <div className="hero-gradient min-h-screen px-5 pt-28 pb-12 sm:px-8">
+      <div className="mx-auto max-w-3xl">
       <div className="panel mb-4 flex items-center justify-between px-5 py-3.5">
         <div className="text-sm text-secondary">
           <span className="font-bold text-ink">{config.role}</span> ·{" "}
@@ -274,6 +275,7 @@ export function HrPage() {
           Send
         </button>
       </form>
+      </div>
     </div>
   );
 }

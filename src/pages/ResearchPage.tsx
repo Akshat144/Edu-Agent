@@ -40,14 +40,14 @@ export function ResearchPage({ initialTopic = "" }: ResearchPageProps) {
   }
 
   return (
-    <div className="min-h-[calc(100vh-96px)] bg-cream pb-16">
+    <div className="hero-gradient min-h-screen pb-16">
       <PageHeader
         eyebrow="Research Agent"
         title="Generate a structured study guide"
         subtitle="Enter any topic to get clear explanations, organized headers, and key takeaways."
       />
 
-      <div className="relative z-10 mx-auto -mt-10 max-w-4xl px-5 sm:px-8">
+      <div className="relative z-10 mx-auto max-w-4xl px-5 sm:px-8">
         <form onSubmit={handleResearch} className="panel mb-8 p-6 sm:p-7">
         <label
           htmlFor="research-topic"
