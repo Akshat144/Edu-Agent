@@ -21,7 +21,7 @@ function useReveal<T extends HTMLElement>() {
           observer.unobserve(el);
         }
       },
-      { threshold: 0.08 }
+      { threshold: 0.05, rootMargin: "0px 0px -40px 0px" }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -183,13 +183,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
 
           <div className="relative flex items-end justify-center lg:justify-end">
-            {/* Flying paper plane */}
             <img
               src="/assets/paper-plane.png"
               alt=""
               className="animate-plane pointer-events-none absolute -top-2 right-0 z-10 w-24 select-none sm:w-28"
             />
-            {/* Gently animated hero man */}
             <img
               src="/assets/hero-man.png"
               alt="Student working on a laptop"
@@ -199,13 +197,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 2. Gradient-backed Numbers Card with clearly visible cream mosaic circle background */}
+      {/* 2. Numbers Card inside teal→peach gradient with separate mosaic layer & peach blobs (matching image_3.png) */}
       <section
         ref={stats.ref}
-        className="band-gradient mosaic-backdrop relative overflow-hidden px-5 pt-10 pb-16 sm:px-8 sm:pt-12 sm:pb-20"
+        className="band-gradient relative overflow-hidden rounded-b-[56px] px-5 pt-10 pb-14 sm:px-8 sm:pt-12 sm:pb-16"
       >
+        <div className="mosaic-layer" aria-hidden="true" />
+
         <div
-          className={`reveal-up relative mx-auto max-w-6xl rounded-[44px] bg-cream px-6 py-12 shadow-[0_18px_48px_rgba(22,60,72,0.12)] sm:px-12 sm:py-16 ${
+          className={`reveal-up relative z-10 mx-auto max-w-6xl rounded-[52px] bg-[#f8f0e8] px-6 py-12 shadow-[0_14px_40px_rgba(22,60,72,0.08)] sm:px-12 sm:py-16 ${
             stats.visible ? "is-visible" : ""
           }`}
         >
@@ -239,20 +239,23 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   idx < 2 ? "sm:border-r sm:border-dashed sm:border-line-strong" : ""
                 }`}
               >
-                <div className="relative inline-block text-[48px] font-bold tracking-tight text-ink sm:text-[56px]">
-                  <CountNumber
-                    target={item.target}
-                    prefix={item.prefix}
-                    suffix={item.suffix}
-                    pad={item.pad}
-                    active={stats.visible}
-                  />
+                <div className="relative inline-flex items-center justify-center px-3 py-2">
+                  <span className="stat-blob" aria-hidden="true" />
+                  <span className="relative z-10 text-[48px] font-bold tracking-tight text-ink sm:text-[56px]">
+                    <CountNumber
+                      target={item.target}
+                      prefix={item.prefix}
+                      suffix={item.suffix}
+                      pad={item.pad}
+                      active={stats.visible}
+                    />
+                  </span>
                   <span
-                    className="absolute -right-5 top-1 h-4 w-4 rounded-full border-2 border-ink/80"
+                    className="absolute -right-2 top-1 z-10 h-4 w-4 rounded-full border-2 border-ink"
                     aria-hidden="true"
                   />
                 </div>
-                <p className="mx-auto mt-3 max-w-[240px] text-[13px] leading-relaxed text-secondary">
+                <p className="relative z-10 mx-auto mt-3 max-w-[240px] text-[13px] leading-relaxed text-secondary">
                   {item.text}
                 </p>
               </div>
@@ -261,10 +264,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 3. Syllabus / Woman Clicking Tablet Section (stays completely still vertically!) */}
+      {/* 3. Syllabus / Woman Clicking Tablet Section (zero vertical movement!) */}
       <section
         ref={syllabus.ref}
-        className="relative overflow-hidden bg-cream pt-16 pb-20 sm:pt-20 sm:pb-24"
+        className="relative overflow-hidden bg-cream pt-16 pb-16 sm:pt-20 sm:pb-20"
       >
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[0.95fr_1.05fr]">
           <div
@@ -300,7 +303,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   style={{ transitionDelay: `${i * 80}ms` }}
                   className="group flex w-full items-start gap-4 rounded-2xl p-3 text-left transition-colors hover:bg-white/75"
                 >
-                  <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-teal font-condensed text-base font-bold text-white">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-teal font-condensed text-base font-bold text-white">
                     {step.num}
                   </span>
                   <div className="flex-1">
@@ -321,11 +324,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 4. Tall Feature Cards Section (fill from left & right sides to solid white, NO half circles, NO extra button!) */}
+      {/* 4. Tall Feature Cards flush to bottom border (NO bottom gap, side-in solid white hover fill!) */}
       <section
         id="features"
         ref={cards.ref}
-        className="band-gradient-reverse relative overflow-hidden rounded-b-[48px] px-5 py-20 sm:px-8 sm:py-24"
+        className="band-gradient-reverse relative overflow-hidden rounded-b-[48px] px-5 pt-20 pb-0 sm:px-8 sm:pt-24"
       >
         <div className="relative mx-auto max-w-6xl">
           <div className="grid gap-7 md:grid-cols-3">
@@ -334,7 +337,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 key={card.id}
                 onClick={() => onNavigate(card.id)}
                 style={{ transitionDelay: `${i * 110}ms` }}
-                className={`feature-card-fill reveal-up group relative flex min-h-[470px] flex-col justify-between rounded-[24px] p-8 text-left shadow-[0_14px_38px_rgba(22,60,72,0.12)] ${
+                className={`feature-card-fill reveal-up group relative flex min-h-[480px] flex-col justify-between rounded-t-[24px] rounded-b-none p-8 text-left shadow-[0_14px_38px_rgba(22,60,72,0.12)] ${
                   cards.visible ? "is-visible" : ""
                 }`}
               >
@@ -367,22 +370,22 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 5. Bottom CTA Band — right card extends flush all the way to the bottom edge! */}
+      {/* 5. Bottom CTA Band matching image_4.png: flush teal card, 2 growing peach leaves, scroll plane & popping circles */}
       <section
         ref={cta.ref}
-        className="hero-gradient relative mx-0 mt-12 overflow-hidden rounded-[44px] px-5 pt-16 pb-0 sm:mx-6 sm:px-12 sm:pt-20"
+        className="hero-gradient relative mt-14 overflow-hidden rounded-b-[52px] px-5 pt-0 pb-0 sm:px-10"
       >
-        <div
-          className={`reveal-up mx-auto grid max-w-6xl items-end gap-10 lg:grid-cols-[1.1fr_0.9fr] ${
-            cta.visible ? "is-visible" : ""
-          }`}
-        >
-          <div className="pb-16 sm:pb-20">
-            <h2 className="text-[36px] font-medium tracking-[-0.02em] text-white sm:text-[46px]">
-              Still have a topic to study?
+        <div className="relative mx-auto grid max-w-6xl items-end gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+          <div
+            className={`reveal-up py-16 sm:py-20 ${
+              cta.visible ? "is-visible" : ""
+            }`}
+          >
+            <h2 className="text-[38px] font-medium tracking-[-0.02em] text-white sm:text-[50px]">
+              Still have questions?
             </h2>
-            <p className="mt-3 max-w-md text-[15px] leading-relaxed text-white/90">
-              Type any subject below and jump straight into the Research Agent
+            <p className="mt-3 max-w-md text-[15px] leading-relaxed text-white/90 sm:text-[16px]">
+              Enter any topic below and jump straight into the Research Agent
               for a structured study guide.
             </p>
             <form
@@ -394,7 +397,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 value={quickTopic}
                 onChange={(e) => setQuickTopic(e.target.value)}
                 placeholder="Your topic"
-                className="flex-1 rounded-full border border-white/60 bg-white/10 px-6 py-4 text-sm text-white placeholder:text-white/80 focus:border-white focus:bg-white/20 focus:outline-none"
+                className="flex-1 rounded-full border border-white/70 bg-white/10 px-6 py-4 text-sm text-white placeholder:text-white/85 focus:border-white focus:bg-white/20 focus:outline-none"
               />
               <button
                 type="submit"
@@ -405,20 +408,65 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </form>
           </div>
 
-          <div className="relative hidden items-end justify-end lg:flex">
+          <div className="relative hidden min-h-[380px] items-end justify-center lg:flex">
+            {/* Scroll-triggered flying paper plane */}
             <img
               src="/assets/paper-plane.png"
               alt=""
-              className="animate-plane pointer-events-none absolute left-4 top-8 w-20 select-none"
+              className={`cta-plane pointer-events-none absolute left-2 top-8 z-20 w-20 select-none ${
+                cta.visible ? "is-visible" : ""
+              }`}
             />
-            <div className="flex w-[320px] flex-col justify-between rounded-t-[36px] bg-teal px-6 pt-8 pb-6 shadow-[0_-10px_40px_rgba(16,52,64,0.18)]">
+
+            {/* Floating circles popping outward on scroll */}
+            <span
+              className={`cta-pop absolute left-6 top-44 z-10 h-5 w-5 rounded-full bg-peach ${
+                cta.visible ? "is-visible" : ""
+              }`}
+              aria-hidden="true"
+            />
+            <span
+              className={`cta-pop absolute left-16 top-60 z-10 h-2.5 w-2.5 rounded-full bg-ink ${
+                cta.visible ? "is-visible" : ""
+              }`}
+              aria-hidden="true"
+            />
+            <span
+              className={`cta-pop absolute right-8 top-10 z-10 h-5 w-5 rounded-full border-2 border-ink ${
+                cta.visible ? "is-visible" : ""
+              }`}
+              aria-hidden="true"
+            />
+
+            {/* Two peach organic leaves growing outward behind the teal card */}
+            <div
+              className={`cta-leaf-left absolute bottom-0 left-8 z-0 h-[190px] w-[140px] rounded-tl-[120px] rounded-tr-[40px] border border-ink/50 bg-peach ${
+                cta.visible ? "is-visible" : ""
+              }`}
+              aria-hidden="true"
+            />
+            <div
+              className={`cta-leaf-right absolute bottom-0 right-6 z-0 h-[250px] w-[150px] rounded-tl-[60px] rounded-tr-[110px] border border-ink/50 bg-peach ${
+                cta.visible ? "is-visible" : ""
+              }`}
+              aria-hidden="true"
+            />
+
+            {/* Flush top-to-bottom teal card with gently animated man */}
+            <div className="relative z-10 flex h-full w-[290px] flex-col justify-between rounded-t-[32px] border border-b-0 border-ink/40 bg-teal px-6 pt-8 pb-6">
               <img
                 src="/assets/hero-man.png"
-                alt=""
-                className="animate-man mx-auto mb-5 w-56 select-none object-contain"
+                alt="Student working on a laptop"
+                className="animate-man mx-auto mb-5 w-52 select-none object-contain"
               />
-              <div className="text-[15px] font-medium leading-snug text-white">
-                The ideal workspace to prepare for technical & HR interviews.
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/90">
+                  EduAgent
+                </div>
+                <p className="mt-1.5 text-[14px] leading-snug text-white">
+                  The ideal workspace to learn and prepare for{" "}
+                  <strong>all interviews</strong>.
+                </p>
               </div>
             </div>
           </div>
