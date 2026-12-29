@@ -148,21 +148,15 @@ const FEATURE_CARDS: Array<{
 ];
 
 export function HomePage({ onNavigate }: HomePageProps) {
-  const [quickTopic, setQuickTopic] = useState("");
-  const stats = useReveal<HTMLElement>();
+  const stats = useReveal<HTMLDivElement>();
   const syllabus = useReveal<HTMLElement>();
   const cards = useReveal<HTMLElement>();
   const cta = useReveal<HTMLElement>();
 
-  function handleQuickStart(e: React.FormEvent) {
-    e.preventDefault();
-    onNavigate("research", quickTopic.trim());
-  }
-
   return (
     <div className="bg-cream text-ink">
-      {/* 1. Hero Section (transparent Navbar floats directly inside) */}
-      <section className="hero-gradient relative overflow-hidden pt-32 pb-16 sm:pt-36 sm:pb-24">
+      {/* 1 + 2. Unified Hero + Numbers Section on ONE seamless gradient with NO dots */}
+      <section className="hero-gradient relative overflow-hidden rounded-b-[56px] pt-32 pb-14 sm:pt-36 sm:pb-16">
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[0.95fr_1.05fr]">
           <div>
             <h1 className="animate-drop delay-100 text-[44px] font-medium leading-[1.08] tracking-[-0.02em] text-white sm:text-[58px] lg:text-[66px]">
@@ -195,76 +189,72 @@ export function HomePage({ onNavigate }: HomePageProps) {
             />
           </div>
         </div>
-      </section>
 
-      {/* 2. Numbers Card inside teal→peach gradient with separate mosaic layer & peach blobs (matching image_3.png) */}
-      <section
-        ref={stats.ref}
-        className="band-gradient relative overflow-hidden rounded-b-[56px] px-5 pt-10 pb-14 sm:px-8 sm:pt-12 sm:pb-16"
-      >
-        <div className="mosaic-layer" aria-hidden="true" />
-
+        {/* Numbers card sits seamlessly inside the SAME hero gradient (no seam, no dots!) */}
         <div
-          className={`reveal-up relative z-10 mx-auto max-w-6xl rounded-[52px] bg-[#f8f0e8] px-6 py-12 shadow-[0_14px_40px_rgba(22,60,72,0.08)] sm:px-12 sm:py-16 ${
+          ref={stats.ref}
+          className={`reveal-up relative z-10 mx-auto mt-10 max-w-6xl px-5 sm:mt-14 sm:px-8 ${
             stats.visible ? "is-visible" : ""
           }`}
         >
-          <div className="grid gap-10 sm:grid-cols-3 sm:gap-0">
-            {[
-              {
-                target: 4,
-                prefix: ".",
-                suffix: "",
-                pad: 2,
-                text: "Specialized tools covering research, coding rounds, HR prep, and ATS resume building.",
-              },
-              {
-                target: 5,
-                prefix: ".",
-                suffix: "+",
-                pad: 2,
-                text: "Programming languages supported for instant technical code evaluation.",
-              },
-              {
-                target: 1,
-                prefix: ".",
-                suffix: "",
-                pad: 2,
-                text: "Classic single-page navy serif resume format ready for clean PDF export.",
-              },
-            ].map((item, idx) => (
-              <div
-                key={idx}
-                className={`px-6 text-center ${
-                  idx < 2 ? "sm:border-r sm:border-dashed sm:border-line-strong" : ""
-                }`}
-              >
-                <div className="relative inline-flex items-center justify-center px-3 py-2">
-                  <span className="stat-blob" aria-hidden="true" />
-                  <span className="relative z-10 text-[48px] font-bold tracking-tight text-ink sm:text-[56px]">
-                    <CountNumber
-                      target={item.target}
-                      prefix={item.prefix}
-                      suffix={item.suffix}
-                      pad={item.pad}
-                      active={stats.visible}
+          <div className="rounded-[52px] bg-[#f8f0e8] px-6 py-12 shadow-[0_14px_40px_rgba(22,60,72,0.08)] sm:px-12 sm:py-16">
+            <div className="grid gap-10 sm:grid-cols-3 sm:gap-0">
+              {[
+                {
+                  target: 4,
+                  prefix: ".",
+                  suffix: "",
+                  pad: 2,
+                  text: "Specialized tools covering research, coding rounds, HR prep, and ATS resume building.",
+                },
+                {
+                  target: 5,
+                  prefix: ".",
+                  suffix: "+",
+                  pad: 2,
+                  text: "Programming languages supported for instant technical code evaluation.",
+                },
+                {
+                  target: 1,
+                  prefix: ".",
+                  suffix: "",
+                  pad: 2,
+                  text: "Classic single-page navy serif resume format ready for clean PDF export.",
+                },
+              ].map((item, idx) => (
+                <div
+                  key={idx}
+                  className={`px-6 text-center ${
+                    idx < 2 ? "sm:border-r sm:border-dashed sm:border-line-strong" : ""
+                  }`}
+                >
+                  <div className="relative inline-flex items-center justify-center px-3 py-2">
+                    <span className="stat-blob" aria-hidden="true" />
+                    <span className="relative z-10 text-[48px] font-bold tracking-tight text-ink sm:text-[56px]">
+                      <CountNumber
+                        target={item.target}
+                        prefix={item.prefix}
+                        suffix={item.suffix}
+                        pad={item.pad}
+                        active={stats.visible}
+                      />
+                    </span>
+                    <span
+                      className="absolute -right-2 top-1 z-10 h-4 w-4 rounded-full border-2 border-ink"
+                      aria-hidden="true"
                     />
-                  </span>
-                  <span
-                    className="absolute -right-2 top-1 z-10 h-4 w-4 rounded-full border-2 border-ink"
-                    aria-hidden="true"
-                  />
+                  </div>
+                  <p className="relative z-10 mx-auto mt-3 max-w-[240px] text-[13px] leading-relaxed text-secondary">
+                    {item.text}
+                  </p>
                 </div>
-                <p className="relative z-10 mx-auto mt-3 max-w-[240px] text-[13px] leading-relaxed text-secondary">
-                  {item.text}
-                </p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 3. Syllabus / Woman Clicking Tablet Section (zero vertical movement!) */}
+      {/* 3. Syllabus / Woman Clicking Tablet Section (single uncropped frame — ZERO jump!) */}
       <section
         ref={syllabus.ref}
         className="relative overflow-hidden bg-cream pt-16 pb-16 sm:pt-20 sm:pb-20"
@@ -275,19 +265,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
               syllabus.visible ? "is-visible" : ""
             }`}
           >
-            <div className="relative w-full max-w-[460px]">
-              <img
-                src="/assets/syllabus-woman-1.png"
-                alt="Learner tapping tablet"
-                className="woman-frame-a block w-full select-none object-contain"
-              />
-              <img
-                src="/assets/syllabus-woman-2.png"
-                alt=""
-                aria-hidden="true"
-                className="woman-frame-b absolute inset-0 block w-full select-none object-contain"
-              />
-            </div>
+            <img
+              src="/assets/syllabus-woman.png"
+              alt="Learner using a tablet with laptop analytics"
+              className="block w-full max-w-[460px] select-none object-contain"
+            />
           </div>
 
           <div className={`reveal-down ${syllabus.visible ? "is-visible" : ""}`}>
@@ -324,7 +306,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 4. Tall Feature Cards flush to bottom border (NO bottom gap, side-in solid white hover fill!) */}
+      {/* 4. Tall Feature Cards flush to bottom border (side-in solid white hover fill) */}
       <section
         id="features"
         ref={cards.ref}
@@ -370,46 +352,42 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 5. Bottom CTA Band matching image_4.png: flush teal card, 2 growing peach leaves, scroll plane & popping circles */}
+      {/* 5. Closing Brand Band (no separate footer, no search bar, no "Still have questions?") */}
       <section
         ref={cta.ref}
-        className="hero-gradient relative mt-14 overflow-hidden rounded-b-[52px] px-5 pt-0 pb-0 sm:px-10"
+        className="hero-gradient relative mt-14 overflow-hidden px-5 pt-0 pb-0 sm:px-10"
       >
         <div className="relative mx-auto grid max-w-6xl items-end gap-10 lg:grid-cols-[1.05fr_0.95fr]">
           <div
-            className={`reveal-up py-16 sm:py-20 ${
+            className={`reveal-up flex flex-col items-start gap-6 py-16 sm:py-20 ${
               cta.visible ? "is-visible" : ""
             }`}
           >
-            <h2 className="text-[38px] font-medium tracking-[-0.02em] text-white sm:text-[50px]">
-              Still have questions?
-            </h2>
-            <p className="mt-3 max-w-md text-[15px] leading-relaxed text-white/90 sm:text-[16px]">
-              Enter any topic below and jump straight into the Research Agent
-              for a structured study guide.
+            <BrandMark light size="lg" />
+            <div className="flex flex-wrap items-center gap-7">
+              {(
+                [
+                  ["research", "RESEARCH"],
+                  ["technical", "TECHNICAL"],
+                  ["hr", "HR"],
+                  ["resume", "RESUME"],
+                ] as Array<[PageId, string]>
+              ).map(([id, label]) => (
+                <button
+                  key={id}
+                  onClick={() => onNavigate(id)}
+                  className="font-condensed text-[16px] font-semibold uppercase tracking-[0.08em] text-white/90 transition-colors hover:text-peach"
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <p className="text-[12px] uppercase tracking-[0.08em] text-white/80">
+              © 2026 EduAgent. All rights reserved.
             </p>
-            <form
-              onSubmit={handleQuickStart}
-              className="mt-8 flex flex-col gap-3 sm:max-w-lg sm:flex-row"
-            >
-              <input
-                type="text"
-                value={quickTopic}
-                onChange={(e) => setQuickTopic(e.target.value)}
-                placeholder="Your topic"
-                className="flex-1 rounded-full border border-white/70 bg-white/10 px-6 py-4 text-sm text-white placeholder:text-white/85 focus:border-white focus:bg-white/20 focus:outline-none"
-              />
-              <button
-                type="submit"
-                className="btn-peach px-10 py-4 text-[15px] uppercase whitespace-nowrap"
-              >
-                <span>Open guide</span>
-              </button>
-            </form>
           </div>
 
-          <div className="relative hidden min-h-[380px] items-end justify-center lg:flex">
-            {/* Scroll-triggered flying paper plane */}
+          <div className="relative hidden min-h-[360px] items-end justify-center lg:flex">
             <img
               src="/assets/paper-plane.png"
               alt=""
@@ -418,7 +396,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
               }`}
             />
 
-            {/* Floating circles popping outward on scroll */}
             <span
               className={`cta-pop absolute left-6 top-44 z-10 h-5 w-5 rounded-full bg-peach ${
                 cta.visible ? "is-visible" : ""
@@ -438,7 +415,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
               aria-hidden="true"
             />
 
-            {/* Two peach organic leaves growing outward behind the teal card */}
             <div
               className={`cta-leaf-left absolute bottom-0 left-8 z-0 h-[190px] w-[140px] rounded-tl-[120px] rounded-tr-[40px] border border-ink/50 bg-peach ${
                 cta.visible ? "is-visible" : ""
@@ -446,13 +422,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
               aria-hidden="true"
             />
             <div
-              className={`cta-leaf-right absolute bottom-0 right-6 z-0 h-[250px] w-[150px] rounded-tl-[60px] rounded-tr-[110px] border border-ink/50 bg-peach ${
+              className={`cta-leaf-right absolute bottom-0 right-6 z-0 h-[240px] w-[150px] rounded-tl-[60px] rounded-tr-[110px] border border-ink/50 bg-peach ${
                 cta.visible ? "is-visible" : ""
               }`}
               aria-hidden="true"
             />
 
-            {/* Flush top-to-bottom teal card with gently animated man */}
             <div className="relative z-10 flex h-full w-[290px] flex-col justify-between rounded-t-[32px] border border-b-0 border-ink/40 bg-teal px-6 pt-8 pb-6">
               <img
                 src="/assets/hero-man.png"
@@ -472,37 +447,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
         </div>
       </section>
-
-      {/* 6. Warm Cream Footer */}
-      <footer className="bg-cream py-12">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-5 sm:flex-row sm:px-8">
-          <div className="flex flex-col items-center gap-1.5 sm:items-start">
-            <BrandMark size="md" />
-            <span className="text-[11px] uppercase tracking-[0.06em] text-muted">
-              © {new Date().getFullYear()} EduAgent. All rights reserved.
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-7">
-            {(
-              [
-                ["research", "RESEARCH"],
-                ["technical", "TECHNICAL"],
-                ["hr", "HR"],
-                ["resume", "RESUME"],
-              ] as Array<[PageId, string]>
-            ).map(([id, label]) => (
-              <button
-                key={id}
-                onClick={() => onNavigate(id)}
-                className="font-condensed text-[15px] font-semibold uppercase tracking-[0.08em] text-secondary transition-colors hover:text-teal"
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

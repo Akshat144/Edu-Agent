@@ -30,19 +30,6 @@
   background: linear-gradient(112deg, #edc7b4 0%, #a9bebd 44%, #3c92a0 76%, #188199 100%);
 }
 
-/* Separate overlay layer so it NEVER overwrites .band-gradient! */
-.mosaic-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(circle at 22px 22px, rgba(248, 240, 232, 0.24) 9px, transparent 10px),
-    radial-gradient(circle at 72px 58px, rgba(248, 240, 232, 0.16) 17px, transparent 18px),
-    radial-gradient(circle at 128px 28px, rgba(248, 240, 232, 0.2) 7px, transparent 8px),
-    radial-gradient(circle at 158px 86px, rgba(248, 240, 232, 0.18) 13px, transparent 14px);
-  background-size: 186px 116px;
-}
-
 /* ── Cards & Inputs ── */
 .panel {
   background-color: #ffffff;
