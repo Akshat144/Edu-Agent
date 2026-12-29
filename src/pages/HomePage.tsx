@@ -200,8 +200,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
   const cards = useReveal<HTMLElement>(0.1);
   const cta = useReveal<HTMLElement>(0.35);
 
-  const syllabusUncover = useUncoverProgress<HTMLElement>(0.95, 0.2);
-  const cardsUncover = useUncoverProgress<HTMLElement>(0.98, 0.35);
+  const syllabusUncover = useUncoverProgress<HTMLElement>(1.0, 0.08);
+  const cardsUncover = useUncoverProgress<HTMLElement>(1.0, 0.14);
 
   const setSyllabusRef = (node: HTMLElement | null) => {
     syllabus.ref.current = node;
@@ -213,9 +213,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
     cardsUncover.ref.current = node;
   };
 
-  const womanOffset = Math.round((1 - syllabusUncover.progress) * -170);
-  const syllabusTextOffset = Math.round((1 - syllabusUncover.progress) * -95);
-  const cardsOffset = Math.round((1 - cardsUncover.progress) * -110);
+  const womanOffset = Math.round((1 - syllabusUncover.progress) * -250);
+  const syllabusTextOffset = Math.round((1 - syllabusUncover.progress) * -170);
+  const cardsOffset = Math.round((1 - cardsUncover.progress) * -200);
 
   return (
     <div className="bg-cream text-ink">
