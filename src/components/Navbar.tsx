@@ -183,12 +183,13 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
         },
       });
 
+      const btnWidth = Math.min(280, Math.max(200, window.innerWidth - 96));
       gsi.renderButton(container, {
         theme: "outline",
         size: "large",
         shape: "pill",
         text: "continue_with",
-        width: 300,
+        width: btnWidth,
       });
     };
 
@@ -290,11 +291,11 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
       {/* Google Sign In / Account modal */}
       {signInOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex w-full max-w-[100vw] items-center justify-center bg-ink/40 p-4 backdrop-blur-sm"
           onClick={() => setSignInOpen(false)}
         >
           <div
-            className="panel w-full max-w-sm p-6"
+            className="panel w-full max-w-sm overflow-hidden p-5 sm:p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">
@@ -354,8 +355,8 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                     Loading Google Sign-In...
                   </div>
                 ) : googleClientId ? (
-                  <div className="flex flex-col items-center gap-2">
-                    <div ref={googleBtnRef} className="min-h-[44px]" />
+                  <div className="flex w-full max-w-full flex-col items-center gap-2 overflow-hidden">
+                    <div ref={googleBtnRef} className="min-h-[44px] max-w-full overflow-hidden" />
                     {signingIn && (
                       <p className="text-xs text-teal">Verifying account...</p>
                     )}

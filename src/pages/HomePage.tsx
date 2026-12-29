@@ -32,50 +32,6 @@ function useReveal<T extends HTMLElement>(threshold = 0.08) {
   return { ref, visible };
 }
 
-function CountNumber({
-  target,
-  prefix = ".",
-  suffix = "",
-  pad = 2,
-  active,
-}: {
-  target: number;
-  prefix?: string;
-  suffix?: string;
-  pad?: number;
-  active: boolean;
-}) {
-  const [val, setVal] = useState(0);
-
-  useEffect(() => {
-    if (!active) return;
-    let start: number | null = null;
-    const duration = 900;
-    let raf = 0;
-
-    const tick = (ts: number) => {
-      if (start === null) start = ts;
-      const progress = Math.min((ts - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setVal(Math.round(eased * target));
-      if (progress < 1) {
-        raf = requestAnimationFrame(tick);
-      }
-    };
-
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [active, target]);
-
-  return (
-    <span>
-      {prefix}
-      {String(val).padStart(pad, "0")}
-      {suffix}
-    </span>
-  );
-}
-
 const STEPS: Array<{
   num: string;
   page: PageId;
@@ -155,15 +111,9 @@ const FEATURE_CARDS: Array<{
 ];
 
 export function HomePage({ onNavigate }: HomePageProps) {
-  const [statsVisible, setStatsVisible] = useState(false);
   const cta = useReveal<HTMLElement>(0.2);
   const cardsSlotRef = useRef<HTMLDivElement | null>(null);
   const [cardArtVisible, setCardArtVisible] = useState(false);
-
-  useEffect(() => {
-    const id = window.requestAnimationFrame(() => setStatsVisible(true));
-    return () => window.cancelAnimationFrame(id);
-  }, []);
 
   useEffect(() => {
     let raf = 0;
@@ -221,70 +171,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
             <HeroIllustrationScene className="order-1 flex justify-center lg:order-2 lg:justify-end [&>div]:max-w-[270px] sm:[&>div]:max-w-[330px] lg:[&>div]:max-w-[400px]" />
           </div>
-
-          {/* Original Numbers card on laptop (exact c27133a design; mobile shows compact strip in Card 2) */}
-          <div
-            className={`reveal-up relative z-10 mx-auto mt-4 hidden w-full max-w-6xl px-5 sm:px-8 lg:block ${
-              statsVisible ? "is-visible" : ""
-            }`}
-          >
-            <div className="rounded-[44px] bg-[#f8f0e8] px-6 py-7 shadow-[0_14px_40px_rgba(22,60,72,0.08)] sm:rounded-[64px] sm:px-10 sm:py-9">
-              <div className="grid gap-6 sm:grid-cols-3 sm:gap-0">
-                {[
-                  {
-                    target: 4,
-                    prefix: ".",
-                    suffix: "",
-                    pad: 2,
-                    text: "Specialized tools covering research, coding rounds, HR prep, and ATS resume building.",
-                  },
-                  {
-                    target: 5,
-                    prefix: ".",
-                    suffix: "+",
-                    pad: 2,
-                    text: "Programming languages supported for instant technical code evaluation.",
-                  },
-                  {
-                    target: 1,
-                    prefix: ".",
-                    suffix: "",
-                    pad: 2,
-                    text: "Classic single-page navy serif resume format ready for clean PDF export.",
-                  },
-                ].map((item, idx) => (
-                  <div
-                    key={idx}
-                    className={`px-5 text-center ${
-                      idx < 2
-                        ? "sm:border-r sm:border-dashed sm:border-line-strong"
-                        : ""
-                    }`}
-                  >
-                    <div className="relative inline-flex items-center justify-center px-3 py-1">
-                      <span className="stat-blob" aria-hidden="true" />
-                      <span className="relative z-10 text-[40px] font-bold tracking-tight text-ink sm:text-[48px]">
-                        <CountNumber
-                          target={item.target}
-                          prefix={item.prefix}
-                          suffix={item.suffix}
-                          pad={item.pad}
-                          active={statsVisible}
-                        />
-                      </span>
-                      <span
-                        className="absolute -right-2 top-1 z-10 h-3.5 w-3.5 rounded-full border-2 border-ink"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <p className="relative z-10 mx-auto mt-2 max-w-[230px] text-[12px] leading-relaxed text-secondary sm:text-[13px]">
-                      {item.text}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
         </section>
       </div>
 
@@ -292,24 +178,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
       <div className="reveal-slot">
         <section className="reveal-card reveal-card-static flex items-start rounded-b-[28px] bg-cream px-5 py-10 sm:rounded-b-[64px] sm:px-8 lg:items-center lg:rounded-b-[88px] lg:pt-16 lg:pb-8">
           <div className="mx-auto grid w-full max-w-6xl items-center gap-6 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
-            {/* Compact redesigned stats strip on mobile (hidden on desktop) */}
-            <div className="grid grid-cols-3 divide-x divide-line rounded-2xl border border-line/80 bg-white px-2 py-3.5 shadow-[0_6px_18px_rgba(22,60,72,0.05)] lg:hidden">
-              {[
-                { val: "04", label: "AI Tools" },
-                { val: "05+", label: "Languages" },
-                { val: "01", label: "ATS Format" },
-              ].map((stat) => (
-                <div key={stat.label} className="flex flex-col items-center px-1">
-                  <span className="font-display text-[28px] leading-none text-teal">
-                    {stat.val}
-                  </span>
-                  <span className="mt-1 font-condensed text-[12px] font-semibold uppercase tracking-[0.08em] text-secondary">
-                    {stat.label}
-                  </span>
-                </div>
-              ))}
-            </div>
-
             <div className="flex justify-center rounded-3xl bg-peach/20 px-4 pt-4 pb-0 lg:justify-start lg:rounded-none lg:bg-transparent lg:p-0">
               <div className="relative w-full max-w-[290px] sm:max-w-[360px] lg:max-w-[580px]">
                 <img
