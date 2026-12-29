@@ -3,8 +3,8 @@ export interface Env {
   GEMINI_MODEL?: string;
 }
 
-const DEFAULT_MODEL = "gemini-3.5-flash-lite";
-const FALLBACK_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-flash-latest"];
+const DEFAULT_MODEL = "gemini-flash-latest";
+const FALLBACK_MODELS = ["gemini-flash-latest", "gemini-3.8-flash", "gemini-3.5-flash-lite"];
 
 async function requestGemini(apiKey: string, model: string, prompt: string): Promise<Response> {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(

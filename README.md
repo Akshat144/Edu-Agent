@@ -54,7 +54,7 @@ EduAgent is an AI-powered learning and interview preparation platform built with
    - **Root directory:** *(leave empty)*
 3. Under **Settings → Variables and Secrets**, add:
    - `GEMINI_API_KEY` *(Secret)* — your Gemini API key
-   - `GEMINI_MODEL` *(optional)* — defaults to `gemini-3.5-flash-lite` (with automatic fallback to `gemini-3.8-flash` and `gemini-flash-latest`)
+   - `GEMINI_MODEL` *(optional)* — defaults to `gemini-flash-latest` (with automatic fallback to `gemini-3.8-flash` and `gemini-3.5-flash-lite`)
 4. Deploy and verify `https://<your-site>.pages.dev/api/health`.
 
 ## Local Development
