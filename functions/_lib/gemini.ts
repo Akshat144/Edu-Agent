@@ -126,6 +126,11 @@ export function jsonResponse(body: unknown, status = 200): Response {
 }
 
 export function errorResponse(err: unknown, status = 500): Response {
-  const message = err instanceof Error ? err.message : "Unexpected server error";
+  const message =
+    err instanceof Error
+      ? err.message
+      : typeof err === "string" && err.trim()
+        ? err
+        : "Unexpected server error";
   return jsonResponse({ error: message }, status);
 }

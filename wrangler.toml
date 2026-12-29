@@ -5,3 +5,6 @@ compatibility_date = "2025-01-01"
 [assets]
 directory = "dist"
 binding = "ASSETS"
+
+[vars]
+GOOGLE_CLIENT_ID = "996324473443-tcoj2rq68l73b44t50h5jsc18ivr73p1.apps.googleusercontent.com"
