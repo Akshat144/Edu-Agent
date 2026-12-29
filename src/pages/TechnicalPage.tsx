@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { CheckCircle2, Clock, Loader2, Play, RotateCcw } from "lucide-react";
 import { SplitPageLayout } from "../components/SplitPageLayout";
@@ -27,11 +27,16 @@ export function TechnicalPage() {
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [evaluations, setEvaluations] = useState<Record<number, CodeEvaluation>>({});
+  const [evaluatingByIdx, setEvaluatingByIdx] = useState<Record<number, boolean>>({});
+  const [evalErrors, setEvalErrors] = useState<Record<number, string>>({});
   const [report, setReport] = useState("");
   const [remainingSeconds, setRemainingSeconds] = useState(0);
   const [loading, setLoading] = useState(false);
-  const [evaluating, setEvaluating] = useState(false);
+  const [finalizing, setFinalizing] = useState(false);
   const [error, setError] = useState("");
+
+  const pendingEvalsRef = useRef<Record<number, Promise<CodeEvaluation | null>>>({});
+  const latestEvalsRef = useRef<Record<number, CodeEvaluation>>({});
 
   useEffect(() => {
     if (stage !== "interview" || remainingSeconds <= 0) return;
@@ -59,6 +64,10 @@ export function TechnicalPage() {
       setQuestions(data.questions);
       setAnswers({});
       setEvaluations({});
+      setEvaluatingByIdx({});
+      setEvalErrors({});
+      pendingEvalsRef.current = {};
+      latestEvalsRef.current = {};
       setCurrentIdx(0);
       setReport("");
       setRemainingSeconds(config.numQuestions * 10 * 60);
@@ -70,40 +79,76 @@ export function TechnicalPage() {
     }
   }
 
-  async function submitCode() {
-    const q = questions[currentIdx];
-    const code = answers[currentIdx] || "";
-    if (!q || !code.trim()) return;
+  function startBackgroundEvaluation(idx: number, q: TechQuestion, code: string) {
+    setEvaluatingByIdx((prev) => ({ ...prev, [idx]: true }));
+    setEvalErrors((prev) => {
+      const next = { ...prev };
+      delete next[idx];
+      return next;
+    });
 
-    setEvaluating(true);
-    setError("");
-    try {
-      const res = await fetch("/api/evaluate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          mode: "code",
-          question: q,
-          code,
-          language: config.language,
-        }),
-      });
-      const data = (await res.json()) as { evaluation?: CodeEvaluation; error?: string };
-      if (!res.ok || data.error || !data.evaluation) {
-        throw new Error(data.error || "Evaluation failed.");
+    const promise = (async (): Promise<CodeEvaluation | null> => {
+      try {
+        const res = await fetch("/api/evaluate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            mode: "code",
+            question: q,
+            code,
+            language: config.language,
+          }),
+        });
+        const data = (await res.json()) as { evaluation?: CodeEvaluation; error?: string };
+        if (!res.ok || data.error || !data.evaluation) {
+          throw new Error(data.error || "Evaluation failed.");
+        }
+        latestEvalsRef.current = { ...latestEvalsRef.current, [idx]: data.evaluation };
+        setEvaluations((prev) => ({ ...prev, [idx]: data.evaluation! }));
+        return data.evaluation;
+      } catch (err) {
+        const message = err instanceof Error ? err.message : "Failed to evaluate code.";
+        setEvalErrors((prev) => ({ ...prev, [idx]: message }));
+        return null;
+      } finally {
+        setEvaluatingByIdx((prev) => ({ ...prev, [idx]: false }));
+        delete pendingEvalsRef.current[idx];
       }
-      setEvaluations((prev) => ({ ...prev, [currentIdx]: data.evaluation! }));
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to evaluate code.");
-    } finally {
-      setEvaluating(false);
+    })();
+
+    pendingEvalsRef.current[idx] = promise;
+    return promise;
+  }
+
+  function submitAndNext() {
+    const idx = currentIdx;
+    const q = questions[idx];
+    const code = answers[idx] || "";
+    setError("");
+
+    if (q && code.trim()) {
+      void startBackgroundEvaluation(idx, q, code);
+    }
+
+    if (idx < questions.length - 1) {
+      setCurrentIdx(idx + 1);
+    } else {
+      void finishInterview();
     }
   }
 
   async function finishInterview() {
     setLoading(true);
+    setFinalizing(true);
     setError("");
     try {
+      const pending = Object.values(pendingEvalsRef.current);
+      if (pending.length > 0) {
+        await Promise.all(pending);
+      }
+      setFinalizing(false);
+
+      const finalEvals = latestEvalsRef.current;
       const res = await fetch("/api/evaluate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -113,7 +158,7 @@ export function TechnicalPage() {
           answers: questions
             .map((q, i) => ({ title: q.title, code: answers[i] || "" }))
             .filter((a) => a.code.trim().length > 0),
-          evaluations: Object.values(evaluations),
+          evaluations: Object.values(finalEvals),
         }),
       });
       const data = (await res.json()) as { report?: string; error?: string };
@@ -125,6 +170,7 @@ export function TechnicalPage() {
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not generate report.");
     } finally {
+      setFinalizing(false);
       setLoading(false);
     }
   }
@@ -251,21 +297,88 @@ export function TechnicalPage() {
 
   if (stage === "report") {
     return (
-      <div className="hero-gradient min-h-screen px-5 pt-28 pb-16 sm:px-8">
-        <div className="panel prose-doc mx-auto max-w-4xl p-6 sm:p-8">
-          <div className="mb-5 flex items-center justify-between border-b border-line pb-4">
-            <span className="text-base font-bold text-ink">
-              Technical interview report
-            </span>
-            <button
-              onClick={() => setStage("setup")}
-              className="btn-outline flex items-center gap-1.5 px-4 py-1.5 text-xs"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              New session
-            </button>
+      <div className="hero-gradient min-h-screen px-5 pt-32 pb-16 sm:px-8 md:pt-28">
+        <div className="mx-auto max-w-4xl space-y-6">
+          <div className="panel prose-doc p-6 sm:p-8">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
+              <span className="text-base font-bold text-ink">
+                Technical interview report
+              </span>
+              <button
+                onClick={() => setStage("setup")}
+                className="btn-outline flex items-center gap-1.5 px-4 py-1.5 text-xs"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                New session
+              </button>
+            </div>
+            <ReactMarkdown>{report}</ReactMarkdown>
           </div>
-          <ReactMarkdown>{report}</ReactMarkdown>
+
+          <div className="panel space-y-4 p-6 sm:p-8">
+            <h3 className="text-base font-bold text-ink">
+              All submitted answers & evaluations
+            </h3>
+            <div className="space-y-4">
+              {questions.map((q, i) => {
+                const code = (answers[i] || "").trim();
+                const ev = evaluations[i];
+                const evalErr = evalErrors[i];
+                return (
+                  <div
+                    key={i}
+                    className="rounded-2xl border border-line bg-cream-soft p-4 sm:p-5"
+                  >
+                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-sm font-bold text-ink">
+                        Q{i + 1}. {q.title}
+                      </span>
+                      {ev ? (
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-soft px-3 py-0.5 font-mono text-xs font-semibold tabular-nums text-teal">
+                          <CheckCircle2 className="h-3.5 w-3.5" />
+                          {ev.verdict} · {ev.score}/100
+                        </span>
+                      ) : code ? (
+                        <span className="rounded-full bg-white px-3 py-0.5 text-xs text-secondary">
+                          {evalErr ? "Evaluation failed" : "Not evaluated"}
+                        </span>
+                      ) : (
+                        <span className="rounded-full bg-white px-3 py-0.5 text-xs text-muted">
+                          Skipped
+                        </span>
+                      )}
+                    </div>
+
+                    {code ? (
+                      <pre className="mt-2 overflow-x-auto rounded-xl border border-line bg-white p-3 font-mono text-xs leading-relaxed text-ink">
+                        <code>{code}</code>
+                      </pre>
+                    ) : (
+                      <p className="mt-2 text-xs italic text-muted">
+                        No answer submitted for this question.
+                      </p>
+                    )}
+
+                    {ev && (
+                      <div className="mt-3 space-y-1.5 border-t border-line pt-3 text-xs">
+                        <div className="flex flex-wrap gap-5 font-mono font-semibold text-teal-dark">
+                          <span>Time: {ev.time_complexity}</span>
+                          <span>Space: {ev.space_complexity}</span>
+                        </div>
+                        <p className="text-sm leading-relaxed text-[#36454b]">
+                          {ev.feedback}
+                        </p>
+                      </div>
+                    )}
+
+                    {evalErr && (
+                      <p className="alert-error mt-3 px-3 py-2 text-xs">{evalErr}</p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
     );
@@ -273,39 +386,69 @@ export function TechnicalPage() {
 
   const currentQuestion = questions[currentIdx];
   const currentEval = evaluations[currentIdx];
+  const currentEvaluating = Boolean(evaluatingByIdx[currentIdx]);
+  const currentEvalError = evalErrors[currentIdx];
+  const activeBgCount = Object.values(evaluatingByIdx).filter(Boolean).length;
+  const isLastQuestion = currentIdx === questions.length - 1;
 
   return (
-    <div className="hero-gradient min-h-screen px-5 pt-28 pb-12 sm:px-8">
+    <div className="hero-gradient min-h-screen px-5 pt-32 pb-12 sm:px-8 md:pt-28">
       <div className="mx-auto max-w-7xl">
       <div className="panel mb-5 flex flex-wrap items-center justify-between gap-3 px-5 py-3.5">
         <div className="text-sm text-secondary">
           <span className="font-bold text-ink">{config.role}</span> ·{" "}
           {config.difficulty} · {config.language}
         </div>
-        <div className="flex items-center gap-2 rounded-full bg-teal-soft px-3.5 py-1 font-mono text-sm font-semibold tabular-nums text-teal">
-          <Clock className="h-4 w-4" />
-          {formatTime(remainingSeconds)}
+        <div className="flex flex-wrap items-center gap-2.5">
+          {activeBgCount > 0 && (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-peach/60 px-3 py-1 text-xs font-medium text-ink">
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-teal" />
+              Evaluating {activeBgCount} in background
+            </span>
+          )}
+          <div className="flex items-center gap-2 rounded-full bg-teal-soft px-3.5 py-1 font-mono text-sm font-semibold tabular-nums text-teal">
+            <Clock className="h-4 w-4" />
+            {formatTime(remainingSeconds)}
+          </div>
         </div>
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           {questions.map((_, i) => (
             <button
               key={i}
               onClick={() => setCurrentIdx(i)}
-              className={`h-8 w-8 rounded-full font-mono text-xs font-semibold tabular-nums transition-colors ${
+              title={
+                evaluatingByIdx[i]
+                  ? "Evaluating in background..."
+                  : evaluations[i]
+                    ? `Evaluated (${evaluations[i].score}/100)`
+                    : `Question ${i + 1}`
+              }
+              className={`relative h-8 w-8 rounded-full font-mono text-xs font-semibold tabular-nums transition-colors ${
                 i === currentIdx
                   ? "bg-teal text-white"
                   : evaluations[i]
                     ? "bg-peach text-ink"
-                    : "border border-line bg-cream-soft text-secondary hover:border-teal"
+                    : evaluatingByIdx[i]
+                      ? "border border-teal bg-teal-soft text-teal"
+                      : "border border-line bg-cream-soft text-secondary hover:border-teal"
               }`}
             >
-              {i + 1}
+              {evaluatingByIdx[i] && i !== currentIdx ? (
+                <Loader2 className="mx-auto h-3.5 w-3.5 animate-spin" />
+              ) : (
+                i + 1
+              )}
             </button>
           ))}
         </div>
       </div>
 
       {error && <p className="alert-error mb-4 px-4 py-2.5 text-xs">{error}</p>}
+      {currentEvalError && (
+        <p className="alert-error mb-4 px-4 py-2.5 text-xs">
+          Background evaluation failed for Q{currentIdx + 1}: {currentEvalError}
+        </p>
+      )}
 
       <div className="grid gap-5 lg:grid-cols-2">
         <div className="panel space-y-5 p-6">
@@ -354,15 +497,22 @@ export function TechnicalPage() {
 
         <div className="flex flex-col gap-4">
           <div className="panel flex flex-1 flex-col p-5">
-            <div className="mb-2.5 flex items-center justify-between">
+            <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-bold uppercase tracking-[0.1em] text-secondary">
                 Solution ({config.language})
               </span>
-              {currentEval && (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-soft px-3 py-1 font-mono text-xs font-semibold tabular-nums text-teal">
-                  <CheckCircle2 className="h-3.5 w-3.5" />
-                  {currentEval.verdict} · {currentEval.score}/100
+              {currentEvaluating ? (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-peach/60 px-3 py-1 text-xs font-medium text-ink">
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-teal" />
+                  Evaluating in background...
                 </span>
+              ) : (
+                currentEval && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-soft px-3 py-1 font-mono text-xs font-semibold tabular-nums text-teal">
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    {currentEval.verdict} · {currentEval.score}/100
+                  </span>
+                )
               )}
             </div>
             <textarea
@@ -376,17 +526,19 @@ export function TechnicalPage() {
             />
             <div className="mt-4 flex flex-wrap gap-2.5">
               <button
-                onClick={submitCode}
-                disabled={evaluating || !(answers[currentIdx] || "").trim()}
+                onClick={submitAndNext}
+                disabled={loading || !(answers[currentIdx] || "").trim()}
                 className="btn-teal flex items-center gap-2 px-5 py-2.5 text-xs uppercase tracking-[0.06em]"
               >
-                {evaluating ? (
+                {loading && isLastQuestion ? (
                   <>
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                    Evaluating
+                    {finalizing ? "Finalizing evaluations..." : "Generating report..."}
                   </>
+                ) : isLastQuestion ? (
+                  "Submit & finish"
                 ) : (
-                  "Submit & evaluate"
+                  "Submit & next"
                 )}
               </button>
               <button
@@ -394,7 +546,11 @@ export function TechnicalPage() {
                 disabled={loading}
                 className="btn-outline px-5 py-2.5 text-xs"
               >
-                {loading ? "Generating report..." : "Finish & view report"}
+                {loading
+                  ? finalizing
+                    ? "Finalizing evaluations..."
+                    : "Generating report..."
+                  : "Finish & view report"}
               </button>
             </div>
           </div>

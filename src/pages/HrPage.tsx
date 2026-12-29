@@ -187,28 +187,53 @@ export function HrPage() {
 
   if (stage === "report") {
     return (
-      <div className="hero-gradient min-h-screen px-5 pt-28 pb-16 sm:px-8">
-        <div className="panel prose-doc mx-auto max-w-4xl p-6 sm:p-8">
-          <div className="mb-5 flex items-center justify-between border-b border-line pb-4">
-            <span className="text-base font-bold text-ink">
-              HR feedback report
-            </span>
-            <button
-              onClick={() => setStage("setup")}
-              className="btn-outline flex items-center gap-1.5 px-4 py-1.5 text-xs"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              New interview
-            </button>
+      <div className="hero-gradient min-h-screen px-5 pt-32 pb-16 sm:px-8 md:pt-28">
+        <div className="mx-auto max-w-4xl space-y-6">
+          <div className="panel prose-doc p-6 sm:p-8">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
+              <span className="text-base font-bold text-ink">
+                HR feedback report
+              </span>
+              <button
+                onClick={() => setStage("setup")}
+                className="btn-outline flex items-center gap-1.5 px-4 py-1.5 text-xs"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                New interview
+              </button>
+            </div>
+            <ReactMarkdown>{report}</ReactMarkdown>
           </div>
-          <ReactMarkdown>{report}</ReactMarkdown>
+
+          <div className="panel space-y-4 p-6 sm:p-8">
+            <h3 className="text-base font-bold text-ink">
+              Your interview transcript
+            </h3>
+            <div className="space-y-3">
+              {chat.map((msg, i) => (
+                <div
+                  key={i}
+                  className={`rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+                    msg.role === "interviewer"
+                      ? "border border-line bg-cream-soft text-ink"
+                      : "bg-teal-soft text-ink"
+                  }`}
+                >
+                  <div className="mb-1 text-[10px] font-bold uppercase tracking-[0.1em] text-teal">
+                    {msg.role === "interviewer" ? "Interviewer" : config.name || "Candidate"}
+                  </div>
+                  {msg.text}
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="hero-gradient min-h-screen px-5 pt-28 pb-12 sm:px-8">
+    <div className="hero-gradient min-h-screen px-5 pt-32 pb-12 sm:px-8 md:pt-28">
       <div className="mx-auto max-w-3xl">
       <div className="panel mb-4 flex items-center justify-between px-5 py-3.5">
         <div className="text-sm text-secondary">
