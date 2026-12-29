@@ -435,7 +435,7 @@
 .reveal-slot:nth-child(3) { z-index: 2; }
 .reveal-slot:nth-child(4) { z-index: 1; }
 
-@media (min-width: 1024px) and (min-height: 680px) {
+@media (min-width: 1024px) {
   .reveal-slot:nth-child(1) {
     height: 100vh;
   }
@@ -483,7 +483,7 @@
   transform: translateY(0);
 }
 
-@media (min-width: 1024px) and (min-height: 680px) {
+@media (min-width: 1024px) {
   .card-art-up {
     opacity: 0;
     transform: translateY(56px);
