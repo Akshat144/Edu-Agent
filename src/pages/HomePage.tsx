@@ -32,48 +32,6 @@ function useReveal<T extends HTMLElement>(threshold = 0.08) {
   return { ref, visible };
 }
 
-function useUncoverProgress<T extends HTMLElement>(
-  startRatio = 0.98,
-  endRatio = 0.28
-) {
-  const ref = useRef<T | null>(null);
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    let raf = 0;
-
-    const update = () => {
-      raf = 0;
-      const el = ref.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight || 1;
-      const start = vh * startRatio;
-      const end = vh * endRatio;
-      const raw = (start - rect.top) / Math.max(1, start - end);
-      const atBottom =
-        window.scrollY + vh >= document.documentElement.scrollHeight - 4;
-      const clamped = atBottom ? 1 : Math.max(0, Math.min(1, raw));
-      setProgress(clamped);
-    };
-
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, [startRatio, endRatio]);
-
-  return { ref, progress };
-}
-
 function CountNumber({
   target,
   prefix = ".",
@@ -200,248 +158,216 @@ export function HomePage({ onNavigate }: HomePageProps) {
   const stats = useReveal<HTMLDivElement>();
   const cta = useReveal<HTMLElement>(0.2);
 
-  const syllabusUncover = useUncoverProgress<HTMLDivElement>(0.75, 0.15);
-  const cardsUncover = useUncoverProgress<HTMLDivElement>(0.75, 0.15);
-  const ctaUncover = useUncoverProgress<HTMLElement>(0.75, 0.42);
-
-  const setCtaRef = (node: HTMLElement | null) => {
-    cta.ref.current = node;
-    ctaUncover.ref.current = node;
-  };
-
-  const syllabusOffset = Math.round((1 - syllabusUncover.progress) * -220);
-  const cardsOffset = Math.round((1 - cardsUncover.progress) * -220);
-  const ctaOffset = Math.round((1 - ctaUncover.progress) * -180);
-
   return (
-    <div className="bg-cream text-ink">
-      {/* 1 + 2. Unified Hero + Numbers Section on ONE seamless gradient */}
-      <section className="hero-gradient relative z-30 overflow-hidden rounded-b-[88px] pt-24 pb-12 sm:rounded-b-[116px] sm:pt-28 sm:pb-16">
-        <HeroBackgroundArcs />
-        <div className="relative z-10 mx-auto grid max-w-6xl items-end gap-8 px-5 sm:px-8 lg:grid-cols-[1.06fr_0.94fr]">
-          <div className="self-start pt-4 pb-8 lg:pt-10 lg:pb-12">
-            <h1 className="animate-drop delay-100 font-display text-[44px] font-normal leading-[1.12] tracking-[-0.01em] text-white sm:text-[54px] lg:text-[62px]">
-              Your next big
-              <br className="hidden sm:inline" /> idea starts here
-            </h1>
-            <p className="animate-drop delay-200 mt-5 max-w-md text-[16px] font-light leading-relaxed text-white/95 sm:text-[18px]">
-              The ideal workspace to research topics, crack interviews, and
-              build clean ATS resumes.
-            </p>
-            <div className="animate-drop delay-300 mt-8">
-              <a
-                href="#features"
-                className="btn-peach inline-flex items-center px-11 py-4 text-[15px] uppercase"
-              >
-                <span>Start for free</span>
-              </a>
-            </div>
-          </div>
+    <div className="reveal-wrapper bg-cream text-ink">
+      {/* Card 1 (z-index: 4): Hero + Numbers — scrolls up and away to reveal Card 2 */}
+      <div className="reveal-slot">
+        <section className="reveal-card hero-gradient flex flex-col justify-between overflow-hidden rounded-b-[56px] pt-20 pb-6 sm:rounded-b-[88px] sm:pt-24 sm:pb-8">
+          <HeroBackgroundArcs />
 
-          <HeroIllustrationScene className="flex justify-center lg:justify-end" />
-        </div>
-
-        {/* Numbers card sits below the hero illustration */}
-        <div
-          ref={stats.ref}
-          className={`reveal-up relative z-10 mx-auto mt-14 max-w-6xl px-5 sm:mt-20 sm:px-8 ${
-            stats.visible ? "is-visible" : ""
-          }`}
-        >
-          <div className="rounded-[64px] bg-[#f8f0e8] px-6 py-12 shadow-[0_14px_40px_rgba(22,60,72,0.08)] sm:rounded-[84px] sm:px-12 sm:py-16">
-            <div className="grid gap-10 sm:grid-cols-3 sm:gap-0">
-              {[
-                {
-                  target: 4,
-                  prefix: ".",
-                  suffix: "",
-                  pad: 2,
-                  text: "Specialized tools covering research, coding rounds, HR prep, and ATS resume building.",
-                },
-                {
-                  target: 5,
-                  prefix: ".",
-                  suffix: "+",
-                  pad: 2,
-                  text: "Programming languages supported for instant technical code evaluation.",
-                },
-                {
-                  target: 1,
-                  prefix: ".",
-                  suffix: "",
-                  pad: 2,
-                  text: "Classic single-page navy serif resume format ready for clean PDF export.",
-                },
-              ].map((item, idx) => (
-                <div
-                  key={idx}
-                  className={`px-6 text-center ${
-                    idx < 2 ? "sm:border-r sm:border-dashed sm:border-line-strong" : ""
-                  }`}
+          <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-6 px-5 sm:px-8 lg:grid-cols-[1.06fr_0.94fr]">
+            <div className="py-2">
+              <h1 className="animate-drop delay-100 font-display text-[40px] font-normal leading-[1.1] tracking-[-0.01em] text-white sm:text-[50px] lg:text-[58px]">
+                Your next big
+                <br className="hidden sm:inline" /> idea starts here
+              </h1>
+              <p className="animate-drop delay-200 mt-4 max-w-md text-[15px] font-light leading-relaxed text-white/95 sm:text-[17px]">
+                The ideal workspace to research topics, crack interviews, and
+                build clean ATS resumes.
+              </p>
+              <div className="animate-drop delay-300 mt-6">
+                <a
+                  href="#features"
+                  className="btn-peach inline-flex items-center px-10 py-3.5 text-[15px] uppercase"
                 >
-                  <div className="relative inline-flex items-center justify-center px-3 py-2">
-                    <span className="stat-blob" aria-hidden="true" />
-                    <span className="relative z-10 text-[48px] font-bold tracking-tight text-ink sm:text-[56px]">
-                      <CountNumber
-                        target={item.target}
-                        prefix={item.prefix}
-                        suffix={item.suffix}
-                        pad={item.pad}
-                        active={stats.visible}
-                      />
-                    </span>
-                    <span
-                      className="absolute -right-2 top-1 z-10 h-4 w-4 rounded-full border-2 border-ink"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <p className="relative z-10 mx-auto mt-3 max-w-[240px] text-[13px] leading-relaxed text-secondary">
-                    {item.text}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Syllabus / Sticky Woman Clicking Tablet + Scrolling Zig-Zag Steps */}
-      <div
-        ref={syllabusUncover.ref}
-        className="relative z-20 -mt-[88px] sm:-mt-[116px]"
-      >
-        <section
-          style={{ transform: `translateY(${syllabusOffset}px)` }}
-          className="rounded-b-[88px] bg-cream pt-[128px] pb-24 will-change-transform [overflow-x:clip] sm:rounded-b-[116px] sm:pt-[168px] sm:pb-28"
-        >
-          <div className="mx-auto grid max-w-6xl items-start gap-12 px-5 sm:px-8 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12">
-            {/* Sticky animated woman: moves together with the Syllabus card */}
-            <div className="relative flex justify-center lg:sticky lg:top-24 lg:justify-start lg:self-start">
-              <div className="relative w-full max-w-[660px] lg:max-w-[700px]">
-                <img
-                  src="/assets/syllabus-woman-up.png"
-                  alt="Learner raising hand toward tablet"
-                  className="woman-frame-a block w-full select-none object-contain"
-                />
-                <img
-                  src="/assets/syllabus-woman-click.png"
-                  alt=""
-                  aria-hidden="true"
-                  className="woman-frame-b absolute inset-0 block w-full select-none object-contain"
-                />
+                  <span>Start for free</span>
+                </a>
               </div>
             </div>
 
-            <div>
-            <h2 className="mb-10 font-display text-[38px] font-normal tracking-[-0.01em] text-ink sm:text-[48px]">
-              How EduAgent works
-            </h2>
-
-            <div className="relative space-y-8">
-              {STEPS.map((step, i) => (
-                <div
-                  key={step.num}
-                  className={`relative ${
-                    step.offset ? "sm:pl-16" : "sm:pr-12"
-                  }`}
-                >
-                  <button
-                    onClick={() => onNavigate(step.page)}
-                    className="group flex w-full items-start gap-5 rounded-2xl p-2 text-left transition-colors hover:bg-white/60"
-                  >
-                    {/* Organic teal blob number badge with tiny circle + dot */}
-                    <span className="relative mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-[48%_52%_58%_42%/52%_44%_56%_48%] bg-[#368da1] font-condensed text-[15px] font-bold text-white">
-                      {step.num}
-                      <span
-                        className="absolute -left-2 -top-1 h-2.5 w-2.5 rounded-full border border-ink/80"
-                        aria-hidden="true"
-                      />
-                      <span
-                        className="absolute -bottom-1 right-0 h-1.5 w-1.5 rounded-full bg-ink/85"
-                        aria-hidden="true"
-                      />
-                    </span>
-
-                    <div className="flex-1">
-                      <h3 className="text-[19px] font-semibold text-ink transition-colors group-hover:text-teal">
-                        {step.title}
-                      </h3>
-                      <p className="mt-1.5 max-w-md text-[14px] leading-relaxed text-secondary">
-                        {step.description}
-                      </p>
-                    </div>
-                  </button>
-
-                  {/* Curved dashed teal connector arrows matching screenshot */}
-                  {i < STEPS.length - 1 && !step.offset && (
-                    <svg
-                      viewBox="0 0 80 96"
-                      fill="none"
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -right-2 top-8 hidden h-24 w-16 text-[#368da1]/70 sm:block"
-                    >
-                      <path
-                        d="M6 6 C68 12, 68 62, 42 88"
-                        stroke="currentColor"
-                        strokeWidth="1.4"
-                        strokeDasharray="4 4"
-                      />
-                      <path
-                        d="M40 80 L42 88 L50 86"
-                        stroke="currentColor"
-                        strokeWidth="1.4"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  )}
-                  {i < STEPS.length - 1 && step.offset && (
-                    <svg
-                      viewBox="0 0 80 96"
-                      fill="none"
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -left-2 top-8 hidden h-24 w-16 text-[#368da1]/70 sm:block"
-                    >
-                      <path
-                        d="M74 6 C12 12, 12 62, 38 88"
-                        stroke="currentColor"
-                        strokeWidth="1.4"
-                        strokeDasharray="4 4"
-                      />
-                      <path
-                        d="M30 86 L38 88 L40 80"
-                        stroke="currentColor"
-                        strokeWidth="1.4"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  )}
-                </div>
-              ))}
-            </div>
+            <HeroIllustrationScene className="flex justify-center lg:justify-end [&>div]:max-w-[300px] sm:[&>div]:max-w-[360px] lg:[&>div]:max-w-[400px]" />
           </div>
+
+          {/* Numbers card sits cleanly inside Card 1 */}
+          <div
+            ref={stats.ref}
+            className={`reveal-up relative z-10 mx-auto mt-4 w-full max-w-6xl px-5 sm:px-8 ${
+              stats.visible ? "is-visible" : ""
+            }`}
+          >
+            <div className="rounded-[44px] bg-[#f8f0e8] px-6 py-7 shadow-[0_14px_40px_rgba(22,60,72,0.08)] sm:rounded-[64px] sm:px-10 sm:py-9">
+              <div className="grid gap-6 sm:grid-cols-3 sm:gap-0">
+                {[
+                  {
+                    target: 4,
+                    prefix: ".",
+                    suffix: "",
+                    pad: 2,
+                    text: "Specialized tools covering research, coding rounds, HR prep, and ATS resume building.",
+                  },
+                  {
+                    target: 5,
+                    prefix: ".",
+                    suffix: "+",
+                    pad: 2,
+                    text: "Programming languages supported for instant technical code evaluation.",
+                  },
+                  {
+                    target: 1,
+                    prefix: ".",
+                    suffix: "",
+                    pad: 2,
+                    text: "Classic single-page navy serif resume format ready for clean PDF export.",
+                  },
+                ].map((item, idx) => (
+                  <div
+                    key={idx}
+                    className={`px-5 text-center ${
+                      idx < 2
+                        ? "sm:border-r sm:border-dashed sm:border-line-strong"
+                        : ""
+                    }`}
+                  >
+                    <div className="relative inline-flex items-center justify-center px-3 py-1">
+                      <span className="stat-blob" aria-hidden="true" />
+                      <span className="relative z-10 text-[40px] font-bold tracking-tight text-ink sm:text-[48px]">
+                        <CountNumber
+                          target={item.target}
+                          prefix={item.prefix}
+                          suffix={item.suffix}
+                          pad={item.pad}
+                          active={stats.visible}
+                        />
+                      </span>
+                      <span
+                        className="absolute -right-2 top-1 z-10 h-3.5 w-3.5 rounded-full border-2 border-ink"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <p className="relative z-10 mx-auto mt-2 max-w-[230px] text-[12px] leading-relaxed text-secondary sm:text-[13px]">
+                      {item.text}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
       </div>
 
-      {/* 4. Tall Feature Cards uncovering from behind the rounded Syllabus sheet */}
-      <div
-        id="features"
-        ref={cardsUncover.ref}
-        className="relative z-10 -mt-[88px] sm:-mt-[116px]"
-      >
-        <section
-          style={{ transform: `translateY(${cardsOffset}px)` }}
-          className="band-gradient-reverse overflow-hidden rounded-b-[72px] px-5 pt-[128px] pb-0 will-change-transform sm:rounded-b-[96px] sm:px-8 sm:pt-[156px]"
-        >
-          <div className="relative mx-auto max-w-6xl">
+      {/* Card 2 (z-index: 3): Syllabus — completely static, revealed fixed under Card 1 */}
+      <div className="reveal-slot">
+        <section className="reveal-card reveal-card-static flex items-center rounded-b-[56px] bg-cream px-5 pt-16 pb-8 sm:rounded-b-[88px] sm:px-8">
+          <div className="mx-auto grid w-full max-w-6xl items-center gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
+            <div className="flex justify-center lg:justify-start">
+              <img
+                src="/assets/syllabus-woman-up.png"
+                alt="Learner raising hand toward tablet"
+                className="block w-full max-w-[460px] select-none object-contain lg:max-w-[600px]"
+              />
+            </div>
+
+            <div>
+              <h2 className="mb-6 font-display text-[34px] font-normal tracking-[-0.01em] text-ink sm:text-[44px]">
+                How EduAgent works
+              </h2>
+
+              <div className="relative space-y-4">
+                {STEPS.map((step, i) => (
+                  <div
+                    key={step.num}
+                    className={`relative ${
+                      step.offset ? "sm:pl-14" : "sm:pr-10"
+                    }`}
+                  >
+                    <button
+                      onClick={() => onNavigate(step.page)}
+                      className="flex w-full items-start gap-4 rounded-2xl p-1.5 text-left"
+                    >
+                      <span className="relative mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-[48%_52%_58%_42%/52%_44%_56%_48%] bg-[#368da1] font-condensed text-[14px] font-bold text-white">
+                        {step.num}
+                        <span
+                          className="absolute -left-2 -top-1 h-2.5 w-2.5 rounded-full border border-ink/80"
+                          aria-hidden="true"
+                        />
+                        <span
+                          className="absolute -bottom-1 right-0 h-1.5 w-1.5 rounded-full bg-ink/85"
+                          aria-hidden="true"
+                        />
+                      </span>
+
+                      <div className="flex-1">
+                        <h3 className="text-[17px] font-semibold text-ink sm:text-[18px]">
+                          {step.title}
+                        </h3>
+                        <p className="mt-1 max-w-md text-[13px] leading-relaxed text-secondary">
+                          {step.description}
+                        </p>
+                      </div>
+                    </button>
+
+                    {i < STEPS.length - 1 && !step.offset && (
+                      <svg
+                        viewBox="0 0 80 96"
+                        fill="none"
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -right-2 top-6 hidden h-20 w-14 text-[#368da1]/70 sm:block"
+                      >
+                        <path
+                          d="M6 6 C68 12, 68 62, 42 88"
+                          stroke="currentColor"
+                          strokeWidth="1.4"
+                          strokeDasharray="4 4"
+                        />
+                        <path
+                          d="M40 80 L42 88 L50 86"
+                          stroke="currentColor"
+                          strokeWidth="1.4"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    )}
+                    {i < STEPS.length - 1 && step.offset && (
+                      <svg
+                        viewBox="0 0 80 96"
+                        fill="none"
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -left-2 top-6 hidden h-20 w-14 text-[#368da1]/70 sm:block"
+                      >
+                        <path
+                          d="M74 6 C12 12, 12 62, 38 88"
+                          stroke="currentColor"
+                          strokeWidth="1.4"
+                          strokeDasharray="4 4"
+                        />
+                        <path
+                          d="M30 86 L38 88 L40 80"
+                          stroke="currentColor"
+                          strokeWidth="1.4"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* Card 3 (z-index: 2): Feature Cards — completely static, revealed fixed under Card 2 */}
+      <div id="features" className="reveal-slot">
+        <section className="reveal-card reveal-card-static band-gradient-reverse flex flex-col justify-end overflow-hidden rounded-b-[56px] px-5 pt-20 pb-0 sm:rounded-b-[88px] sm:px-8">
+          <div className="relative mx-auto w-full max-w-6xl">
             <div className="grid gap-7 md:grid-cols-3">
               {FEATURE_CARDS.map((card) => (
                 <button
                   key={card.id}
                   onClick={() => onNavigate(card.id)}
-                  className="feature-card-fill group relative flex min-h-[480px] flex-col justify-between rounded-t-[24px] rounded-b-none p-8 text-left shadow-[0_14px_38px_rgba(22,60,72,0.12)]"
+                  className="relative flex min-h-[60vh] flex-col justify-between rounded-t-[24px] rounded-b-none bg-[#f8f0e8] p-8 text-left shadow-[0_14px_38px_rgba(22,60,72,0.12)] sm:min-h-[70vh]"
                 >
                   <div className="relative z-10">
                     <span className="font-condensed text-[15px] font-semibold uppercase tracking-[0.08em] text-secondary">
@@ -455,16 +381,16 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     </p>
                   </div>
 
-                  <div className="relative z-10 mt-12 flex items-end justify-between gap-2">
+                  <div className="relative z-10 mt-10 flex items-end justify-between gap-2">
                     <span className="inline-flex items-center gap-2 font-condensed text-[16px] font-bold uppercase tracking-[0.08em] text-teal">
                       Read more
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      <ArrowRight className="h-4 w-4" />
                     </span>
                     <div className="-mr-4 -mb-4">
                       <img
                         src={card.art}
                         alt={card.artAlt}
-                        className="pointer-events-none w-36 select-none object-contain transition-transform duration-300 group-hover:scale-105"
+                        className="pointer-events-none w-36 select-none object-contain"
                       />
                     </div>
                   </div>
@@ -475,107 +401,104 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </section>
       </div>
 
-      {/* 5. Closing Brand Band uncovering from behind the rounded Feature Cards sheet */}
-      <div
-        ref={setCtaRef}
-        className="relative z-0 -mt-[72px] sm:-mt-[96px]"
-      >
+      {/* Card 4 (z-index: 1): Footer / Closing Brand Band — retains footer animations */}
+      <div className="reveal-slot">
         <section
-          style={{ transform: `translateY(${ctaOffset}px)` }}
-          className="hero-gradient overflow-hidden px-5 pt-[132px] pb-0 will-change-transform sm:px-10 sm:pt-[172px]"
+          ref={cta.ref}
+          className="reveal-card hero-gradient flex items-end overflow-hidden px-5 pb-0 sm:px-10"
         >
-          <div className="relative mx-auto grid max-w-6xl items-end gap-10 lg:grid-cols-[1.05fr_0.95fr]">
-          <div
-            className={`reveal-up flex flex-col items-start gap-6 py-16 sm:py-20 ${
-              cta.visible ? "is-visible" : ""
-            }`}
-          >
-            <BrandMark light size="lg" />
-            <div className="flex flex-wrap items-center gap-7">
-              {(
-                [
-                  ["research", "RESEARCH"],
-                  ["technical", "TECHNICAL"],
-                  ["hr", "HR"],
-                  ["resume", "RESUME"],
-                ] as Array<[PageId, string]>
-              ).map(([id, label]) => (
-                <button
-                  key={id}
-                  onClick={() => onNavigate(id)}
-                  className="font-condensed text-[16px] font-semibold uppercase tracking-[0.08em] text-white/90 transition-colors hover:text-peach"
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-            <p className="text-[12px] uppercase tracking-[0.08em] text-white/80">
-              © 2026 EduAgent. All rights reserved.
-            </p>
-          </div>
-
-          <div className="relative hidden min-h-[360px] items-end justify-center lg:flex">
-            <img
-              src="/assets/paper-plane.png"
-              alt=""
-              className={`cta-plane pointer-events-none absolute left-2 top-8 z-20 w-20 select-none ${
-                cta.visible ? "is-visible" : ""
-              }`}
-            />
-
-            <span
-              className={`cta-pop absolute left-6 top-44 z-10 h-5 w-5 rounded-full bg-peach ${
-                cta.visible ? "is-visible" : ""
-              }`}
-              aria-hidden="true"
-            />
-            <span
-              className={`cta-pop absolute left-16 top-60 z-10 h-2.5 w-2.5 rounded-full bg-ink ${
-                cta.visible ? "is-visible" : ""
-              }`}
-              aria-hidden="true"
-            />
-            <span
-              className={`cta-pop absolute right-8 top-10 z-10 h-5 w-5 rounded-full border-2 border-ink ${
-                cta.visible ? "is-visible" : ""
-              }`}
-              aria-hidden="true"
-            />
-
+          <div className="relative mx-auto grid w-full max-w-6xl items-end gap-10 lg:grid-cols-[1.05fr_0.95fr]">
             <div
-              className={`cta-leaf-left absolute bottom-0 left-8 z-0 h-[190px] w-[140px] rounded-tl-[120px] rounded-tr-[40px] border border-ink/50 bg-peach ${
+              className={`reveal-up flex flex-col items-start gap-6 py-16 sm:py-20 ${
                 cta.visible ? "is-visible" : ""
               }`}
-              aria-hidden="true"
-            />
-            <div
-              className={`cta-leaf-right absolute bottom-0 right-6 z-0 h-[240px] w-[150px] rounded-tl-[60px] rounded-tr-[110px] border border-ink/50 bg-peach ${
-                cta.visible ? "is-visible" : ""
-              }`}
-              aria-hidden="true"
-            />
-
-            <div className="relative z-10 flex h-full w-[290px] flex-col justify-between rounded-t-[32px] border border-b-0 border-ink/40 bg-teal px-6 pt-8 pb-6">
-              <div className="animate-man relative mx-auto mb-5 w-52">
-                <OrbitPlanets className="absolute left-[10%] top-[2%] z-20 h-10 w-10" />
-                <img
-                  src="/assets/hero-man.png"
-                  alt="Student working on a laptop"
-                  className="block w-full select-none object-contain"
-                />
+            >
+              <BrandMark light size="lg" />
+              <div className="flex flex-wrap items-center gap-7">
+                {(
+                  [
+                    ["research", "RESEARCH"],
+                    ["technical", "TECHNICAL"],
+                    ["hr", "HR"],
+                    ["resume", "RESUME"],
+                  ] as Array<[PageId, string]>
+                ).map(([id, label]) => (
+                  <button
+                    key={id}
+                    onClick={() => onNavigate(id)}
+                    className="font-condensed text-[16px] font-semibold uppercase tracking-[0.08em] text-white/90 transition-colors hover:text-peach"
+                  >
+                    {label}
+                  </button>
+                ))}
               </div>
-              <div>
-                <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/90">
-                  EduAgent
+              <p className="text-[12px] uppercase tracking-[0.08em] text-white/80">
+                © 2026 EduAgent. All rights reserved.
+              </p>
+            </div>
+
+            <div className="relative hidden min-h-[380px] items-end justify-center lg:flex">
+              <img
+                src="/assets/paper-plane.png"
+                alt=""
+                className={`cta-plane pointer-events-none absolute left-2 top-8 z-20 w-20 select-none ${
+                  cta.visible ? "is-visible" : ""
+                }`}
+              />
+
+              <span
+                className={`cta-pop absolute left-6 top-44 z-10 h-5 w-5 rounded-full bg-peach ${
+                  cta.visible ? "is-visible" : ""
+                }`}
+                aria-hidden="true"
+              />
+              <span
+                className={`cta-pop absolute left-16 top-60 z-10 h-2.5 w-2.5 rounded-full bg-ink ${
+                  cta.visible ? "is-visible" : ""
+                }`}
+                aria-hidden="true"
+              />
+              <span
+                className={`cta-pop absolute right-8 top-10 z-10 h-5 w-5 rounded-full border-2 border-ink ${
+                  cta.visible ? "is-visible" : ""
+                }`}
+                aria-hidden="true"
+              />
+
+              <div
+                className={`cta-leaf-left absolute bottom-0 left-8 z-0 h-[190px] w-[140px] rounded-tl-[120px] rounded-tr-[40px] border border-ink/50 bg-peach ${
+                  cta.visible ? "is-visible" : ""
+                }`}
+                aria-hidden="true"
+              />
+              <div
+                className={`cta-leaf-right absolute bottom-0 right-6 z-0 h-[240px] w-[150px] rounded-tl-[60px] rounded-tr-[110px] border border-ink/50 bg-peach ${
+                  cta.visible ? "is-visible" : ""
+                }`}
+                aria-hidden="true"
+              />
+
+              <div className="relative z-10 flex h-full w-[290px] flex-col justify-between rounded-t-[32px] border border-b-0 border-ink/40 bg-teal px-6 pt-8 pb-6">
+                <div className="animate-man relative mx-auto mb-5 w-52">
+                  <OrbitPlanets className="absolute left-[10%] top-[2%] z-20 h-10 w-10" />
+                  <img
+                    src="/assets/hero-man.png"
+                    alt="Student working on a laptop"
+                    className="block w-full select-none object-contain"
+                  />
                 </div>
-                <p className="mt-1.5 text-[14px] leading-snug text-white">
-                  The ideal workspace to learn and prepare for{" "}
-                  <strong>all interviews</strong>.
-                </p>
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/90">
+                    EduAgent
+                  </div>
+                  <p className="mt-1.5 text-[14px] leading-snug text-white">
+                    The ideal workspace to learn and prepare for{" "}
+                    <strong>all interviews</strong>.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
-        </div>
         </section>
       </div>
     </div>
