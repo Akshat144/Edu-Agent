@@ -66,7 +66,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
             : "sticky top-0 border-b border-line bg-cream/95 backdrop-blur-md"
         }`}
       >
-        <div className="animate-drop mx-auto flex h-24 max-w-6xl items-center justify-between px-5 sm:px-8">
+        <div className="animate-drop mx-auto flex h-20 max-w-6xl items-center justify-between px-5 sm:px-8">
           <button
             onClick={() => onNavigate("home")}
             className="text-left focus:outline-none"

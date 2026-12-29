@@ -179,20 +179,21 @@ export function HomePage({ onNavigate }: HomePageProps) {
   return (
     <div className="bg-cream text-ink">
       {/* 1 + 2. Unified Hero + Numbers Section on ONE seamless gradient */}
-      <section className="hero-gradient relative overflow-hidden rounded-b-[56px] pt-32 pb-14 sm:pt-36 sm:pb-16">
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[0.95fr_1.05fr]">
+      <section className="hero-gradient relative overflow-hidden rounded-b-[56px] pt-24 pb-12 sm:pt-28 sm:pb-16">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-5 sm:px-8 lg:grid-cols-[1.08fr_0.92fr]">
           <div>
-            <h1 className="animate-drop delay-100 text-[44px] font-medium leading-[1.08] tracking-[-0.02em] text-white sm:text-[58px] lg:text-[66px]">
-              Your next big idea starts here
+            <h1 className="animate-drop delay-100 text-[40px] font-medium leading-[1.08] tracking-[-0.02em] text-white sm:text-[50px] lg:text-[58px]">
+              Your next big
+              <br className="hidden sm:inline" /> idea starts here
             </h1>
-            <p className="animate-drop delay-200 mt-5 max-w-md text-[17px] leading-relaxed text-white/95 sm:text-[19px]">
+            <p className="animate-drop delay-200 mt-4 max-w-md text-[16px] leading-relaxed text-white/95 sm:text-[18px]">
               The ideal workspace to research topics, crack interviews, and
               build clean ATS resumes.
             </p>
-            <div className="animate-drop delay-300 mt-9">
+            <div className="animate-drop delay-300 mt-7">
               <a
                 href="#features"
-                className="btn-peach inline-flex items-center px-11 py-4 text-[16px] uppercase"
+                className="btn-peach inline-flex items-center px-10 py-3.5 text-[15px] uppercase"
               >
                 <span>Start for free</span>
               </a>
@@ -203,11 +204,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <img
               src="/assets/paper-plane.png"
               alt=""
-              className="animate-plane pointer-events-none absolute -top-2 right-0 z-10 w-24 select-none sm:w-28"
+              className="animate-plane pointer-events-none absolute -top-2 right-0 z-10 w-20 select-none sm:w-24"
             />
-            <div className="animate-man relative w-full max-w-[460px]">
+            <div className="animate-man relative w-full max-w-[360px] sm:max-w-[390px]">
               {/* Live orbiting planets above the man's raised hand */}
-              <OrbitPlanets className="absolute left-[13%] top-[3%] z-20 h-16 w-16 sm:h-[74px] sm:w-[74px]" />
+              <OrbitPlanets className="absolute left-[14%] top-[8%] z-20 h-14 w-14 sm:h-[62px] sm:w-[62px]" />
               <img
                 src="/assets/hero-man.png"
                 alt="Student working on a laptop"
@@ -220,7 +221,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         {/* Numbers card sits seamlessly inside the SAME hero gradient */}
         <div
           ref={stats.ref}
-          className={`reveal-up relative z-10 mx-auto mt-10 max-w-6xl px-5 sm:mt-14 sm:px-8 ${
+          className={`reveal-up relative z-10 mx-auto mt-10 max-w-6xl px-5 sm:mt-12 sm:px-8 ${
             stats.visible ? "is-visible" : ""
           }`}
         >
