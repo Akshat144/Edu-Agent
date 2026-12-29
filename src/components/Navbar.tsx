@@ -239,7 +239,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
           {user ? (
             <button
               onClick={() => setSignInOpen(true)}
-              className="btn-signin inline-flex items-center gap-2.5 bg-white px-5 py-2.5 text-[15px] text-ink shadow-sm"
+              className="btn-signin inline-flex items-center gap-2 bg-white px-4 py-[7px] text-[14px] text-ink shadow-sm sm:gap-2.5 sm:px-5 sm:py-[7px] sm:text-[15px]"
             >
               {user.picture ? (
                 <img
@@ -253,12 +253,12 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                   {firstName.charAt(0).toUpperCase()}
                 </span>
               )}
-              <span>{firstName}</span>
+              <span className="max-w-[90px] truncate sm:max-w-none">{firstName}</span>
             </button>
           ) : (
             <button
               onClick={() => setSignInOpen(true)}
-              className="btn-signin bg-white px-10 py-3.5 text-[16px] uppercase text-ink shadow-sm"
+              className="btn-signin bg-white px-6 py-[8px] text-[14px] uppercase text-ink shadow-sm sm:px-10 sm:py-[10px] sm:text-[16px]"
             >
               Sign in
             </button>

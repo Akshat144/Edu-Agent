@@ -74,7 +74,7 @@ export function SplitPageLayout({
 }: SplitPageLayoutProps) {
   return (
     <div
-      className={`hero-gradient relative overflow-hidden pt-20 ${
+      className={`hero-gradient relative overflow-hidden pt-32 md:pt-24 lg:pt-20 ${
         below ? "min-h-screen pb-12 sm:pb-16" : "min-h-screen pb-10 lg:h-screen lg:pb-12"
       }`}
     >

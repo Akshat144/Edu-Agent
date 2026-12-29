@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Navbar } from "./components/Navbar";
+import { PageLoader } from "./components/PageLoader";
 import { HomePage } from "./pages/HomePage";
 import { HrPage } from "./pages/HrPage";
 import { ResearchPage } from "./pages/ResearchPage";
@@ -23,6 +24,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-cream text-ink">
+      <PageLoader />
       <Navbar activePage={page} onNavigate={(p) => handleNavigate(p)} />
       <main key={page} className="page-enter">
         {page === "home" && <HomePage onNavigate={handleNavigate} />}

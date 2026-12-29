@@ -191,7 +191,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
     <div className="reveal-wrapper bg-cream text-ink">
       {/* Card 1 (z-index: 4): Hero + Numbers — scrolls up and away to reveal Card 2 */}
       <div className="reveal-slot">
-        <section className="reveal-card hero-gradient flex flex-col justify-between overflow-hidden rounded-b-[56px] pt-20 pb-6 sm:rounded-b-[88px] sm:pt-24 sm:pb-8">
+        <section className="reveal-card hero-gradient flex flex-col justify-between overflow-hidden rounded-b-[40px] pt-32 pb-10 sm:rounded-b-[64px] sm:pt-36 lg:rounded-b-[88px] lg:pt-24 lg:pb-8">
           <HeroBackgroundArcs />
 
           <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-6 px-5 sm:px-8 lg:grid-cols-[1.06fr_0.94fr]">
@@ -286,10 +286,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
       {/* Card 2 (z-index: 3): Syllabus — completely static, revealed fixed under Card 1 */}
       <div className="reveal-slot">
-        <section className="reveal-card reveal-card-static flex items-center rounded-b-[56px] bg-cream px-5 pt-16 pb-8 sm:rounded-b-[88px] sm:px-8">
+        <section className="reveal-card reveal-card-static flex items-center rounded-b-[40px] bg-cream px-5 py-14 sm:rounded-b-[64px] sm:px-8 lg:rounded-b-[88px] lg:pt-16 lg:pb-8">
           <div className="mx-auto grid w-full max-w-6xl items-center gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
             <div className="flex justify-center lg:justify-start">
-              <div className="relative w-full max-w-[460px] lg:max-w-[600px]">
+              <div className="relative w-full max-w-[320px] sm:max-w-[440px] lg:max-w-[580px]">
                 <img
                   src="/assets/syllabus-woman-up.png"
                   alt="Learner raising hand toward tablet"
@@ -397,14 +397,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
       {/* Card 3 (z-index: 2): Feature Cards — text static, bottom images animate upward later */}
       <div id="features" ref={cardsSlotRef} className="reveal-slot">
-        <section className="reveal-card reveal-card-static band-gradient-reverse flex flex-col justify-end overflow-hidden rounded-b-[56px] px-5 pt-20 pb-0 sm:rounded-b-[88px] sm:px-8">
+        <section className="reveal-card reveal-card-static band-gradient-reverse flex flex-col justify-end overflow-hidden rounded-b-[40px] px-5 py-12 sm:rounded-b-[64px] sm:px-8 lg:rounded-b-[88px] lg:pt-20 lg:pb-0">
           <div className="relative mx-auto w-full max-w-6xl">
-            <div className="grid gap-7 md:grid-cols-3">
+            <div className="grid gap-5 md:grid-cols-3 md:gap-7">
               {FEATURE_CARDS.map((card) => (
                 <button
                   key={card.id}
                   onClick={() => onNavigate(card.id)}
-                  className="relative flex min-h-[60vh] flex-col justify-between rounded-t-[24px] rounded-b-none bg-[#f8f0e8] p-8 text-left shadow-[0_14px_38px_rgba(22,60,72,0.12)] sm:min-h-[70vh]"
+                  className="relative flex min-h-[320px] flex-col justify-between rounded-[24px] bg-[#f8f0e8] p-6 text-left shadow-[0_14px_38px_rgba(22,60,72,0.12)] sm:p-8 lg:min-h-[70vh] lg:rounded-b-none"
                 >
                   <div className="relative z-10">
                     <span className="font-condensed text-[15px] font-semibold uppercase tracking-[0.08em] text-secondary">
