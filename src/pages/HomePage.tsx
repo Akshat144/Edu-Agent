@@ -215,10 +215,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
         </div>
 
-        {/* Numbers card sits seamlessly beneath the hero illustration */}
+        {/* Numbers card sits below the hero illustration */}
         <div
           ref={stats.ref}
-          className={`reveal-up relative z-10 mx-auto mt-0 max-w-6xl px-5 sm:px-8 ${
+          className={`reveal-up relative z-10 mx-auto mt-14 max-w-6xl px-5 sm:mt-20 sm:px-8 ${
             stats.visible ? "is-visible" : ""
           }`}
         >
@@ -445,7 +445,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {/* 5. Closing Brand Band */}
       <section
         ref={cta.ref}
-        className="hero-gradient relative mt-14 overflow-hidden px-5 pt-0 pb-0 sm:px-10"
+        className="hero-gradient relative mt-24 overflow-hidden px-5 pt-0 pb-0 sm:mt-32 sm:px-10"
       >
         <div className="relative mx-auto grid max-w-6xl items-end gap-10 lg:grid-cols-[1.05fr_0.95fr]">
           <div
