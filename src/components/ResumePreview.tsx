@@ -36,48 +36,52 @@ export function ResumePreview({ data }: ResumePreviewProps) {
   return (
     <div className="resume-sheet">
       {/* Header */}
-      <div style={{ textAlign: "center", marginBottom: "8px" }}>
-        <div
-          style={{
-            fontSize: "20pt",
-            fontWeight: 700,
-            color: "#1a3673",
-            letterSpacing: "0.02em",
-            textTransform: "uppercase",
-            lineHeight: 1.15,
-          }}
-        >
-          {data.name.trim() || "YOUR NAME"}
+      {(data.name.trim() || data.subtitle.trim() || contactParts.length > 0) && (
+        <div style={{ textAlign: "center", marginBottom: "8px" }}>
+          {data.name.trim() && (
+            <div
+              style={{
+                fontSize: "20pt",
+                fontWeight: 700,
+                color: "#1a3673",
+                letterSpacing: "0.02em",
+                textTransform: "uppercase",
+                lineHeight: 1.15,
+              }}
+            >
+              {data.name.trim()}
+            </div>
+          )}
+          {data.subtitle.trim() && (
+            <div style={{ fontSize: "10pt", fontStyle: "italic", color: "#374151", marginTop: "2px" }}>
+              {data.subtitle.trim()}
+            </div>
+          )}
+          {contactParts.length > 0 && (
+            <div
+              style={{
+                fontSize: "8.8pt",
+                color: "#1f2937",
+                marginTop: "3px",
+                lineHeight: 1.35,
+              }}
+            >
+              {contactParts.map((part, i) => (
+                <span key={i}>
+                  {part.href ? (
+                    <a href={part.href} target="_blank" rel="noreferrer">
+                      {part.label}
+                    </a>
+                  ) : (
+                    part.label
+                  )}
+                  {i < contactParts.length - 1 ? "  |  " : ""}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
-        {data.subtitle.trim() && (
-          <div style={{ fontSize: "10pt", fontStyle: "italic", color: "#374151", marginTop: "2px" }}>
-            {data.subtitle.trim()}
-          </div>
-        )}
-        {contactParts.length > 0 && (
-          <div
-            style={{
-              fontSize: "8.8pt",
-              color: "#1f2937",
-              marginTop: "3px",
-              lineHeight: 1.35,
-            }}
-          >
-            {contactParts.map((part, i) => (
-              <span key={i}>
-                {part.href ? (
-                  <a href={part.href} target="_blank" rel="noreferrer">
-                    {part.label}
-                  </a>
-                ) : (
-                  part.label
-                )}
-                {i < contactParts.length - 1 ? "  |  " : ""}
-              </span>
-            ))}
-          </div>
-        )}
-      </div>
+      )}
 
       {/* Professional Summary */}
       {data.summary.trim() && (

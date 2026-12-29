@@ -521,7 +521,8 @@
   color: #111827;
   background: #ffffff;
   width: 100%;
-  max-width: 816px;
+  max-width: 794px;
+  min-height: 1123px;
   margin: 0 auto;
   padding: 0.42in 0.5in;
   line-height: 1.28;
@@ -592,6 +593,7 @@
     padding: 0 !important;
     margin: 0 !important;
     max-width: none !important;
+    min-height: 0 !important;
     width: 100% !important;
   }
 }
