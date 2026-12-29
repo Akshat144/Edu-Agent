@@ -30,6 +30,16 @@
   background: linear-gradient(112deg, #edc7b4 0%, #a9bebd 44%, #3c92a0 76%, #188199 100%);
 }
 
+/* ── Cream mosaic circle backdrop (clearly visible behind numbers card) ── */
+.mosaic-backdrop {
+  background-image:
+    radial-gradient(circle at 22px 22px, rgba(248, 240, 232, 0.24) 10px, transparent 11px),
+    radial-gradient(circle at 68px 54px, rgba(248, 240, 232, 0.16) 18px, transparent 19px),
+    radial-gradient(circle at 120px 26px, rgba(248, 240, 232, 0.2) 7px, transparent 8px),
+    radial-gradient(circle at 152px 84px, rgba(248, 240, 232, 0.18) 14px, transparent 15px);
+  background-size: 180px 110px;
+}
+
 /* ── Cards & Inputs ── */
 .panel {
   background-color: #ffffff;
@@ -81,6 +91,7 @@
   cursor: not-allowed;
 }
 
+/* Starts solid cream/peach, fills with gradient from center and STAYS gradient */
 .btn-peach {
   position: relative;
   overflow: hidden;
@@ -90,7 +101,8 @@
   font-weight: 700;
   letter-spacing: 0.09em;
   border-radius: 9999px;
-  transition: color 260ms ease, transform 150ms ease, opacity 150ms ease;
+  isolation: isolate;
+  transition: color 280ms ease, transform 150ms ease, opacity 150ms ease;
 }
 
 .btn-peach::before {
@@ -98,11 +110,11 @@
   position: absolute;
   inset: 0;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #e7b59e 0%, #248296 100%);
+  background: linear-gradient(120deg, #16829a 0%, #3a96a3 55%, #f3cbb7 100%);
   transform: scaleX(0);
   transform-origin: center;
-  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 420ms ease;
-  z-index: 0;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
 }
 
 .btn-peach:hover:not(:disabled)::before {
@@ -134,11 +146,13 @@
   border-color: #248296;
 }
 
-/* ── SIGN IN pill button: center-out gradient fill transitioning to solid teal ── */
+/* ── SIGN IN pill button: starts solid cream/white, fills from center with gradient & stays gradient ── */
 .btn-signin {
   position: relative;
   overflow: hidden;
   border-radius: 9999px;
+  background-color: #fcf6f0;
+  color: #262b2d;
   font-family: "Barlow Condensed", "Poppins", sans-serif;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -149,38 +163,17 @@
 .btn-signin::before {
   content: "";
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 240%;
-  height: 240%;
-  border-radius: 9999px;
-  background: radial-gradient(circle, #f3cbb7 0%, #3a96a3 55%, #16829a 100%);
-  transform: translate(-50%, -50%) scale(0);
-  opacity: 0.9;
-  transition:
-    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
-    background 520ms ease,
-    opacity 320ms ease;
-  z-index: -1;
-}
-
-.btn-signin::after {
-  content: "";
-  position: absolute;
   inset: 0;
   border-radius: 9999px;
-  background-color: #16829a;
-  opacity: 0;
-  transition: opacity 380ms ease 160ms;
+  background: linear-gradient(120deg, #16829a 0%, #3a96a3 52%, #f3cbb7 100%);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
   z-index: -1;
 }
 
 .btn-signin:hover::before {
-  transform: translate(-50%, -50%) scale(1);
-}
-
-.btn-signin:hover::after {
-  opacity: 1;
+  transform: scaleX(1);
 }
 
 .btn-signin:hover {
@@ -192,11 +185,63 @@
   transform: scale(0.97);
 }
 
+/* ── Feature cards: fill from LEFT and RIGHT sides inward to solid WHITE ── */
+.feature-card-fill {
+  position: relative;
+  overflow: hidden;
+  background-color: #f8f0e8;
+  isolation: isolate;
+}
+
+.feature-card-fill::before,
+.feature-card-fill::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 51%;
+  background-color: #ffffff;
+  transform: scaleX(0);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+.feature-card-fill::before {
+  left: 0;
+  transform-origin: left center;
+}
+
+.feature-card-fill::after {
+  right: 0;
+  transform-origin: right center;
+}
+
+.feature-card-fill:hover::before,
+.feature-card-fill:hover::after {
+  transform: scaleX(1);
+}
+
+/* ── Page transition (applies whenever switching pages!) ── */
+@keyframes pageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: pageEnter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* ── Up-to-down load animations ── */
 @keyframes dropDown {
   0% {
     opacity: 0;
-    transform: translateY(-28px);
+    transform: translateY(-30px);
   }
   100% {
     opacity: 1;
@@ -205,7 +250,7 @@
 }
 
 .animate-drop {
-  animation: dropDown 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: dropDown 740ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .delay-100 { animation-delay: 100ms; }
@@ -213,11 +258,11 @@
 .delay-300 { animation-delay: 300ms; }
 .delay-400 { animation-delay: 400ms; }
 
-/* ── Paper plane fly-in + gentle continuous glide ── */
+/* ── Paper plane fly-in + continuous glide ── */
 @keyframes planeFlyIn {
   0% {
     opacity: 0;
-    transform: translate(-70px, 42px) rotate(-14deg) scale(0.82);
+    transform: translate(-80px, 46px) rotate(-14deg) scale(0.84);
   }
   100% {
     opacity: 1;
@@ -230,44 +275,51 @@
     transform: translate(0, 0) rotate(0deg);
   }
   50% {
-    transform: translate(10px, -11px) rotate(3deg);
+    transform: translate(12px, -10px) rotate(3deg);
   }
 }
 
 .animate-plane {
   animation:
-    planeFlyIn 1100ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both,
-    planeFloat 5.2s ease-in-out 1300ms infinite;
+    planeFlyIn 1100ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both,
+    planeFloat 5s ease-in-out 1300ms infinite;
 }
 
-/* ── Woman clicking tablet continuous crossfade animation ── */
+/* ── Subtle alive animation for the hero man & bottom CTA man ── */
+@keyframes manGentleMove {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.012);
+  }
+}
+
+.animate-man {
+  animation:
+    dropDown 800ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both,
+    manGentleMove 6s ease-in-out 1000ms infinite;
+}
+
+/* ── Woman clicking tablet: stays anchored in place (NO vertical bobbing!) ── */
 @keyframes tabletFrameA {
-  0%, 44% { opacity: 1; }
-  50%, 94% { opacity: 0; }
+  0%, 46% { opacity: 1; }
+  50%, 96% { opacity: 0; }
   100% { opacity: 1; }
 }
 
 @keyframes tabletFrameB {
-  0%, 44% { opacity: 0; }
-  50%, 94% { opacity: 1; }
+  0%, 46% { opacity: 0; }
+  50%, 96% { opacity: 1; }
   100% { opacity: 0; }
 }
 
-@keyframes womanBob {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-4px); }
-}
-
 .woman-frame-a {
-  animation: tabletFrameA 2.8s steps(1, end) infinite;
+  animation: tabletFrameA 2.6s steps(1, end) infinite;
 }
 
 .woman-frame-b {
-  animation: tabletFrameB 2.8s steps(1, end) infinite;
-}
-
-.woman-bob {
-  animation: womanBob 4.2s ease-in-out infinite;
+  animation: tabletFrameB 2.6s steps(1, end) infinite;
 }
 
 /* ── Scroll reveal transitions ── */
@@ -275,29 +327,22 @@
   opacity: 0;
   transform: translateY(-28px);
   transition:
-    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-up {
   opacity: 0;
   transform: translateY(34px);
   transition:
-    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 740ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 740ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-down.is-visible,
 .reveal-up.is-visible {
   opacity: 1;
   transform: translateY(0);
-}
-
-/* ── Cream mosaic random circles ── */
-.mosaic-circle {
-  position: absolute;
-  border-radius: 9999px;
-  pointer-events: none;
 }
 
 /* ── Alerts & Prose ── */

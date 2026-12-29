@@ -21,7 +21,7 @@ function useReveal<T extends HTMLElement>() {
           observer.unobserve(el);
         }
       },
-      { threshold: 0.16 }
+      { threshold: 0.08 }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -114,6 +114,7 @@ const FEATURE_CARDS: Array<{
   id: PageId;
   tag: string;
   title: string;
+  description: string;
   art: string;
   artAlt: string;
 }> = [
@@ -121,6 +122,8 @@ const FEATURE_CARDS: Array<{
     id: "research",
     tag: "RESEARCH",
     title: "Structured study guides on any topic in seconds",
+    description:
+      "Get organized headers, clear explanations, and key takeaways for interviews or exams.",
     art: "/assets/card-clock.png",
     artAlt: "Clock illustration",
   },
@@ -128,6 +131,8 @@ const FEATURE_CARDS: Array<{
     id: "technical",
     tag: "TECHNICAL",
     title: "Timed coding rounds with instant evaluation",
+    description:
+      "Fresh role-specific coding problems with live timer, scoring, and complexity review.",
     art: "/assets/card-window.png",
     artAlt: "Code interface illustration",
   },
@@ -135,19 +140,11 @@ const FEATURE_CARDS: Array<{
     id: "hr",
     tag: "HR & RESUME",
     title: "Mock behavioral chats & ATS-ready PDF resumes",
+    description:
+      "Practice multi-turn HR interviews and export single-page classic serif resumes.",
     art: "/assets/card-pie.png",
     artAlt: "Analytics chart illustration",
   },
-];
-
-const MOSAIC_CIRCLES = [
-  { left: "4%", top: "14%", size: 42, opacity: 0.16 },
-  { left: "14%", top: "68%", size: 68, opacity: 0.12 },
-  { left: "28%", top: "10%", size: 28, opacity: 0.2 },
-  { left: "44%", top: "78%", size: 52, opacity: 0.14 },
-  { left: "62%", top: "16%", size: 36, opacity: 0.16 },
-  { left: "78%", top: "64%", size: 84, opacity: 0.11 },
-  { left: "90%", top: "18%", size: 46, opacity: 0.18 },
 ];
 
 export function HomePage({ onNavigate }: HomePageProps) {
@@ -166,21 +163,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
     <div className="bg-cream text-ink">
       {/* 1. Hero Section (transparent Navbar floats directly inside) */}
       <section className="hero-gradient relative overflow-hidden pt-32 pb-16 sm:pt-36 sm:pb-24">
-        {/* Subtle cream mosaic circles */}
-        {MOSAIC_CIRCLES.slice(0, 4).map((c, i) => (
-          <span
-            key={i}
-            className="mosaic-circle bg-cream"
-            style={{
-              left: c.left,
-              top: c.top,
-              width: c.size,
-              height: c.size,
-              opacity: c.opacity,
-            }}
-          />
-        ))}
-
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[0.95fr_1.05fr]">
           <div>
             <h1 className="animate-drop delay-100 text-[44px] font-medium leading-[1.08] tracking-[-0.02em] text-white sm:text-[58px] lg:text-[66px]">
@@ -190,59 +172,38 @@ export function HomePage({ onNavigate }: HomePageProps) {
               The ideal workspace to research topics, crack interviews, and
               build clean ATS resumes.
             </p>
-            <div className="animate-drop delay-300 mt-9 flex flex-wrap items-center gap-4">
+            <div className="animate-drop delay-300 mt-9">
               <a
                 href="#features"
                 className="btn-peach inline-flex items-center px-11 py-4 text-[16px] uppercase"
               >
                 <span>Start for free</span>
               </a>
-              <button
-                onClick={() => onNavigate("resume")}
-                className="rounded-full border border-white/50 px-8 py-4 font-condensed text-[15px] font-bold uppercase tracking-[0.09em] text-white transition-colors hover:bg-white/15"
-              >
-                Resume builder
-              </button>
             </div>
           </div>
 
           <div className="relative flex items-end justify-center lg:justify-end">
-            {/* Actual flying paper plane copied from video */}
+            {/* Flying paper plane */}
             <img
               src="/assets/paper-plane.png"
               alt=""
               className="animate-plane pointer-events-none absolute -top-2 right-0 z-10 w-24 select-none sm:w-28"
             />
-            {/* Actual hero illustration copied from video */}
+            {/* Gently animated hero man */}
             <img
               src="/assets/hero-man.png"
               alt="Student working on a laptop"
-              className="animate-drop delay-200 relative z-0 w-full max-w-[460px] select-none object-contain"
+              className="animate-man relative z-0 w-full max-w-[460px] select-none object-contain"
             />
           </div>
         </div>
       </section>
 
-      {/* 2. Gradient-backed Numbers Card with cream mosaic random circles */}
+      {/* 2. Gradient-backed Numbers Card with clearly visible cream mosaic circle background */}
       <section
         ref={stats.ref}
-        className="band-gradient relative overflow-hidden px-5 pt-8 pb-16 sm:px-8 sm:pt-10 sm:pb-20"
+        className="band-gradient mosaic-backdrop relative overflow-hidden px-5 pt-10 pb-16 sm:px-8 sm:pt-12 sm:pb-20"
       >
-        {/* Cream mosaic random circles in gradient background */}
-        {MOSAIC_CIRCLES.map((c, i) => (
-          <span
-            key={i}
-            className="mosaic-circle bg-cream"
-            style={{
-              left: c.left,
-              top: c.top,
-              width: c.size,
-              height: c.size,
-              opacity: c.opacity * 1.35,
-            }}
-          />
-        ))}
-
         <div
           className={`reveal-up relative mx-auto max-w-6xl rounded-[44px] bg-cream px-6 py-12 shadow-[0_18px_48px_rgba(22,60,72,0.12)] sm:px-12 sm:py-16 ${
             stats.visible ? "is-visible" : ""
@@ -300,19 +261,18 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 3. Syllabus / Woman Clicking Tablet Section */}
+      {/* 3. Syllabus / Woman Clicking Tablet Section (stays completely still vertically!) */}
       <section
         ref={syllabus.ref}
         className="relative overflow-hidden bg-cream pt-16 pb-20 sm:pt-20 sm:pb-24"
       >
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[0.95fr_1.05fr]">
-          {/* Animated woman clicking tablet (real frames copied from video!) */}
           <div
             className={`reveal-up relative flex justify-center lg:justify-start ${
               syllabus.visible ? "is-visible" : ""
             }`}
           >
-            <div className="woman-bob relative w-full max-w-[460px]">
+            <div className="relative w-full max-w-[460px]">
               <img
                 src="/assets/syllabus-woman-1.png"
                 alt="Learner tapping tablet"
@@ -342,7 +302,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 >
                   <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-teal font-condensed text-base font-bold text-white">
                     {step.num}
-                    <span className="absolute -left-1.5 -top-1.5 h-2.5 w-2.5 rounded-full border border-ink/70" />
                   </span>
                   <div className="flex-1">
                     <div className="flex items-center justify-between gap-2">
@@ -362,27 +321,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 4. Feature Cards Section (Teal → Peach rounded wave band matching video!) */}
+      {/* 4. Tall Feature Cards Section (fill from left & right sides to solid white, NO half circles, NO extra button!) */}
       <section
         id="features"
         ref={cards.ref}
         className="band-gradient-reverse relative overflow-hidden rounded-b-[48px] px-5 py-20 sm:px-8 sm:py-24"
       >
-        {/* Subtle cream mosaic circles */}
-        {MOSAIC_CIRCLES.map((c, i) => (
-          <span
-            key={i}
-            className="mosaic-circle bg-cream"
-            style={{
-              left: c.left,
-              top: c.top,
-              width: c.size,
-              height: c.size,
-              opacity: c.opacity * 1.15,
-            }}
-          />
-        ))}
-
         <div className="relative mx-auto max-w-6xl">
           <div className="grid gap-7 md:grid-cols-3">
             {FEATURE_CARDS.map((card, i) => (
@@ -390,7 +334,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 key={card.id}
                 onClick={() => onNavigate(card.id)}
                 style={{ transitionDelay: `${i * 110}ms` }}
-                className={`reveal-up group relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-[22px] bg-[#f8f0e8] p-7 text-left shadow-[0_14px_38px_rgba(22,60,72,0.12)] transition-transform hover:-translate-y-1.5 ${
+                className={`feature-card-fill reveal-up group relative flex min-h-[470px] flex-col justify-between rounded-[24px] p-8 text-left shadow-[0_14px_38px_rgba(22,60,72,0.12)] ${
                   cards.visible ? "is-visible" : ""
                 }`}
               >
@@ -398,12 +342,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <span className="font-condensed text-[15px] font-semibold uppercase tracking-[0.08em] text-secondary">
                     {card.tag}
                   </span>
-                  <h3 className="mt-2.5 text-[22px] font-semibold leading-snug text-ink">
+                  <h3 className="mt-3 text-[24px] font-semibold leading-snug text-ink">
                     {card.title}
                   </h3>
+                  <p className="mt-4 text-[14px] leading-relaxed text-secondary">
+                    {card.description}
+                  </p>
                 </div>
 
-                <div className="relative z-10 mt-10 flex items-end justify-between gap-2">
+                <div className="relative z-10 mt-12 flex items-end justify-between gap-2">
                   <span className="inline-flex items-center gap-2 font-condensed text-[16px] font-bold uppercase tracking-[0.08em] text-teal">
                     Read more
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -411,37 +358,26 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <img
                     src={card.art}
                     alt={card.artAlt}
-                    className="pointer-events-none -mr-4 -mb-4 w-32 select-none object-contain transition-transform duration-300 group-hover:scale-105"
+                    className="pointer-events-none -mr-4 -mb-4 w-36 select-none object-contain transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
               </button>
             ))}
           </div>
-
-          {/* Direct quick-open strip for Resume Builder */}
-          <div className="mt-7 flex justify-center">
-            <button
-              onClick={() => onNavigate("resume")}
-              className="btn-peach inline-flex items-center gap-2 px-9 py-3.5 text-[15px] uppercase"
-            >
-              <span>Open Resume Builder</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          </div>
         </div>
       </section>
 
-      {/* 5. Bottom CTA Band */}
+      {/* 5. Bottom CTA Band — right card extends flush all the way to the bottom edge! */}
       <section
         ref={cta.ref}
-        className="hero-gradient relative mx-0 mt-12 overflow-hidden rounded-[44px] px-5 pt-16 pb-16 sm:mx-6 sm:px-12 sm:pt-20 sm:pb-20"
+        className="hero-gradient relative mx-0 mt-12 overflow-hidden rounded-[44px] px-5 pt-16 pb-0 sm:mx-6 sm:px-12 sm:pt-20"
       >
         <div
-          className={`reveal-up mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] ${
+          className={`reveal-up mx-auto grid max-w-6xl items-end gap-10 lg:grid-cols-[1.1fr_0.9fr] ${
             cta.visible ? "is-visible" : ""
           }`}
         >
-          <div>
+          <div className="pb-16 sm:pb-20">
             <h2 className="text-[36px] font-medium tracking-[-0.02em] text-white sm:text-[46px]">
               Still have a topic to study?
             </h2>
@@ -469,19 +405,19 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </form>
           </div>
 
-          <div className="relative hidden justify-end lg:flex">
+          <div className="relative hidden items-end justify-end lg:flex">
             <img
               src="/assets/paper-plane.png"
               alt=""
-              className="animate-plane pointer-events-none absolute -left-4 top-6 w-20 select-none"
+              className="animate-plane pointer-events-none absolute left-4 top-8 w-20 select-none"
             />
-            <div className="w-[290px] rounded-[28px] bg-teal p-5 shadow-[0_24px_56px_rgba(16,52,64,0.22)]">
+            <div className="flex w-[320px] flex-col justify-between rounded-t-[36px] bg-teal px-6 pt-8 pb-6 shadow-[0_-10px_40px_rgba(16,52,64,0.18)]">
               <img
                 src="/assets/hero-man.png"
                 alt=""
-                className="mx-auto mb-3 w-44 select-none object-contain"
+                className="animate-man mx-auto mb-5 w-56 select-none object-contain"
               />
-              <div className="text-sm font-medium leading-snug text-white">
+              <div className="text-[15px] font-medium leading-snug text-white">
                 The ideal workspace to prepare for technical & HR interviews.
               </div>
             </div>

@@ -24,7 +24,7 @@ export function App() {
   return (
     <div className="min-h-screen bg-cream text-ink">
       <Navbar activePage={page} onNavigate={(p) => handleNavigate(p)} />
-      <main>
+      <main key={page} className="page-enter">
         {page === "home" && <HomePage onNavigate={handleNavigate} />}
         {page === "research" && <ResearchPage initialTopic={initialTopic} />}
         {page === "technical" && <TechnicalPage />}
