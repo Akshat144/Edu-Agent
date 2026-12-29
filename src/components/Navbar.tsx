@@ -55,14 +55,15 @@ export function BrandMark({
   size?: "md" | "lg";
 }) {
   const fill = light ? "#ffffff" : "#248296";
-  const iconSize = size === "lg" ? 42 : 30;
-  const textSize = size === "lg" ? "text-[30px]" : "text-[22px]";
+  const iconClass =
+    size === "lg" ? "h-7 w-7 sm:h-[42px] sm:w-[42px]" : "h-6 w-6 sm:h-[30px] sm:w-[30px]";
+  const textSize =
+    size === "lg" ? "text-[21px] sm:text-[30px]" : "text-[19px] sm:text-[22px]";
 
   return (
-    <span className="flex items-center gap-3">
+    <span className="flex items-center gap-2 sm:gap-3">
       <svg
-        width={iconSize}
-        height={iconSize}
+        className={iconClass}
         viewBox="0 0 36 36"
         fill="none"
         aria-hidden="true"
@@ -209,7 +210,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
   return (
     <>
       <header className="no-print absolute top-0 left-0 right-0 z-40 w-full bg-transparent">
-        <div className="animate-drop mx-auto flex h-20 max-w-6xl items-center justify-between px-5 sm:px-8">
+        <div className="animate-drop mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:h-20 sm:px-8">
           <button
             onClick={() => onNavigate("home")}
             className="text-left focus:outline-none"
@@ -239,17 +240,17 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
           {user ? (
             <button
               onClick={() => setSignInOpen(true)}
-              className="btn-signin inline-flex items-center gap-2 bg-white px-4 py-[7px] text-[14px] text-ink shadow-sm sm:gap-2.5 sm:px-5 sm:py-[7px] sm:text-[15px]"
+              className="btn-signin inline-flex items-center gap-2 bg-white px-4 py-[6px] text-[13px] text-ink shadow-sm sm:gap-2.5 sm:px-5 sm:py-[7px] sm:text-[15px]"
             >
               {user.picture ? (
                 <img
                   src={user.picture}
                   alt={user.name}
-                  className="h-6 w-6 rounded-full object-cover"
+                  className="h-5 w-5 rounded-full object-cover sm:h-6 sm:w-6"
                   referrerPolicy="no-referrer"
                 />
               ) : (
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-teal text-xs font-bold text-white">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-teal text-xs font-bold text-white sm:h-6 sm:w-6">
                   {firstName.charAt(0).toUpperCase()}
                 </span>
               )}
@@ -258,7 +259,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
           ) : (
             <button
               onClick={() => setSignInOpen(true)}
-              className="btn-signin bg-white px-6 py-[8px] text-[14px] uppercase text-ink shadow-sm sm:px-10 sm:py-[10px] sm:text-[16px]"
+              className="btn-signin bg-white px-5 py-[6px] text-[13px] uppercase text-ink shadow-sm sm:px-10 sm:py-[10px] sm:text-[16px]"
             >
               Sign in
             </button>
@@ -266,14 +267,14 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
         </div>
 
         {/* Mobile nav: same underline tabs as desktop (no capsules) */}
-        <div className="flex items-center gap-6 overflow-x-auto px-5 pb-3 md:hidden">
+        <div className="flex items-center gap-5 overflow-x-auto px-4 pb-2 md:hidden">
           {NAV_LINKS.map(({ id, label }) => {
             const active = activePage === id;
             return (
               <button
                 key={id}
                 onClick={() => onNavigate(id)}
-                className={`shrink-0 border-b-2 pb-1 font-condensed text-[15px] font-semibold tracking-[0.07em] transition-colors ${
+                className={`shrink-0 border-b-2 pb-0.5 font-condensed text-[13px] font-semibold tracking-[0.07em] transition-colors ${
                   active
                     ? "border-white text-white"
                     : "border-transparent text-white/90 hover:border-peach/70 hover:text-peach"
