@@ -385,25 +385,25 @@
   animation: tabletFrameB 2.6s steps(1, end) infinite;
 }
 
-/* ── Hero man folding elbow in a natural talking gesture (locked 0px shift) ── */
+/* ── Hero man folding elbow in a natural talking gesture (locked 0px shift, continuous loop) ── */
 @keyframes manFrameA {
-  0%, 44% { opacity: 1; }
-  48%, 94% { opacity: 0; }
+  0% { opacity: 1; }
+  50% { opacity: 0; }
   100% { opacity: 1; }
 }
 
 @keyframes manFrameB {
-  0%, 44% { opacity: 0; }
-  48%, 94% { opacity: 1; }
+  0% { opacity: 0; }
+  50% { opacity: 1; }
   100% { opacity: 0; }
 }
 
 .man-frame-a {
-  animation: manFrameA 2.4s steps(1, end) infinite;
+  animation: manFrameA 1.6s steps(1, end) infinite;
 }
 
 .man-frame-b {
-  animation: manFrameB 2.4s steps(1, end) infinite;
+  animation: manFrameB 1.6s steps(1, end) infinite;
 }
 
 /* ── Scroll reveal section transitions ── */
@@ -522,7 +522,7 @@
 
 /* Middle cards (Syllabus & Feature Cards): keep text/layout static, allow woman click loop & card art upward reveal */
 .reveal-card-static,
-.reveal-card-static *:not(.woman-frame-a):not(.woman-frame-b):not(.card-art-up) {
+.reveal-card-static *:not(.woman-frame-a):not(.woman-frame-b):not(.man-frame-a):not(.man-frame-b):not(.card-art-up) {
   transition: none !important;
   animation: none !important;
 }
