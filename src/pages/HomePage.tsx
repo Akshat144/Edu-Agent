@@ -302,16 +302,27 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </div>
           </div>
 
-          <div className={`reveal-down ${syllabus.visible ? "is-visible" : ""}`}>
-            <h2 className="mb-10 font-display text-[38px] font-normal tracking-[-0.01em] text-ink sm:text-[48px]">
-              How EduAgent works
+          <div>
+            <h2 className="mb-10 flex flex-wrap gap-x-3 font-display text-[38px] font-normal tracking-[-0.01em] text-ink sm:text-[48px]">
+              {["How", "EduAgent", "works"].map((word, wi) => (
+                <span
+                  key={word}
+                  style={{ transitionDelay: `${wi * 120}ms` }}
+                  className={`word-side ${syllabus.visible ? "is-visible" : ""}`}
+                >
+                  {word}
+                </span>
+              ))}
             </h2>
 
             <div className="relative space-y-8">
               {STEPS.map((step, i) => (
                 <div
                   key={step.num}
-                  className={`relative ${step.offset ? "sm:pl-16" : "sm:pr-12"}`}
+                  style={{ transitionDelay: `${160 + i * 110}ms` }}
+                  className={`reveal-side relative ${syllabus.visible ? "is-visible" : ""} ${
+                    step.offset ? "sm:pl-16" : "sm:pr-12"
+                  }`}
                 >
                   <button
                     onClick={() => onNavigate(step.page)}
