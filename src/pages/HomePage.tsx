@@ -198,23 +198,11 @@ const FEATURE_CARDS: Array<{
 
 export function HomePage({ onNavigate }: HomePageProps) {
   const stats = useReveal<HTMLDivElement>();
-  const syllabus = useReveal<HTMLElement>(0.05);
-  const cards = useReveal<HTMLElement>(0.1);
   const cta = useReveal<HTMLElement>(0.2);
 
   const syllabusUncover = useUncoverProgress<HTMLElement>(0.86, 0.08);
   const cardsUncover = useUncoverProgress<HTMLElement>(0.92, 0.28);
   const ctaUncover = useUncoverProgress<HTMLElement>(0.95, 0.46);
-
-  const setSyllabusRef = (node: HTMLElement | null) => {
-    syllabus.ref.current = node;
-    syllabusUncover.ref.current = node;
-  };
-
-  const setCardsRef = (node: HTMLElement | null) => {
-    cards.ref.current = node;
-    cardsUncover.ref.current = node;
-  };
 
   const setCtaRef = (node: HTMLElement | null) => {
     cta.ref.current = node;
@@ -222,9 +210,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
   };
 
   const womanOffset = Math.round((1 - syllabusUncover.progress) * -720);
-  const syllabusTextOffset = Math.round((1 - syllabusUncover.progress) * -760);
-  const cardsOffset = Math.round((1 - cardsUncover.progress) * -640);
-  const ctaOffset = Math.round((1 - ctaUncover.progress) * -520);
+  const syllabusTextOffset = Math.round((1 - syllabusUncover.progress) * -860);
+  const cardsOffset = Math.round((1 - cardsUncover.progress) * -760);
+  const ctaOffset = Math.round((1 - ctaUncover.progress) * -640);
 
   return (
     <div className="bg-cream text-ink">
@@ -320,15 +308,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
       {/* 3. Syllabus / Sticky Woman Clicking Tablet + Scrolling Zig-Zag Steps */}
       <section
-        ref={setSyllabusRef}
+        ref={syllabusUncover.ref}
         className="relative z-20 -mt-[88px] rounded-b-[88px] bg-cream pt-[128px] pb-24 [overflow-x:clip] sm:-mt-[116px] sm:rounded-b-[116px] sm:pt-[168px] sm:pb-28"
       >
-        <div className="mx-auto grid max-w-6xl items-start gap-12 px-5 sm:px-8 lg:grid-cols-[1.06fr_0.94fr] lg:gap-14">
+        <div className="mx-auto grid max-w-6xl items-start gap-12 px-5 sm:px-8 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12">
           {/* Sticky animated woman: starts deeper behind the upper sheet and uncovers downward on scroll */}
           <div className="relative flex justify-center lg:sticky lg:top-24 lg:justify-start lg:self-start">
             <div
               style={{ transform: `translateY(${womanOffset}px)` }}
-              className="relative w-full max-w-[600px] lg:max-w-[640px] will-change-transform"
+              className="relative w-full max-w-[660px] lg:max-w-[700px] will-change-transform"
             >
               <img
                 src="/assets/syllabus-woman-up.png"
@@ -348,24 +336,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
             style={{ transform: `translateY(${syllabusTextOffset}px)` }}
             className="will-change-transform"
           >
-            <h2 className="mb-10 flex flex-wrap gap-x-3 font-display text-[38px] font-normal tracking-[-0.01em] text-ink sm:text-[48px]">
-              {["How", "EduAgent", "works"].map((word, wi) => (
-                <span
-                  key={word}
-                  style={{ transitionDelay: `${wi * 120}ms` }}
-                  className={`word-side ${syllabus.visible ? "is-visible" : ""}`}
-                >
-                  {word}
-                </span>
-              ))}
+            <h2 className="mb-10 font-display text-[38px] font-normal tracking-[-0.01em] text-ink sm:text-[48px]">
+              How EduAgent works
             </h2>
 
             <div className="relative space-y-8">
               {STEPS.map((step, i) => (
                 <div
                   key={step.num}
-                  style={{ transitionDelay: `${160 + i * 110}ms` }}
-                  className={`reveal-side relative ${syllabus.visible ? "is-visible" : ""} ${
+                  className={`relative ${
                     step.offset ? "sm:pl-16" : "sm:pr-12"
                   }`}
                 >
@@ -451,7 +430,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {/* 4. Tall Feature Cards uncovering from behind the rounded Syllabus sheet */}
       <section
         id="features"
-        ref={setCardsRef}
+        ref={cardsUncover.ref}
         className="band-gradient-reverse relative z-10 -mt-[88px] overflow-hidden rounded-b-[72px] px-5 pt-[128px] pb-0 sm:-mt-[116px] sm:rounded-b-[96px] sm:px-8 sm:pt-[156px]"
       >
         <div
@@ -459,14 +438,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
           className="relative mx-auto max-w-6xl will-change-transform"
         >
           <div className="grid gap-7 md:grid-cols-3">
-            {FEATURE_CARDS.map((card, i) => (
+            {FEATURE_CARDS.map((card) => (
               <button
                 key={card.id}
                 onClick={() => onNavigate(card.id)}
-                style={{ transitionDelay: `${i * 90}ms` }}
-                className={`feature-card-fill reveal-up group relative flex min-h-[480px] flex-col justify-between rounded-t-[24px] rounded-b-none p-8 text-left shadow-[0_14px_38px_rgba(22,60,72,0.12)] ${
-                  cards.visible ? "is-visible" : ""
-                }`}
+                className="feature-card-fill group relative flex min-h-[480px] flex-col justify-between rounded-t-[24px] rounded-b-none p-8 text-left shadow-[0_14px_38px_rgba(22,60,72,0.12)]"
               >
                 <div className="relative z-10">
                   <span className="font-condensed text-[15px] font-semibold uppercase tracking-[0.08em] text-secondary">
@@ -485,10 +461,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     Read more
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
-                  <div
-                    style={{ transitionDelay: `${200 + i * 110}ms` }}
-                    className={`card-art-up -mr-4 -mb-4 ${cards.visible ? "is-visible" : ""}`}
-                  >
+                  <div className="-mr-4 -mb-4">
                     <img
                       src={card.art}
                       alt={card.artAlt}
