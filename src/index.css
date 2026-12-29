@@ -264,6 +264,14 @@
 .delay-200 { animation-delay: 200ms; }
 .delay-300 { animation-delay: 300ms; }
 
+/* Pause hero & navbar entrance animations until PageLoader starts fading out */
+.loader-active .animate-drop,
+.loader-active .animate-plane,
+.loader-active .animate-man,
+.loader-active .page-enter {
+  animation-play-state: paused !important;
+}
+
 /* ── Paper plane fly-in + continuous glide ── */
 @keyframes planeFlyIn {
   0% {

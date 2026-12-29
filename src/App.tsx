@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { Navbar } from "./components/Navbar";
 import { PageLoader } from "./components/PageLoader";
 import { HomePage } from "./pages/HomePage";
@@ -11,6 +11,11 @@ import type { PageId } from "./types";
 export function App() {
   const [page, setPage] = useState<PageId>("home");
   const [initialTopic, setInitialTopic] = useState("");
+  const [heroReady, setHeroReady] = useState(false);
+
+  const handleRevealStart = useCallback(() => {
+    setHeroReady(true);
+  }, []);
 
   function handleNavigate(nextPage: PageId, topic?: string) {
     if (topic !== undefined) {
@@ -23,8 +28,12 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-cream text-ink">
-      <PageLoader />
+    <div
+      className={`min-h-screen bg-cream text-ink ${
+        heroReady ? "" : "loader-active"
+      }`}
+    >
+      <PageLoader onRevealStart={handleRevealStart} />
       <Navbar activePage={page} onNavigate={(p) => handleNavigate(p)} />
       <main key={page} className="page-enter">
         {page === "home" && <HomePage onNavigate={handleNavigate} />}

@@ -1,16 +1,22 @@
 import { useEffect, useState } from "react";
 
-export function PageLoader() {
+interface PageLoaderProps {
+  onRevealStart?: () => void;
+}
+
+export function PageLoader({ onRevealStart }: PageLoaderProps) {
   const [fading, setFading] = useState(false);
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
     let fadeTimer = 0;
     let hideTimer = 0;
+    let failsafeTimer = 0;
 
     const startFade = () => {
       if (fadeTimer) return;
       fadeTimer = window.setTimeout(() => {
+        onRevealStart?.();
         setFading(true);
         hideTimer = window.setTimeout(() => setHidden(true), 420);
       }, 380);
@@ -21,15 +27,16 @@ export function PageLoader() {
     } else {
       window.addEventListener("load", startFade, { once: true });
       // Failsafe so slow external resources never trap the loader
-      window.setTimeout(startFade, 1600);
+      failsafeTimer = window.setTimeout(startFade, 1600);
     }
 
     return () => {
       window.removeEventListener("load", startFade);
       if (fadeTimer) window.clearTimeout(fadeTimer);
       if (hideTimer) window.clearTimeout(hideTimer);
+      if (failsafeTimer) window.clearTimeout(failsafeTimer);
     };
-  }, []);
+  }, [onRevealStart]);
 
   if (hidden) return null;
 
