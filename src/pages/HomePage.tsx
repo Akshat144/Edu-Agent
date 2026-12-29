@@ -289,30 +289,30 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </section>
       </div>
 
-      {/* Card 2 (z-index: 3): Syllabus — mobile includes compact stats strip + framed woman + styled step cards */}
+      {/* Card 2 (z-index: 3): Syllabus — zoomed-in woman + spacious step cards on mobile */}
       <div className="reveal-slot">
-        <section className="reveal-card reveal-card-static flex items-center rounded-b-[36px] bg-cream px-4 py-5 sm:rounded-b-[64px] sm:px-8 lg:rounded-b-[88px] lg:pt-16 lg:pb-8">
-          <div className="mx-auto grid w-full max-w-6xl items-center gap-3 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
+        <section className="reveal-card reveal-card-static flex items-start rounded-b-[28px] bg-cream px-5 py-10 sm:rounded-b-[64px] sm:px-8 lg:items-center lg:rounded-b-[88px] lg:pt-16 lg:pb-8">
+          <div className="mx-auto grid w-full max-w-6xl items-center gap-6 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
             {/* Compact redesigned stats strip on mobile (hidden on desktop) */}
-            <div className="grid grid-cols-3 divide-x divide-line rounded-2xl border border-line/80 bg-white px-2 py-2.5 shadow-[0_6px_18px_rgba(22,60,72,0.05)] lg:hidden">
+            <div className="grid grid-cols-3 divide-x divide-line rounded-2xl border border-line/80 bg-white px-2 py-3.5 shadow-[0_6px_18px_rgba(22,60,72,0.05)] lg:hidden">
               {[
                 { val: "04", label: "AI Tools" },
                 { val: "05+", label: "Languages" },
                 { val: "01", label: "ATS Format" },
               ].map((stat) => (
                 <div key={stat.label} className="flex flex-col items-center px-1">
-                  <span className="font-display text-[22px] leading-none text-teal">
+                  <span className="font-display text-[28px] leading-none text-teal">
                     {stat.val}
                   </span>
-                  <span className="mt-1 font-condensed text-[11px] font-semibold uppercase tracking-[0.08em] text-secondary">
+                  <span className="mt-1 font-condensed text-[12px] font-semibold uppercase tracking-[0.08em] text-secondary">
                     {stat.label}
                   </span>
                 </div>
               ))}
             </div>
 
-            <div className="flex justify-center rounded-3xl bg-peach/20 px-4 pt-2 pb-0 lg:justify-start lg:rounded-none lg:bg-transparent lg:p-0">
-              <div className="relative w-full max-w-[180px] sm:max-w-[260px] lg:max-w-[580px]">
+            <div className="flex justify-center rounded-3xl bg-peach/20 px-4 pt-4 pb-0 lg:justify-start lg:rounded-none lg:bg-transparent lg:p-0">
+              <div className="relative w-full max-w-[290px] sm:max-w-[360px] lg:max-w-[580px]">
                 <img
                   src="/assets/syllabus-woman-up.png"
                   alt="Learner raising hand toward tablet"
@@ -327,12 +327,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </div>
             </div>
 
-            <div>
-              <h2 className="mb-2.5 font-display text-[24px] font-normal tracking-[-0.01em] text-ink sm:mb-5 sm:text-[38px] lg:mb-6 lg:text-[44px]">
+            <div className="pb-4 lg:pb-0">
+              <h2 className="mb-4 font-display text-[30px] font-normal tracking-[-0.01em] text-ink sm:mb-5 sm:text-[38px] lg:mb-6 lg:text-[44px]">
                 How EduAgent works
               </h2>
 
-              <div className="relative space-y-2 lg:space-y-4">
+              <div className="relative space-y-3 lg:space-y-4">
                 {STEPS.map((step, i) => (
                   <div
                     key={step.num}
@@ -342,23 +342,23 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   >
                     <button
                       onClick={() => onNavigate(step.page)}
-                      className="flex w-full items-center gap-3 rounded-2xl border border-line/80 bg-white px-3 py-2 text-left shadow-[0_4px_14px_rgba(22,60,72,0.05)] lg:items-start lg:gap-4 lg:border-0 lg:bg-transparent lg:p-1.5 lg:shadow-none"
+                      className="flex w-full items-center gap-4 rounded-2xl border border-line/80 bg-white px-4 py-3.5 text-left shadow-[0_6px_16px_rgba(22,60,72,0.06)] lg:items-start lg:gap-4 lg:border-0 lg:bg-transparent lg:p-1.5 lg:shadow-none"
                     >
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#368da1] font-condensed text-[13px] font-bold text-white lg:mt-0.5 lg:h-10 lg:w-10 lg:rounded-[48%_52%_58%_42%/52%_44%_56%_48%] lg:text-[14px]">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#368da1] font-condensed text-[15px] font-bold text-white lg:mt-0.5 lg:h-10 lg:w-10 lg:rounded-[48%_52%_58%_42%/52%_44%_56%_48%] lg:text-[14px]">
                         {step.num}
                       </span>
 
                       <div className="min-w-0 flex-1">
-                        <h3 className="text-[14px] font-semibold leading-tight text-ink lg:text-[18px]">
+                        <h3 className="text-[16px] font-semibold leading-snug text-ink lg:text-[18px]">
                           {step.title}
                         </h3>
-                        <p className="mt-0.5 line-clamp-2 max-w-md text-[11px] leading-snug text-secondary lg:mt-1 lg:line-clamp-none lg:text-[13px] lg:leading-relaxed">
+                        <p className="mt-1 max-w-md text-[13.5px] leading-relaxed text-secondary lg:text-[13px]">
                           {step.description}
                         </p>
                       </div>
 
                       <ChevronRight
-                        className="h-4 w-4 shrink-0 text-teal/70 lg:hidden"
+                        className="h-5 w-5 shrink-0 text-teal/70 lg:hidden"
                         aria-hidden="true"
                       />
                     </button>
@@ -415,44 +415,44 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </section>
       </div>
 
-      {/* Card 3 (z-index: 2): Feature Cards — text static, bottom images animate upward later */}
+      {/* Card 3 (z-index: 2): Feature Cards — larger roomier cards on mobile, crisp regenerated art */}
       <div id="features" ref={cardsSlotRef} className="reveal-slot">
-        <section className="reveal-card reveal-card-static band-gradient-reverse flex flex-col justify-center overflow-hidden rounded-b-[36px] px-4 py-4 sm:rounded-b-[64px] sm:px-8 lg:justify-end lg:rounded-b-[88px] lg:pt-20 lg:pb-0">
+        <section className="reveal-card reveal-card-static band-gradient-reverse flex flex-col justify-start overflow-hidden rounded-b-[28px] px-5 py-10 sm:rounded-b-[64px] sm:px-8 lg:justify-end lg:rounded-b-[88px] lg:pt-20 lg:pb-0">
           <div className="relative mx-auto w-full max-w-6xl">
-            <div className="grid gap-3 md:grid-cols-3 md:gap-7">
+            <div className="grid gap-4 md:grid-cols-3 md:gap-7">
               {FEATURE_CARDS.map((card) => (
                 <button
                   key={card.id}
                   onClick={() => onNavigate(card.id)}
-                  className="relative flex flex-col justify-between rounded-[20px] bg-[#f8f0e8] p-4 text-left shadow-[0_14px_38px_rgba(22,60,72,0.12)] sm:rounded-[24px] sm:p-6 lg:min-h-[70vh] lg:rounded-b-none lg:p-8"
+                  className="relative flex min-h-[210px] flex-col justify-between rounded-[24px] bg-[#f8f0e8] p-6 text-left shadow-[0_14px_38px_rgba(22,60,72,0.12)] sm:p-7 lg:min-h-[70vh] lg:rounded-b-none lg:p-8"
                 >
-                  <div className="relative z-10 pr-16 md:pr-0">
-                    <span className="font-condensed text-[12px] font-semibold uppercase tracking-[0.08em] text-secondary sm:text-[15px]">
+                  <div className="relative z-10 pr-24 md:pr-0">
+                    <span className="font-condensed text-[13px] font-semibold uppercase tracking-[0.08em] text-secondary sm:text-[15px]">
                       {card.tag}
                     </span>
-                    <h3 className="mt-1 text-[16px] font-semibold leading-snug text-ink sm:mt-2 sm:text-[20px] lg:mt-3 lg:text-[24px]">
+                    <h3 className="mt-1.5 text-[20px] font-semibold leading-snug text-ink sm:mt-2 sm:text-[22px] lg:mt-3 lg:text-[24px]">
                       {card.title}
                     </h3>
-                    <p className="mt-1 text-[11.5px] leading-snug text-secondary sm:mt-3 sm:text-[14px] sm:leading-relaxed lg:mt-4">
+                    <p className="mt-2 text-[13.5px] leading-relaxed text-secondary sm:mt-3 sm:text-[14px] lg:mt-4">
                       {card.description}
                     </p>
                   </div>
 
-                  <div className="relative z-10 mt-3 flex items-end justify-between gap-2 lg:mt-10">
-                    <span className="inline-flex items-center gap-1.5 font-condensed text-[13px] font-bold uppercase tracking-[0.08em] text-teal sm:text-[16px]">
+                  <div className="relative z-10 mt-5 flex items-end justify-between gap-2 lg:mt-10">
+                    <span className="inline-flex items-center gap-1.5 font-condensed text-[15px] font-bold uppercase tracking-[0.08em] text-teal sm:text-[16px]">
                       Read more
-                      <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                      <ArrowRight className="h-4 w-4" />
                     </span>
                     <div
                       style={{ transitionDelay: "130ms" }}
-                      className={`card-art-up -mr-2 -mb-2 lg:-mr-4 lg:-mb-4 ${
+                      className={`card-art-up -mr-2 -mb-2 lg:-mr-3 lg:-mb-3 ${
                         cardArtVisible ? "is-visible" : ""
                       }`}
                     >
                       <img
                         src={card.art}
                         alt={card.artAlt}
-                        className="pointer-events-none w-16 select-none object-contain sm:w-24 lg:w-36"
+                        className="pointer-events-none w-24 select-none object-contain sm:w-28 lg:w-36"
                       />
                     </div>
                   </div>
@@ -463,13 +463,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </section>
       </div>
 
-      {/* Card 4 (z-index: 1): Footer / Closing Brand Band — compact 380px height */}
+      {/* Card 4 (z-index: 1): Footer / Closing Brand Band — clean, no link capsules */}
       <div className="reveal-slot">
         <section
           ref={cta.ref}
-          className="reveal-card-footer hero-gradient relative flex items-end overflow-hidden px-5 pt-6 pb-0 sm:px-10 sm:pt-10"
+          className="reveal-card-footer hero-gradient relative flex items-end overflow-hidden px-6 pt-8 pb-0 sm:px-10 sm:pt-10"
         >
-          {/* Subtle decorative rings on mobile so footer never feels flat */}
+          {/* Subtle decorative rings on mobile/tablet background */}
           <span
             className="pointer-events-none -right-20 -top-20 h-60 w-60 rounded-full border border-white/15 lg:hidden"
             aria-hidden="true"
@@ -483,30 +483,30 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
           <div className="relative z-10 mx-auto grid w-full max-w-6xl items-end gap-6 lg:grid-cols-[1.08fr_0.92fr] lg:gap-8">
             <div
-              className={`reveal-up flex flex-col items-start gap-3.5 py-6 sm:gap-4 sm:py-10 ${
+              className={`reveal-up flex flex-col items-start gap-5 py-8 sm:py-10 ${
                 cta.visible ? "is-visible" : ""
               }`}
             >
               <div className="flex w-full items-end justify-between gap-4 pb-2">
-                <div className="space-y-2">
-                  <h2 className="font-display text-[24px] font-normal leading-tight text-white sm:text-[34px]">
+                <div className="space-y-3">
+                  <h2 className="font-display text-[28px] font-normal leading-tight text-white sm:text-[34px]">
                     Ready to ace your next interview?
                   </h2>
-                  <p className="max-w-md text-[12.5px] leading-relaxed text-white/85 sm:text-[14px]">
+                  <p className="max-w-md text-[14px] leading-relaxed text-white/85">
                     Research any topic, solve timed coding rounds, rehearse HR
                     chats, and export a clean ATS resume.
                   </p>
                   <div className="pt-1">
                     <button
                       onClick={() => onNavigate("technical")}
-                      className="btn-peach inline-flex items-center px-6 py-2 text-[13px] uppercase sm:px-8 sm:py-2.5 sm:text-[14px]"
+                      className="btn-peach inline-flex items-center px-8 py-3 text-[14px] uppercase"
                     >
                       <span>Start practicing</span>
                     </button>
                   </div>
                 </div>
 
-                {/* Compact illustrated card accent visible on mobile/tablet */}
+                {/* Compact illustrated card accent visible on tablet */}
                 <div className="hidden shrink-0 flex-col items-center rounded-t-2xl border border-b-0 border-white/25 bg-teal/70 px-2.5 pt-2.5 pb-1 shadow-lg sm:flex lg:hidden">
                   <img
                     src="/assets/hero-man.png"
@@ -519,29 +519,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
               <div className="h-px w-full max-w-md bg-white/20" />
 
-              {/* Mobile: polished 2x2 glass tile links; Desktop: crisp inline row */}
-              <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-6">
-                {(
-                  [
-                    ["research", "RESEARCH"],
-                    ["technical", "TECHNICAL"],
-                    ["hr", "HR"],
-                    ["resume", "RESUME"],
-                  ] as Array<[PageId, string]>
-                ).map(([id, label]) => (
-                  <button
-                    key={id}
-                    onClick={() => onNavigate(id)}
-                    className="rounded-xl border border-white/25 bg-white/10 px-3 py-2 text-center font-condensed text-[13px] font-semibold uppercase tracking-[0.08em] text-white backdrop-blur-sm transition-colors hover:border-peach hover:text-peach sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:text-[15px] sm:text-white/90 sm:backdrop-blur-none"
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex w-full flex-wrap items-center justify-between gap-2 pt-1">
+              <div className="flex w-full flex-wrap items-center justify-between gap-3">
                 <BrandMark light size="md" />
-                <p className="text-[10.5px] uppercase tracking-[0.08em] text-white/75 sm:text-[11px]">
+                <p className="text-[11px] uppercase tracking-[0.08em] text-white/75">
                   © 2026 EduAgent. All rights reserved.
                 </p>
               </div>

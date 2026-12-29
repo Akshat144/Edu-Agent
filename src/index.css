@@ -441,31 +441,31 @@
 .reveal-slot:nth-child(1) {
   z-index: 4;
   height: 100vh;
-  height: 100dvh;
+  height: 100svh;
 }
 
 .reveal-slot:nth-child(2) {
   z-index: 3;
   margin-top: -100vh;
-  margin-top: -100dvh;
+  margin-top: -100svh;
   height: 245vh;
-  height: 245dvh;
+  height: 245svh;
 }
 
 .reveal-slot:nth-child(3) {
   z-index: 2;
   margin-top: -100vh;
-  margin-top: -100dvh;
+  margin-top: -100svh;
   height: 245vh;
-  height: 245dvh;
+  height: 245svh;
 }
 
 .reveal-slot:nth-child(4) {
   z-index: 1;
   margin-top: -100vh;
-  margin-top: -100dvh;
+  margin-top: -100svh;
   height: calc(100vh + 380px);
-  height: calc(100dvh + 380px);
+  height: calc(100svh + 380px);
   display: flex;
   align-items: flex-end;
 }
@@ -474,8 +474,16 @@
   position: sticky;
   top: 0;
   height: 100vh;
-  height: 100dvh;
+  height: 100svh;
   width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+@media (min-width: 1024px) {
+  .reveal-card {
+    overflow: hidden;
+  }
 }
 
 .reveal-card-footer {
