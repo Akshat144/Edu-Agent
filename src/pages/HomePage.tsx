@@ -200,19 +200,19 @@ export function HomePage({ onNavigate }: HomePageProps) {
   const stats = useReveal<HTMLDivElement>();
   const cta = useReveal<HTMLElement>(0.2);
 
-  const syllabusUncover = useUncoverProgress<HTMLElement>(0.98, -0.25);
-  const cardsUncover = useUncoverProgress<HTMLElement>(1.05, 0.02);
-  const ctaUncover = useUncoverProgress<HTMLElement>(1.05, 0.38);
+  const syllabusUncover = useUncoverProgress<HTMLElement>(1.0, -0.45);
+  const cardsUncover = useUncoverProgress<HTMLElement>(1.05, -0.2);
+  const ctaUncover = useUncoverProgress<HTMLElement>(1.05, 0.3);
 
   const setCtaRef = (node: HTMLElement | null) => {
     cta.ref.current = node;
     ctaUncover.ref.current = node;
   };
 
-  const womanOffset = Math.round((1 - syllabusUncover.progress) * -520);
-  const syllabusTextOffset = Math.round((1 - syllabusUncover.progress) * -560);
-  const cardsOffset = Math.round((1 - cardsUncover.progress) * -460);
-  const ctaOffset = Math.round((1 - ctaUncover.progress) * -320);
+  const womanOffset = Math.round((1 - syllabusUncover.progress) * -360);
+  const syllabusTextOffset = Math.round((1 - syllabusUncover.progress) * -380);
+  const cardsOffset = Math.round((1 - cardsUncover.progress) * -320);
+  const ctaOffset = Math.round((1 - ctaUncover.progress) * -220);
 
   return (
     <div className="bg-cream text-ink">
@@ -316,7 +316,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <div className="relative flex justify-center lg:sticky lg:top-24 lg:justify-start lg:self-start">
             <div
               style={{ transform: `translateY(${womanOffset}px)` }}
-              className="relative w-full max-w-[660px] transition-transform duration-200 ease-out will-change-transform lg:max-w-[700px]"
+              className="relative w-full max-w-[660px] transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform lg:max-w-[700px]"
             >
               <img
                 src="/assets/syllabus-woman-up.png"
@@ -334,7 +334,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
           <div
             style={{ transform: `translateY(${syllabusTextOffset}px)` }}
-            className="transition-transform duration-200 ease-out will-change-transform"
+            className="transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform"
           >
             <h2 className="mb-10 font-display text-[38px] font-normal tracking-[-0.01em] text-ink sm:text-[48px]">
               How EduAgent works
@@ -435,7 +435,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       >
         <div
           style={{ transform: `translateY(${cardsOffset}px)` }}
-          className="relative mx-auto max-w-6xl transition-transform duration-200 ease-out will-change-transform"
+          className="relative mx-auto max-w-6xl transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform"
         >
           <div className="grid gap-7 md:grid-cols-3">
             {FEATURE_CARDS.map((card) => (
@@ -482,7 +482,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       >
         <div
           style={{ transform: `translateY(${ctaOffset}px)` }}
-          className="relative mx-auto grid max-w-6xl items-end gap-10 transition-transform duration-200 ease-out will-change-transform lg:grid-cols-[1.05fr_0.95fr]"
+          className="relative mx-auto grid max-w-6xl items-end gap-10 transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform lg:grid-cols-[1.05fr_0.95fr]"
         >
           <div
             className={`reveal-up flex flex-col items-start gap-6 py-16 sm:py-20 ${
