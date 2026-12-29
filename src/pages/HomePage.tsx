@@ -210,7 +210,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
   };
 
   const womanOffset = Math.round((1 - syllabusUncover.progress) * -360);
-  const syllabusTextOffset = Math.round((1 - syllabusUncover.progress) * -380);
+  const syllabusTextOffset = Math.round((1 - syllabusUncover.progress) * -760);
   const cardsOffset = Math.round((1 - cardsUncover.progress) * -320);
   const ctaOffset = Math.round((1 - ctaUncover.progress) * -380);
 
