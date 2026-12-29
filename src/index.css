@@ -296,8 +296,8 @@
   opacity: 0;
   transform: translate(-90px, 55px) rotate(-18deg) scale(0.8);
   transition:
-    opacity 800ms cubic-bezier(0.22, 1, 0.36, 1) 180ms,
-    transform 1050ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+    opacity 800ms cubic-bezier(0.22, 1, 0.36, 1) 750ms,
+    transform 1050ms cubic-bezier(0.22, 1, 0.36, 1) 750ms;
 }
 
 .cta-plane.is-visible {
@@ -310,16 +310,16 @@
   transform: translateX(48px) translateY(30px) scale(0.6);
   opacity: 0;
   transition:
-    transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 140ms,
-    opacity 600ms ease 140ms;
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 450ms,
+    opacity 600ms ease 450ms;
 }
 
 .cta-leaf-right {
   transform: translateX(-48px) translateY(30px) scale(0.6);
   opacity: 0;
   transition:
-    transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 220ms,
-    opacity 600ms ease 220ms;
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 550ms,
+    opacity 600ms ease 550ms;
 }
 
 .cta-leaf-left.is-visible,
@@ -333,8 +333,8 @@
   opacity: 0;
   transform: scale(0);
   transition:
-    opacity 500ms ease 320ms,
-    transform 650ms cubic-bezier(0.34, 1.56, 0.64, 1) 320ms;
+    opacity 500ms ease 950ms,
+    transform 650ms cubic-bezier(0.34, 1.56, 0.64, 1) 950ms;
 }
 
 .cta-pop.is-visible {
