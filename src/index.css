@@ -427,7 +427,7 @@
   transform: translateY(0) scale(1);
 }
 
-/* ── Pure CSS sticky curtain-reveal scroll effect on ALL devices ── */
+/* ── Curtain-reveal layout: seamless native single scroll on mobile/tablet; sticky 100svh curtain on laptop/desktop ── */
 .reveal-wrapper {
   position: relative;
   /* Never use overflow: hidden on this wrapper or any parent above it */
@@ -436,61 +436,93 @@
 .reveal-slot {
   position: relative;
   width: 100%;
+  height: auto;
+  margin-top: 0;
 }
 
-.reveal-slot:nth-child(1) {
-  z-index: 4;
-  height: 100vh;
-  height: 100svh;
-}
+.reveal-slot:nth-child(1) { z-index: 4; }
+.reveal-slot:nth-child(2) { z-index: 3; }
+.reveal-slot:nth-child(3) { z-index: 2; }
+.reveal-slot:nth-child(4) { z-index: 1; }
 
-.reveal-slot:nth-child(2) {
-  z-index: 3;
-  margin-top: -100vh;
-  margin-top: -100svh;
-  height: 245vh;
-  height: 245svh;
-}
+@media (max-width: 1023px) {
+  .reveal-slot:nth-child(2),
+  .reveal-slot:nth-child(3),
+  .reveal-slot:nth-child(4) {
+    margin-top: -28px;
+  }
 
-.reveal-slot:nth-child(3) {
-  z-index: 2;
-  margin-top: -100vh;
-  margin-top: -100svh;
-  height: 245vh;
-  height: 245svh;
-}
+  .reveal-card,
+  .reveal-card-footer {
+    position: relative;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
 
-.reveal-slot:nth-child(4) {
-  z-index: 1;
-  margin-top: -100vh;
-  margin-top: -100svh;
-  height: calc(100vh + 380px);
-  height: calc(100svh + 380px);
-  display: flex;
-  align-items: flex-end;
-}
+  .reveal-slot:nth-child(1) .reveal-card {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
 
-.reveal-card {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
-  width: 100%;
-  overflow-x: hidden;
-  overflow-y: auto;
-}
+  .reveal-slot:nth-child(2) .reveal-card {
+    padding-top: 56px;
+  }
 
-@media (min-width: 1024px) {
-  .reveal-card {
-    overflow: hidden;
+  .reveal-slot:nth-child(3) .reveal-card {
+    padding-top: 52px;
+  }
+
+  .reveal-slot:nth-child(4) .reveal-card-footer {
+    padding-top: 48px;
   }
 }
 
-.reveal-card-footer {
-  position: sticky;
-  bottom: 0;
-  height: 380px;
-  width: 100%;
+@media (min-width: 1024px) {
+  .reveal-slot:nth-child(1) {
+    height: 100vh;
+    height: 100svh;
+  }
+
+  .reveal-slot:nth-child(2) {
+    margin-top: -100vh;
+    margin-top: -100svh;
+    height: 245vh;
+    height: 245svh;
+  }
+
+  .reveal-slot:nth-child(3) {
+    margin-top: -100vh;
+    margin-top: -100svh;
+    height: 245vh;
+    height: 245svh;
+  }
+
+  .reveal-slot:nth-child(4) {
+    margin-top: -100vh;
+    margin-top: -100svh;
+    height: calc(100vh + 380px);
+    height: calc(100svh + 380px);
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .reveal-card {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .reveal-card-footer {
+    position: sticky;
+    bottom: 0;
+    height: 380px;
+    width: 100%;
+    overflow: hidden;
+  }
 }
 
 /* Middle cards (Syllabus & Feature Cards): keep text/layout static, allow woman click loop & card art upward reveal */
@@ -502,16 +534,23 @@
 
 /* ── Upward appearing animation for bottom images inside feature cards ── */
 .card-art-up {
-  opacity: 0;
-  transform: translateY(56px);
-  transition:
-    opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.card-art-up.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (min-width: 1024px) {
+  .card-art-up {
+    opacity: 0;
+    transform: translateY(56px);
+    transition:
+      opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .card-art-up.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ── Subtle inner-page header banner ── */
