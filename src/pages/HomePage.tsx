@@ -34,12 +34,9 @@ function useReveal<T extends HTMLElement>() {
     if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.unobserve(el);
-        }
+        setVisible(entry.isIntersecting);
       },
-      { threshold: 0.05, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -179,9 +176,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
   return (
     <div className="bg-cream text-ink">
       {/* 1 + 2. Unified Hero + Numbers Section on ONE seamless gradient */}
-      <section className="hero-gradient relative overflow-hidden rounded-b-[56px] pt-24 pb-12 sm:pt-28 sm:pb-16">
-        <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-5 sm:px-8 lg:grid-cols-[1.08fr_0.92fr]">
-          <div>
+      <section className="hero-gradient relative overflow-hidden rounded-b-[56px] pt-24 pb-12 sm:pt-24 sm:pb-16">
+        <div className="relative mx-auto grid max-w-6xl items-end gap-8 px-5 sm:px-8 lg:grid-cols-[1.02fr_0.98fr]">
+          <div className="pb-10 lg:pb-16">
             <h1 className="animate-drop delay-100 text-[40px] font-medium leading-[1.08] tracking-[-0.02em] text-white sm:text-[50px] lg:text-[58px]">
               Your next big
               <br className="hidden sm:inline" /> idea starts here
@@ -204,11 +201,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <img
               src="/assets/paper-plane.png"
               alt=""
-              className="animate-plane pointer-events-none absolute -top-2 right-0 z-10 w-20 select-none sm:w-24"
+              className="animate-plane pointer-events-none absolute top-0 right-0 z-10 w-24 select-none sm:w-28"
             />
-            <div className="animate-man relative w-full max-w-[360px] sm:max-w-[390px]">
+            <div className="animate-man relative w-full max-w-[440px] sm:max-w-[490px] lg:max-w-[520px]">
               {/* Live orbiting planets above the man's raised hand */}
-              <OrbitPlanets className="absolute left-[14%] top-[8%] z-20 h-14 w-14 sm:h-[62px] sm:w-[62px]" />
+              <OrbitPlanets className="absolute left-[14%] top-[8%] z-20 h-16 w-16 sm:h-[74px] sm:w-[74px]" />
               <img
                 src="/assets/hero-man.png"
                 alt="Student working on a laptop"
@@ -218,10 +215,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
         </div>
 
-        {/* Numbers card sits seamlessly inside the SAME hero gradient */}
+        {/* Numbers card sits seamlessly flush beneath the hero illustration */}
         <div
           ref={stats.ref}
-          className={`reveal-up relative z-10 mx-auto mt-10 max-w-6xl px-5 sm:mt-12 sm:px-8 ${
+          className={`reveal-up relative z-10 mx-auto mt-0 max-w-6xl px-5 sm:px-8 ${
             stats.visible ? "is-visible" : ""
           }`}
         >
