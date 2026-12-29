@@ -200,7 +200,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
   const cards = useReveal<HTMLElement>(0.1);
   const cta = useReveal<HTMLElement>(0.2);
 
-  const syllabusUncover = useUncoverProgress<HTMLElement>(1.0, 0.05);
+  const syllabusUncover = useUncoverProgress<HTMLElement>(0.78, 0.04);
   const cardsUncover = useUncoverProgress<HTMLElement>(1.0, 0.12);
   const ctaUncover = useUncoverProgress<HTMLElement>(1.0, 0.18);
 
@@ -219,7 +219,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
     ctaUncover.ref.current = node;
   };
 
-  const womanOffset = Math.round((1 - syllabusUncover.progress) * -420);
+  const womanOffset = Math.round((1 - syllabusUncover.progress) * -520);
   const syllabusTextOffset = Math.round((1 - syllabusUncover.progress) * -280);
   const cardsOffset = Math.round((1 - cardsUncover.progress) * -420);
   const ctaOffset = Math.round((1 - ctaUncover.progress) * -320);
