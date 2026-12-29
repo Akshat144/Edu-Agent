@@ -21,6 +21,50 @@ export function OrbitPlanets({ className = "" }: { className?: string }) {
   );
 }
 
+export function HeroBackgroundArcs() {
+  return (
+    <>
+      <span
+        className="pointer-events-none absolute -right-24 -top-24 h-[460px] w-[460px] rounded-full border border-white/20"
+        aria-hidden="true"
+      />
+      <span
+        className="pointer-events-none absolute -right-44 -top-44 h-[720px] w-[720px] rounded-full border border-white/15"
+        aria-hidden="true"
+      />
+      <span
+        className="pointer-events-none absolute -right-64 -top-64 h-[980px] w-[980px] rounded-full border border-white/10"
+        aria-hidden="true"
+      />
+    </>
+  );
+}
+
+export function HeroIllustrationScene({ className = "" }: { className?: string }) {
+  return (
+    <div className={`relative items-end justify-end ${className}`}>
+      <span
+        className="pointer-events-none absolute left-10 top-12 h-3.5 w-3.5 rounded-full bg-peach/90"
+        aria-hidden="true"
+      />
+      <img
+        src="/assets/paper-plane.png"
+        alt=""
+        aria-hidden="true"
+        className="animate-plane pointer-events-none absolute right-2 top-0 z-10 w-20 select-none"
+      />
+      <div className="animate-man relative w-full max-w-[390px] xl:max-w-[430px]">
+        <OrbitPlanets className="absolute left-[13%] top-[12%] z-20 h-[60px] w-[60px]" />
+        <img
+          src="/assets/hero-man.png"
+          alt="Student working on a laptop"
+          className="relative z-0 block w-full select-none object-contain"
+        />
+      </div>
+    </div>
+  );
+}
+
 export function SplitPageLayout({
   eyebrow,
   title,
@@ -34,19 +78,7 @@ export function SplitPageLayout({
         below ? "min-h-screen pb-12" : "min-h-screen pb-6 lg:h-screen lg:pb-0"
       }`}
     >
-      {/* Concentric subtle white arcs in top-right background */}
-      <span
-        className="pointer-events-none absolute -right-24 -top-24 h-[460px] w-[460px] rounded-full border border-white/20"
-        aria-hidden="true"
-      />
-      <span
-        className="pointer-events-none absolute -right-44 -top-44 h-[720px] w-[720px] rounded-full border border-white/15"
-        aria-hidden="true"
-      />
-      <span
-        className="pointer-events-none absolute -right-64 -top-64 h-[980px] w-[980px] rounded-full border border-white/10"
-        aria-hidden="true"
-      />
+      <HeroBackgroundArcs />
 
       <div className="relative z-10 mx-auto grid min-h-[calc(100vh-5rem)] max-w-6xl items-end gap-8 px-5 sm:px-8 lg:h-[calc(100vh-5rem)] lg:grid-cols-[1.04fr_0.96fr]">
         {/* Left column: Eyebrow, Heading, Subtitle, White Form Card */}
@@ -66,27 +98,8 @@ export function SplitPageLayout({
           </div>
         </div>
 
-        {/* Right column: Anchored hero man illustration with orbiting planets & paper plane */}
-        <div className="relative hidden items-end justify-end lg:flex">
-          <span
-            className="pointer-events-none absolute left-10 top-12 h-3.5 w-3.5 rounded-full bg-peach/90"
-            aria-hidden="true"
-          />
-          <img
-            src="/assets/paper-plane.png"
-            alt=""
-            aria-hidden="true"
-            className="animate-plane pointer-events-none absolute right-2 top-0 z-10 w-20 select-none"
-          />
-          <div className="animate-man relative w-full max-w-[390px] xl:max-w-[430px]">
-            <OrbitPlanets className="absolute left-[13%] top-[12%] z-20 h-[60px] w-[60px]" />
-            <img
-              src="/assets/hero-man.png"
-              alt="Student working on a laptop"
-              className="relative z-0 block w-full select-none object-contain"
-            />
-          </div>
-        </div>
+        {/* Right column: Shared hero man illustration with orbiting planets & paper plane */}
+        <HeroIllustrationScene className="hidden lg:flex" />
       </div>
 
       {below && (

@@ -1,28 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { BrandMark } from "../components/Navbar";
+import {
+  HeroBackgroundArcs,
+  HeroIllustrationScene,
+  OrbitPlanets,
+} from "../components/SplitPageLayout";
 import type { PageId } from "../types";
 
 interface HomePageProps {
   onNavigate: (page: PageId, initialTopic?: string) => void;
-}
-
-function OrbitPlanets({ className = "" }: { className?: string }) {
-  return (
-    <div
-      className={`pointer-events-none relative select-none ${className}`}
-      aria-hidden="true"
-    >
-      {/* Main solid teal center sphere (same color & size as video) */}
-      <span className="absolute left-1/2 top-1/2 h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#16829a]" />
-
-      {/* Outer orbit track with dark dot & small peach planet moving round and round */}
-      <div className="orbit-ring-outer absolute inset-0 rounded-full border border-[#262b2d]">
-        <span className="absolute left-1 top-1 h-2.5 w-2.5 rounded-full bg-[#262b2d]" />
-        <span className="absolute bottom-1 left-2 h-3.5 w-3.5 rounded-full bg-[#f3cbb7]" />
-      </div>
-    </div>
-  );
 }
 
 function useReveal<T extends HTMLElement>(threshold = 0.08) {
@@ -177,7 +164,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
     <div className="bg-cream text-ink">
       {/* 1 + 2. Unified Hero + Numbers Section on ONE seamless gradient */}
       <section className="hero-gradient relative z-30 overflow-hidden rounded-b-[88px] pt-24 pb-12 sm:rounded-b-[116px] sm:pt-28 sm:pb-16">
-        <div className="relative mx-auto grid max-w-6xl items-end gap-8 px-5 sm:px-8 lg:grid-cols-[1.06fr_0.94fr]">
+        <HeroBackgroundArcs />
+        <div className="relative z-10 mx-auto grid max-w-6xl items-end gap-8 px-5 sm:px-8 lg:grid-cols-[1.06fr_0.94fr]">
           <div className="self-start pt-4 pb-8 lg:pt-10 lg:pb-12">
             <h1 className="animate-drop delay-100 font-display text-[44px] font-normal leading-[1.12] tracking-[-0.01em] text-white sm:text-[54px] lg:text-[62px]">
               Your next big
@@ -197,22 +185,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </div>
           </div>
 
-          <div className="relative flex items-end justify-center lg:justify-end">
-            <img
-              src="/assets/paper-plane.png"
-              alt=""
-              className="animate-plane pointer-events-none absolute top-4 right-0 z-10 w-20 select-none sm:w-24"
-            />
-            <div className="animate-man relative w-full max-w-[390px] sm:max-w-[430px] lg:max-w-[450px]">
-              {/* Live orbiting planets positioned right above the man's raised hand */}
-              <OrbitPlanets className="absolute left-[13%] top-[14%] z-20 h-14 w-14 sm:h-[64px] sm:w-[64px]" />
-              <img
-                src="/assets/hero-man.png"
-                alt="Student working on a laptop"
-                className="relative z-0 block w-full select-none object-contain"
-              />
-            </div>
-          </div>
+          <HeroIllustrationScene className="flex justify-center lg:justify-end" />
         </div>
 
         {/* Numbers card sits below the hero illustration */}

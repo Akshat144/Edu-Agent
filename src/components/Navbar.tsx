@@ -74,10 +74,10 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                 <button
                   key={id}
                   onClick={() => onNavigate(id)}
-                  className={`font-condensed text-[17px] font-semibold tracking-[0.07em] transition-opacity ${
+                  className={`border-b-2 pb-1 font-condensed text-[17px] font-semibold tracking-[0.07em] transition-colors ${
                     active
-                      ? "text-white underline underline-offset-4"
-                      : "text-white/95 hover:text-peach"
+                      ? "border-white text-white"
+                      : "border-transparent text-white/90 hover:border-peach/70 hover:text-peach"
                   }`}
                 >
                   {label}
