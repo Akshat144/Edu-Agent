@@ -21,11 +21,6 @@ function OrbitPlanets({ className = "" }: { className?: string }) {
         <span className="absolute left-1 top-1 h-2.5 w-2.5 rounded-full bg-[#262b2d]" />
         <span className="absolute bottom-1 left-2 h-3.5 w-3.5 rounded-full bg-[#f3cbb7]" />
       </div>
-
-      {/* Inner offset orbit ring moving counter-clockwise */}
-      <div className="orbit-ring-inner absolute inset-2 rounded-full border border-[#262b2d]/70">
-        <span className="absolute -right-1.5 top-1/2 h-4 w-4 -translate-y-1/2 rounded-full border border-[#262b2d] bg-transparent" />
-      </div>
     </div>
   );
 }
@@ -291,7 +286,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         ref={syllabus.ref}
         className="relative overflow-hidden bg-cream pt-16 pb-20 sm:pt-20 sm:pb-24"
       >
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[0.88fr_1.12fr] lg:gap-24">
           {/* Animated woman: table-aligned so hand raises & clicks + graph draws with 0px jump! */}
           <div
             className={`reveal-up relative flex justify-center lg:justify-start ${

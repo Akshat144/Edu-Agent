@@ -1,6 +1,7 @@
 import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { Loader2, RotateCcw, Send } from "lucide-react";
+import { PageHeader } from "../components/PageHeader";
 import type { HrConfig, HrMessage } from "../types";
 
 type Stage = "setup" | "interview" | "report";
@@ -99,20 +100,15 @@ export function HrPage() {
 
   if (stage === "setup") {
     return (
-      <div className="mx-auto max-w-xl px-5 py-12 sm:px-8">
-        <div className="mb-7">
-          <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-teal">
-            HR Interview
-          </span>
-          <h1 className="mt-1.5 text-3xl font-extrabold tracking-tight text-ink">
-            Practice behavioral questions
-          </h1>
-          <p className="mt-2 text-sm text-secondary">
-            Have a realistic multi-turn conversation tailored to your role.
-          </p>
-        </div>
+      <div className="min-h-[calc(100vh-96px)] bg-cream pb-16">
+        <PageHeader
+          eyebrow="HR Interview"
+          title="Practice behavioral questions"
+          subtitle="Have a realistic multi-turn conversation tailored to your role and experience."
+        />
 
-        <form onSubmit={startInterview} className="panel space-y-5 p-6">
+        <div className="relative z-10 mx-auto -mt-10 max-w-xl px-5 sm:px-8">
+          <form onSubmit={startInterview} className="panel space-y-5 p-6 sm:p-7">
           <div>
             <label
               htmlFor="hr-name"
@@ -186,6 +182,7 @@ export function HrPage() {
             )}
           </button>
         </form>
+        </div>
       </div>
     );
   }

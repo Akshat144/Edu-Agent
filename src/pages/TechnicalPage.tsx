@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { CheckCircle2, Clock, Loader2, Play, RotateCcw } from "lucide-react";
+import { PageHeader } from "../components/PageHeader";
 import type { CodeEvaluation, TechConfig, TechQuestion } from "../types";
 
 type Stage = "setup" | "interview" | "report";
@@ -130,20 +131,15 @@ export function TechnicalPage() {
 
   if (stage === "setup") {
     return (
-      <div className="mx-auto max-w-xl px-5 py-12 sm:px-8">
-        <div className="mb-7">
-          <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-teal">
-            Technical Interview
-          </span>
-          <h1 className="mt-1.5 text-3xl font-extrabold tracking-tight text-ink">
-            Configure your session
-          </h1>
-          <p className="mt-2 text-sm text-secondary">
-            Enter a target role and difficulty to generate a fresh problem set.
-          </p>
-        </div>
+      <div className="min-h-[calc(100vh-96px)] bg-cream pb-16">
+        <PageHeader
+          eyebrow="Technical Interview"
+          title="Configure your coding session"
+          subtitle="Enter a target role and difficulty to generate a fresh problem set with instant review."
+        />
 
-        <form onSubmit={startInterview} className="panel space-y-5 p-6">
+        <div className="relative z-10 mx-auto -mt-10 max-w-xl px-5 sm:px-8">
+          <form onSubmit={startInterview} className="panel space-y-5 p-6 sm:p-7">
           <div>
             <label
               htmlFor="tech-role"
@@ -250,6 +246,7 @@ export function TechnicalPage() {
             )}
           </button>
         </form>
+        </div>
       </div>
     );
   }

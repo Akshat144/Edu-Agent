@@ -1,6 +1,7 @@
 import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { ArrowRight, Loader2 } from "lucide-react";
+import { PageHeader } from "../components/PageHeader";
 
 interface ResearchPageProps {
   initialTopic?: string;
@@ -39,21 +40,15 @@ export function ResearchPage({ initialTopic = "" }: ResearchPageProps) {
   }
 
   return (
-    <div className="mx-auto max-w-4xl px-5 py-12 sm:px-8">
-      <div className="mb-8">
-        <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-teal">
-          Research Agent
-        </span>
-        <h1 className="mt-1.5 text-3xl font-extrabold tracking-tight text-ink">
-          Generate a structured study guide
-        </h1>
-        <p className="mt-2 text-sm text-secondary">
-          Enter any topic to get clear explanations, organized headers, and key
-          takeaways.
-        </p>
-      </div>
+    <div className="min-h-[calc(100vh-96px)] bg-cream pb-16">
+      <PageHeader
+        eyebrow="Research Agent"
+        title="Generate a structured study guide"
+        subtitle="Enter any topic to get clear explanations, organized headers, and key takeaways."
+      />
 
-      <form onSubmit={handleResearch} className="panel mb-8 p-6">
+      <div className="relative z-10 mx-auto -mt-10 max-w-4xl px-5 sm:px-8">
+        <form onSubmit={handleResearch} className="panel mb-8 p-6 sm:p-7">
         <label
           htmlFor="research-topic"
           className="mb-2 block text-xs font-bold uppercase tracking-[0.1em] text-secondary"
@@ -101,6 +96,7 @@ export function ResearchPage({ initialTopic = "" }: ResearchPageProps) {
           <ReactMarkdown>{studyGuide}</ReactMarkdown>
         </article>
       )}
+      </div>
     </div>
   );
 }

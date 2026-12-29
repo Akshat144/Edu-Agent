@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Download, Loader2, Plus, Sparkles, Trash2 } from "lucide-react";
+import { PageHeader } from "../components/PageHeader";
 import { ResumePreview } from "../components/ResumePreview";
 import { EMPTY_RESUME, SAMPLE_RESUME } from "../data/sampleResume";
 import type { ResumeData } from "../types";
@@ -91,40 +92,40 @@ export function ResumePage() {
   }
 
   return (
-    <div className="mx-auto max-w-[1520px] px-5 py-8 sm:px-8 print-only-full">
-      <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-5">
-        <div>
-          <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-teal">
-            ATS Resume Builder
-          </span>
-          <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-ink">
-            Single-page navy serif resume
-          </h1>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            onClick={() => setResume(SAMPLE_RESUME)}
-            className="btn-outline px-4 py-2 text-xs"
-          >
-            Load example
-          </button>
-          <button
-            onClick={() => setResume(EMPTY_RESUME)}
-            className="btn-outline px-4 py-2 text-xs"
-          >
-            Clear
-          </button>
-          <button
-            onClick={() => window.print()}
-            className="btn-teal flex items-center gap-2 px-5 py-2 text-xs uppercase tracking-[0.06em]"
-          >
-            <Download className="h-3.5 w-3.5" />
-            Download PDF
-          </button>
-        </div>
-      </div>
+    <div className="min-h-[calc(100vh-96px)] bg-cream pb-12 print-only-full">
+      <PageHeader
+        eyebrow="ATS Resume Builder"
+        title="Single-page navy serif resume"
+        subtitle="Edit your details with live A4 preview, optional AI tailoring, and crisp PDF export."
+        rightSlot={
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              onClick={() => setResume(SAMPLE_RESUME)}
+              className="rounded-full border border-white/50 bg-white/15 px-4 py-2 font-condensed text-xs font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-white hover:text-ink"
+            >
+              Load example
+            </button>
+            <button
+              onClick={() => setResume(EMPTY_RESUME)}
+              className="rounded-full border border-white/50 bg-white/15 px-4 py-2 font-condensed text-xs font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-white hover:text-ink"
+            >
+              Clear
+            </button>
+            <button
+              onClick={() => window.print()}
+              className="btn-peach flex items-center gap-2 px-5 py-2 text-xs uppercase"
+            >
+              <span className="inline-flex items-center gap-2">
+                <Download className="h-3.5 w-3.5" />
+                Download PDF
+              </span>
+            </button>
+          </div>
+        }
+      />
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(380px,460px)_1fr] print-only-full">
+      <div className="relative z-10 mx-auto -mt-10 max-w-[1520px] px-5 sm:px-8 print-only-full">
+        <div className="grid gap-6 xl:grid-cols-[minmax(380px,460px)_1fr] print-only-full">
         {/* Left: Editor Panel */}
         <div className="no-print space-y-4">
           <div className="panel space-y-3 p-5">
@@ -643,6 +644,7 @@ export function ResumePage() {
             Live A4 preview
           </div>
           <ResumePreview data={resume} />
+        </div>
         </div>
       </div>
     </div>
