@@ -130,12 +130,15 @@ export function TechnicalPage() {
 
   if (stage === "setup") {
     return (
-      <div className="mx-auto max-w-xl px-4 py-12 sm:px-6">
-        <div className="mb-6">
-          <h1 className="text-2xl font-semibold tracking-tight text-ink">
-            Technical interview
+      <div className="mx-auto max-w-xl px-5 py-12 sm:px-8">
+        <div className="mb-7">
+          <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-teal">
+            Technical Interview
+          </span>
+          <h1 className="mt-1.5 text-3xl font-extrabold tracking-tight text-ink">
+            Configure your session
           </h1>
-          <p className="mt-1.5 text-sm text-secondary">
+          <p className="mt-2 text-sm text-secondary">
             Enter a target role and difficulty to generate a fresh problem set.
           </p>
         </div>
@@ -144,7 +147,7 @@ export function TechnicalPage() {
           <div>
             <label
               htmlFor="tech-role"
-              className="mb-1.5 block text-[13px] font-medium text-ink"
+              className="mb-1.5 block text-xs font-bold uppercase tracking-[0.1em] text-secondary"
             >
               Target role
             </label>
@@ -154,7 +157,7 @@ export function TechnicalPage() {
               value={config.role}
               onChange={(e) => setConfig({ ...config, role: e.target.value })}
               placeholder="e.g. Software Engineer, Backend Intern"
-              className="field w-full px-3.5 py-2.5 text-sm"
+              className="field w-full px-4 py-3 text-sm"
             />
           </div>
 
@@ -162,7 +165,7 @@ export function TechnicalPage() {
             <div>
               <label
                 htmlFor="tech-difficulty"
-                className="mb-1.5 block text-[13px] font-medium text-ink"
+                className="mb-1.5 block text-xs font-bold uppercase tracking-[0.1em] text-secondary"
               >
                 Difficulty
               </label>
@@ -187,7 +190,7 @@ export function TechnicalPage() {
             <div>
               <label
                 htmlFor="tech-language"
-                className="mb-1.5 block text-[13px] font-medium text-ink"
+                className="mb-1.5 block text-xs font-bold uppercase tracking-[0.1em] text-secondary"
               >
                 Language
               </label>
@@ -208,7 +211,7 @@ export function TechnicalPage() {
             <div>
               <label
                 htmlFor="tech-count"
-                className="mb-1.5 block text-[13px] font-medium text-ink"
+                className="mb-1.5 block text-xs font-bold uppercase tracking-[0.1em] text-secondary"
               >
                 Questions
               </label>
@@ -227,12 +230,12 @@ export function TechnicalPage() {
             </div>
           </div>
 
-          {error && <p className="alert-error px-3 py-2 text-xs">{error}</p>}
+          {error && <p className="alert-error px-4 py-2.5 text-xs">{error}</p>}
 
           <button
             type="submit"
             disabled={loading || !config.role.trim()}
-            className="btn-primary flex w-full items-center justify-center gap-2 py-2.5 text-sm"
+            className="btn-teal flex w-full items-center justify-center gap-2 py-3 text-xs uppercase tracking-[0.06em]"
           >
             {loading ? (
               <>
@@ -253,15 +256,15 @@ export function TechnicalPage() {
 
   if (stage === "report") {
     return (
-      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+      <div className="mx-auto max-w-4xl px-5 py-10 sm:px-8">
         <div className="panel prose-doc p-6 sm:p-8">
           <div className="mb-5 flex items-center justify-between border-b border-line pb-4">
-            <span className="text-base font-semibold text-ink">
+            <span className="text-base font-bold text-ink">
               Technical interview report
             </span>
             <button
               onClick={() => setStage("setup")}
-              className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-xs"
+              className="btn-outline flex items-center gap-1.5 px-4 py-1.5 text-xs"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               New session
@@ -277,14 +280,14 @@ export function TechnicalPage() {
   const currentEval = evaluations[currentIdx];
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <div className="panel mb-5 flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+    <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
+      <div className="panel mb-5 flex flex-wrap items-center justify-between gap-3 px-5 py-3.5">
         <div className="text-sm text-secondary">
-          <span className="font-medium text-ink">{config.role}</span> ·{" "}
+          <span className="font-bold text-ink">{config.role}</span> ·{" "}
           {config.difficulty} · {config.language}
         </div>
-        <div className="flex items-center gap-2 font-mono text-sm tabular-nums text-ink">
-          <Clock className="h-4 w-4 text-muted" />
+        <div className="flex items-center gap-2 rounded-full bg-teal-soft px-3.5 py-1 font-mono text-sm font-semibold tabular-nums text-teal">
+          <Clock className="h-4 w-4" />
           {formatTime(remainingSeconds)}
         </div>
         <div className="flex items-center gap-1.5">
@@ -292,12 +295,12 @@ export function TechnicalPage() {
             <button
               key={i}
               onClick={() => setCurrentIdx(i)}
-              className={`h-7 w-7 rounded-md font-mono text-xs tabular-nums transition-colors ${
+              className={`h-8 w-8 rounded-full font-mono text-xs font-semibold tabular-nums transition-colors ${
                 i === currentIdx
-                  ? "bg-ink font-medium text-bg"
+                  ? "bg-teal text-white"
                   : evaluations[i]
-                    ? "bg-elevated text-ink ring-1 ring-inset ring-accent/60"
-                    : "bg-surface text-muted ring-1 ring-inset ring-line hover:text-ink"
+                    ? "bg-peach text-ink"
+                    : "border border-line bg-cream-soft text-secondary hover:border-teal"
               }`}
             >
               {i + 1}
@@ -306,39 +309,43 @@ export function TechnicalPage() {
         </div>
       </div>
 
-      {error && <p className="alert-error mb-4 px-3 py-2 text-xs">{error}</p>}
+      {error && <p className="alert-error mb-4 px-4 py-2.5 text-xs">{error}</p>}
 
       <div className="grid gap-5 lg:grid-cols-2">
         <div className="panel space-y-5 p-6">
           <div>
-            <div className="font-mono text-xs tabular-nums text-muted">
+            <div className="font-mono text-xs font-semibold tabular-nums text-teal">
               Question {currentIdx + 1} of {questions.length}
             </div>
-            <h2 className="mt-1 text-xl font-semibold tracking-tight text-ink">
+            <h2 className="mt-1 text-xl font-bold tracking-tight text-ink">
               {currentQuestion.title}
             </h2>
           </div>
-          <p className="text-sm leading-relaxed text-[#d4d4d8]">
+          <p className="text-sm leading-relaxed text-[#36454b]">
             {currentQuestion.description}
           </p>
 
           <div>
-            <div className="mb-2 text-xs font-medium text-secondary">Examples</div>
+            <div className="mb-2 text-xs font-bold uppercase tracking-[0.1em] text-secondary">
+              Examples
+            </div>
             <div className="space-y-2">
               {currentQuestion.examples.map((ex, i) => (
                 <div
                   key={i}
-                  className="rounded-lg border border-line bg-bg p-3 font-mono text-xs"
+                  className="rounded-xl border border-line bg-cream-soft p-3 font-mono text-xs"
                 >
                   <div className="text-secondary">Input: {ex.input}</div>
-                  <div className="mt-1 text-ink">Output: {ex.output}</div>
+                  <div className="mt-1 font-semibold text-teal-dark">
+                    Output: {ex.output}
+                  </div>
                 </div>
               ))}
             </div>
           </div>
 
           <div>
-            <div className="mb-1.5 text-xs font-medium text-secondary">
+            <div className="mb-1.5 text-xs font-bold uppercase tracking-[0.1em] text-secondary">
               Constraints
             </div>
             <ul className="list-disc space-y-1 pl-5 text-xs text-secondary">
@@ -352,12 +359,12 @@ export function TechnicalPage() {
         <div className="flex flex-col gap-4">
           <div className="panel flex flex-1 flex-col p-5">
             <div className="mb-2.5 flex items-center justify-between">
-              <span className="text-xs font-medium text-secondary">
+              <span className="text-xs font-bold uppercase tracking-[0.1em] text-secondary">
                 Solution ({config.language})
               </span>
               {currentEval && (
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs tabular-nums text-ink">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-accent" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-soft px-3 py-1 font-mono text-xs font-semibold tabular-nums text-teal">
+                  <CheckCircle2 className="h-3.5 w-3.5" />
                   {currentEval.verdict} · {currentEval.score}/100
                 </span>
               )}
@@ -375,7 +382,7 @@ export function TechnicalPage() {
               <button
                 onClick={submitCode}
                 disabled={evaluating || !(answers[currentIdx] || "").trim()}
-                className="btn-primary flex items-center gap-2 px-4 py-2 text-xs"
+                className="btn-teal flex items-center gap-2 px-5 py-2.5 text-xs uppercase tracking-[0.06em]"
               >
                 {evaluating ? (
                   <>
@@ -389,7 +396,7 @@ export function TechnicalPage() {
               <button
                 onClick={finishInterview}
                 disabled={loading}
-                className="btn-secondary px-4 py-2 text-xs"
+                className="btn-outline px-5 py-2.5 text-xs"
               >
                 {loading ? "Generating report..." : "Finish & view report"}
               </button>
@@ -398,11 +405,11 @@ export function TechnicalPage() {
 
           {currentEval && (
             <div className="panel space-y-2 p-5 text-xs">
-              <div className="flex flex-wrap gap-6 font-mono text-secondary">
+              <div className="flex flex-wrap gap-6 font-mono font-semibold text-teal-dark">
                 <span>Time: {currentEval.time_complexity}</span>
                 <span>Space: {currentEval.space_complexity}</span>
               </div>
-              <p className="text-sm leading-relaxed text-[#d4d4d8]">
+              <p className="text-sm leading-relaxed text-[#36454b]">
                 {currentEval.feedback}
               </p>
             </div>

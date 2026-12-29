@@ -1,14 +1,13 @@
 import { useState } from "react";
 import ReactMarkdown from "react-markdown";
-import { ArrowRight, Briefcase, Code2, FileText, Loader2 } from "lucide-react";
-import type { PageId } from "../types";
+import { ArrowRight, Loader2 } from "lucide-react";
 
 interface ResearchPageProps {
-  onNavigate: (page: PageId) => void;
+  initialTopic?: string;
 }
 
-export function ResearchPage({ onNavigate }: ResearchPageProps) {
-  const [topic, setTopic] = useState("");
+export function ResearchPage({ initialTopic = "" }: ResearchPageProps) {
+  const [topic, setTopic] = useState(initialTopic);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [studyGuide, setStudyGuide] = useState("");
@@ -40,23 +39,26 @@ export function ResearchPage({ onNavigate }: ResearchPageProps) {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
-      <div className="mb-10 max-w-2xl">
-        <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-          Interview and study workspace
+    <div className="mx-auto max-w-4xl px-5 py-12 sm:px-8">
+      <div className="mb-8">
+        <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-teal">
+          Research Agent
+        </span>
+        <h1 className="mt-1.5 text-3xl font-extrabold tracking-tight text-ink">
+          Generate a structured study guide
         </h1>
-        <p className="mt-3 text-[15px] leading-relaxed text-secondary">
-          Generate structured notes on any computer science topic, practice timed
-          coding and behavioral interviews, and export clean single-page resumes.
+        <p className="mt-2 text-sm text-secondary">
+          Enter any topic to get clear explanations, organized headers, and key
+          takeaways.
         </p>
       </div>
 
-      <form onSubmit={handleResearch} className="panel mb-8 p-5 sm:p-6">
+      <form onSubmit={handleResearch} className="panel mb-8 p-6">
         <label
           htmlFor="research-topic"
-          className="mb-2 block text-[13px] font-medium text-ink"
+          className="mb-2 block text-xs font-bold uppercase tracking-[0.1em] text-secondary"
         >
-          Study guide topic
+          Topic
         </label>
         <div className="flex flex-col gap-3 sm:flex-row">
           <input
@@ -65,12 +67,12 @@ export function ResearchPage({ onNavigate }: ResearchPageProps) {
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
             placeholder="e.g. Dynamic programming, database indexing, transformers"
-            className="field flex-1 px-3.5 py-2.5 text-sm"
+            className="field flex-1 px-4 py-3 text-sm"
           />
           <button
             type="submit"
             disabled={loading || !topic.trim()}
-            className="btn-primary flex items-center justify-center gap-2 px-5 py-2.5 text-sm whitespace-nowrap"
+            className="btn-teal flex items-center justify-center gap-2 px-6 py-3 text-xs uppercase tracking-[0.06em] whitespace-nowrap"
           >
             {loading ? (
               <>
@@ -85,76 +87,20 @@ export function ResearchPage({ onNavigate }: ResearchPageProps) {
             )}
           </button>
         </div>
-        {error && <p className="alert-error mt-3 px-3 py-2 text-xs">{error}</p>}
+        {error && <p className="alert-error mt-3 px-4 py-2.5 text-xs">{error}</p>}
       </form>
 
       {studyGuide && (
-        <article className="panel prose-doc mb-10 p-6 sm:p-8">
+        <article className="panel prose-doc p-6 sm:p-8">
           <div className="mb-4 flex items-center justify-between border-b border-line pb-3">
-            <span className="text-sm font-medium text-ink">{topic}</span>
-            <span className="font-mono text-xs text-muted">Study guide</span>
+            <span className="text-sm font-bold text-ink">{topic}</span>
+            <span className="rounded-full bg-teal-soft px-3 py-1 font-mono text-[10px] font-semibold uppercase text-teal">
+              Study guide
+            </span>
           </div>
           <ReactMarkdown>{studyGuide}</ReactMarkdown>
         </article>
       )}
-
-      <div className="grid gap-4 md:grid-cols-3">
-        <button
-          onClick={() => onNavigate("technical")}
-          className="panel group flex flex-col justify-between p-5 text-left transition-colors hover:border-line-strong hover:bg-elevated/60"
-        >
-          <div>
-            <Code2 className="mb-4 h-5 w-5 text-secondary" strokeWidth={1.6} />
-            <h2 className="text-[15px] font-medium text-ink">
-              Technical interview
-            </h2>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-secondary">
-              Timed coding problems generated for your target role with code
-              evaluation and complexity feedback.
-            </p>
-          </div>
-          <div className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-medium text-ink">
-            Open
-            <ArrowRight className="h-3.5 w-3.5 text-muted transition-transform group-hover:translate-x-0.5" />
-          </div>
-        </button>
-
-        <button
-          onClick={() => onNavigate("hr")}
-          className="panel group flex flex-col justify-between p-5 text-left transition-colors hover:border-line-strong hover:bg-elevated/60"
-        >
-          <div>
-            <Briefcase className="mb-4 h-5 w-5 text-secondary" strokeWidth={1.6} />
-            <h2 className="text-[15px] font-medium text-ink">HR interview</h2>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-secondary">
-              Multi-turn behavioral interview tailored to your experience level,
-              ending with structured feedback.
-            </p>
-          </div>
-          <div className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-medium text-ink">
-            Open
-            <ArrowRight className="h-3.5 w-3.5 text-muted transition-transform group-hover:translate-x-0.5" />
-          </div>
-        </button>
-
-        <button
-          onClick={() => onNavigate("resume")}
-          className="panel group flex flex-col justify-between p-5 text-left transition-colors hover:border-line-strong hover:bg-elevated/60"
-        >
-          <div>
-            <FileText className="mb-4 h-5 w-5 text-secondary" strokeWidth={1.6} />
-            <h2 className="text-[15px] font-medium text-ink">Resume builder</h2>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-secondary">
-              Single-page ATS navy serif format with live A4 preview, optional
-              AI tailoring, and clean PDF export.
-            </p>
-          </div>
-          <div className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-medium text-ink">
-            Open
-            <ArrowRight className="h-3.5 w-3.5 text-muted transition-transform group-hover:translate-x-0.5" />
-          </div>
-        </button>
-      </div>
     </div>
   );
 }

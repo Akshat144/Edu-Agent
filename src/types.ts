@@ -1,4 +1,4 @@
-export type PageId = "home" | "technical" | "hr" | "resume";
+export type PageId = "home" | "research" | "technical" | "hr" | "resume";
 
 export interface QuestionExample {
   input: string;

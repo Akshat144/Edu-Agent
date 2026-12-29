@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Navbar } from "./components/Navbar";
+import { HomePage } from "./pages/HomePage";
 import { HrPage } from "./pages/HrPage";
 import { ResearchPage } from "./pages/ResearchPage";
 import { ResumePage } from "./pages/ResumePage";
@@ -8,12 +9,24 @@ import type { PageId } from "./types";
 
 export function App() {
   const [page, setPage] = useState<PageId>("home");
+  const [initialTopic, setInitialTopic] = useState("");
+
+  function handleNavigate(nextPage: PageId, topic?: string) {
+    if (topic !== undefined) {
+      setInitialTopic(topic);
+    } else if (nextPage !== "research") {
+      setInitialTopic("");
+    }
+    setPage(nextPage);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
   return (
-    <div className="min-h-screen bg-bg text-ink">
-      <Navbar activePage={page} onNavigate={setPage} />
+    <div className="min-h-screen bg-cream text-ink">
+      <Navbar activePage={page} onNavigate={(p) => handleNavigate(p)} />
       <main>
-        {page === "home" && <ResearchPage onNavigate={setPage} />}
+        {page === "home" && <HomePage onNavigate={handleNavigate} />}
+        {page === "research" && <ResearchPage initialTopic={initialTopic} />}
         {page === "technical" && <TechnicalPage />}
         {page === "hr" && <HrPage />}
         {page === "resume" && <ResumePage />}
