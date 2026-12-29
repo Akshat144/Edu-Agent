@@ -401,20 +401,40 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </section>
       </div>
 
-      {/* Card 4 (z-index: 1): Footer / Closing Brand Band — natural card height + top space */}
+      {/* Card 4 (z-index: 1): Footer / Closing Brand Band — compact 380px height */}
       <div className="reveal-slot">
         <section
           ref={cta.ref}
-          className="reveal-card-footer hero-gradient flex items-end overflow-hidden px-5 pt-16 pb-0 sm:px-10 sm:pt-20"
+          className="reveal-card-footer hero-gradient flex items-end overflow-hidden px-5 pt-8 pb-0 sm:px-10 sm:pt-10"
         >
-          <div className="relative mx-auto grid w-full max-w-6xl items-end gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+          <div className="relative mx-auto grid w-full max-w-6xl items-end gap-8 lg:grid-cols-[1.08fr_0.92fr]">
             <div
-              className={`reveal-up flex flex-col items-start gap-6 py-16 sm:py-20 ${
+              className={`reveal-up flex flex-col items-start gap-4 py-8 sm:py-10 ${
                 cta.visible ? "is-visible" : ""
               }`}
             >
-              <BrandMark light size="lg" />
-              <div className="flex flex-wrap items-center gap-7">
+              <div className="space-y-2.5 pb-3">
+                <h2 className="font-display text-[28px] font-normal leading-tight text-white sm:text-[34px]">
+                  Ready to ace your next interview?
+                </h2>
+                <p className="max-w-md text-[14px] leading-relaxed text-white/85">
+                  Research any topic, solve timed coding rounds, rehearse HR
+                  chats, and export a clean ATS resume.
+                </p>
+                <div className="pt-1">
+                  <button
+                    onClick={() => onNavigate("technical")}
+                    className="btn-peach inline-flex items-center px-8 py-2.5 text-[14px] uppercase"
+                  >
+                    <span>Start practicing</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="h-px w-full max-w-md bg-white/20" />
+
+              <BrandMark light size="md" />
+              <div className="flex flex-wrap items-center gap-6">
                 {(
                   [
                     ["research", "RESEARCH"],
@@ -426,61 +446,61 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <button
                     key={id}
                     onClick={() => onNavigate(id)}
-                    className="font-condensed text-[16px] font-semibold uppercase tracking-[0.08em] text-white/90 transition-colors hover:text-peach"
+                    className="font-condensed text-[15px] font-semibold uppercase tracking-[0.08em] text-white/90 transition-colors hover:text-peach"
                   >
                     {label}
                   </button>
                 ))}
               </div>
-              <p className="text-[12px] uppercase tracking-[0.08em] text-white/80">
+              <p className="text-[11px] uppercase tracking-[0.08em] text-white/75">
                 © 2026 EduAgent. All rights reserved.
               </p>
             </div>
 
-            <div className="relative hidden min-h-[380px] items-end justify-center lg:flex">
+            <div className="relative hidden min-h-[320px] items-end justify-center lg:flex">
               <img
                 src="/assets/paper-plane.png"
                 alt=""
-                className={`cta-plane pointer-events-none absolute left-2 top-8 z-20 w-20 select-none ${
+                className={`cta-plane pointer-events-none absolute left-4 top-6 z-20 w-16 select-none ${
                   cta.visible ? "is-visible" : ""
                 }`}
               />
 
               <span
-                className={`cta-pop absolute left-6 top-44 z-10 h-5 w-5 rounded-full bg-peach ${
+                className={`cta-pop absolute left-8 top-36 z-10 h-4 w-4 rounded-full bg-peach ${
                   cta.visible ? "is-visible" : ""
                 }`}
                 aria-hidden="true"
               />
               <span
-                className={`cta-pop absolute left-16 top-60 z-10 h-2.5 w-2.5 rounded-full bg-ink ${
+                className={`cta-pop absolute left-16 top-48 z-10 h-2.5 w-2.5 rounded-full bg-ink ${
                   cta.visible ? "is-visible" : ""
                 }`}
                 aria-hidden="true"
               />
               <span
-                className={`cta-pop absolute right-8 top-10 z-10 h-5 w-5 rounded-full border-2 border-ink ${
+                className={`cta-pop absolute right-10 top-8 z-10 h-4 w-4 rounded-full border-2 border-ink ${
                   cta.visible ? "is-visible" : ""
                 }`}
                 aria-hidden="true"
               />
 
               <div
-                className={`cta-leaf-left absolute bottom-0 left-8 z-0 h-[190px] w-[140px] rounded-tl-[120px] rounded-tr-[40px] border border-ink/50 bg-peach ${
+                className={`cta-leaf-left absolute bottom-0 left-10 z-0 h-[150px] w-[120px] rounded-tl-[100px] rounded-tr-[36px] border border-ink/50 bg-peach ${
                   cta.visible ? "is-visible" : ""
                 }`}
                 aria-hidden="true"
               />
               <div
-                className={`cta-leaf-right absolute bottom-0 right-6 z-0 h-[240px] w-[150px] rounded-tl-[60px] rounded-tr-[110px] border border-ink/50 bg-peach ${
+                className={`cta-leaf-right absolute bottom-0 right-8 z-0 h-[195px] w-[130px] rounded-tl-[52px] rounded-tr-[96px] border border-ink/50 bg-peach ${
                   cta.visible ? "is-visible" : ""
                 }`}
                 aria-hidden="true"
               />
 
-              <div className="relative z-10 flex h-full w-[290px] flex-col justify-between rounded-t-[32px] border border-b-0 border-ink/40 bg-teal px-6 pt-8 pb-6">
-                <div className="animate-man relative mx-auto mb-5 w-52">
-                  <OrbitPlanets className="absolute left-[10%] top-[2%] z-20 h-10 w-10" />
+              <div className="relative z-10 flex w-[265px] flex-col justify-between rounded-t-[28px] border border-b-0 border-ink/40 bg-teal px-5 pt-6 pb-5">
+                <div className="animate-man relative mx-auto mb-3 w-44">
+                  <OrbitPlanets className="absolute left-[10%] top-[2%] z-20 h-9 w-9" />
                   <img
                     src="/assets/hero-man.png"
                     alt="Student working on a laptop"
@@ -491,7 +511,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/90">
                     EduAgent
                   </div>
-                  <p className="mt-1.5 text-[14px] leading-snug text-white">
+                  <p className="mt-1 text-[13px] leading-snug text-white">
                     The ideal workspace to learn and prepare for{" "}
                     <strong>all interviews</strong>.
                   </p>

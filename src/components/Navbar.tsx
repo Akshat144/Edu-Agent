@@ -1,10 +1,50 @@
-import { useState } from "react";
-import { X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { LogOut, X } from "lucide-react";
 import type { PageId } from "../types";
 
 interface NavbarProps {
   activePage: PageId;
   onNavigate: (page: PageId) => void;
+}
+
+interface AuthUser {
+  sub: string;
+  name: string;
+  email: string;
+  picture?: string;
+}
+
+declare global {
+  interface Window {
+    google?: {
+      accounts?: {
+        id?: {
+          initialize: (config: {
+            client_id: string;
+            callback: (response: { credential?: string }) => void;
+          }) => void;
+          renderButton: (
+            parent: HTMLElement,
+            options: Record<string, unknown>
+          ) => void;
+          disableAutoSelect?: () => void;
+        };
+      };
+    };
+  }
+}
+
+const SESSION_USER_KEY = "eduagent_auth_user";
+
+function readSessionUser(): AuthUser | null {
+  try {
+    const raw = sessionStorage.getItem(SESSION_USER_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as AuthUser;
+    return parsed?.email ? parsed : null;
+  } catch {
+    return null;
+  }
 }
 
 export function BrandMark({
@@ -55,6 +95,116 @@ const NAV_LINKS: Array<{ id: PageId; label: string }> = [
 
 export function Navbar({ activePage, onNavigate }: NavbarProps) {
   const [signInOpen, setSignInOpen] = useState(false);
+  const [user, setUser] = useState<AuthUser | null>(() => readSessionUser());
+  const [googleClientId, setGoogleClientId] = useState<string>("");
+  const [configLoading, setConfigLoading] = useState(false);
+  const [authError, setAuthError] = useState("");
+  const [signingIn, setSigningIn] = useState(false);
+  const googleBtnRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!signInOpen || user) return;
+    let active = true;
+    setAuthError("");
+    setConfigLoading(true);
+
+    fetch("/api/auth-config")
+      .then((res) => res.json() as Promise<{ googleClientId?: string }>)
+      .then((data) => {
+        if (!active) return;
+        setGoogleClientId(data.googleClientId?.trim() || "");
+      })
+      .catch(() => {
+        if (!active) return;
+        setGoogleClientId("");
+      })
+      .finally(() => {
+        if (active) setConfigLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [signInOpen, user]);
+
+  useEffect(() => {
+    if (!signInOpen || user || !googleClientId) return;
+
+    let cancelled = false;
+    let attempts = 0;
+
+    const tryInit = () => {
+      if (cancelled) return;
+      const container = googleBtnRef.current;
+      const gsi = window.google?.accounts?.id;
+
+      if (!container || !gsi) {
+        if (attempts < 20) {
+          attempts += 1;
+          window.setTimeout(tryInit, 150);
+        }
+        return;
+      }
+
+      container.innerHTML = "";
+      gsi.initialize({
+        client_id: googleClientId,
+        callback: async ({ credential }) => {
+          if (!credential) {
+            setAuthError("Google did not return a sign-in token.");
+            return;
+          }
+          setSigningIn(true);
+          setAuthError("");
+          try {
+            const res = await fetch("/api/auth-google", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ credential }),
+            });
+            const data = (await res.json()) as {
+              user?: AuthUser;
+              error?: string;
+            };
+            if (!res.ok || !data.user) {
+              throw new Error(data.error || "Google sign-in failed.");
+            }
+            setUser(data.user);
+            sessionStorage.setItem(SESSION_USER_KEY, JSON.stringify(data.user));
+            setSignInOpen(false);
+          } catch (err) {
+            setAuthError(
+              err instanceof Error ? err.message : "Google sign-in failed."
+            );
+          } finally {
+            setSigningIn(false);
+          }
+        },
+      });
+
+      gsi.renderButton(container, {
+        theme: "outline",
+        size: "large",
+        shape: "pill",
+        text: "continue_with",
+        width: 300,
+      });
+    };
+
+    tryInit();
+    return () => {
+      cancelled = true;
+    };
+  }, [signInOpen, user, googleClientId]);
+
+  function handleSignOut() {
+    window.google?.accounts?.id?.disableAutoSelect?.();
+    sessionStorage.removeItem(SESSION_USER_KEY);
+    setUser(null);
+    setSignInOpen(false);
+  }
+
+  const firstName = user?.name?.split(" ")[0] || "Account";
 
   return (
     <>
@@ -86,12 +236,33 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
             })}
           </nav>
 
-          <button
-            onClick={() => setSignInOpen(true)}
-            className="btn-signin bg-white px-10 py-3.5 text-[16px] uppercase text-ink shadow-sm"
-          >
-            Sign in
-          </button>
+          {user ? (
+            <button
+              onClick={() => setSignInOpen(true)}
+              className="btn-signin inline-flex items-center gap-2.5 bg-white px-5 py-2.5 text-[15px] text-ink shadow-sm"
+            >
+              {user.picture ? (
+                <img
+                  src={user.picture}
+                  alt={user.name}
+                  className="h-6 w-6 rounded-full object-cover"
+                  referrerPolicy="no-referrer"
+                />
+              ) : (
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-teal text-xs font-bold text-white">
+                  {firstName.charAt(0).toUpperCase()}
+                </span>
+              )}
+              <span>{firstName}</span>
+            </button>
+          ) : (
+            <button
+              onClick={() => setSignInOpen(true)}
+              className="btn-signin bg-white px-10 py-3.5 text-[16px] uppercase text-ink shadow-sm"
+            >
+              Sign in
+            </button>
+          )}
         </div>
 
         {/* Mobile nav */}
@@ -115,7 +286,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
         </div>
       </header>
 
-      {/* Lightweight Sign In modal */}
+      {/* Google Sign In / Account modal */}
       {signInOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4 backdrop-blur-sm"
@@ -126,7 +297,9 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-ink">Sign in</h2>
+              <h2 className="text-lg font-semibold text-ink">
+                {user ? "Your account" : "Sign in to EduAgent"}
+              </h2>
               <button
                 onClick={() => setSignInOpen(false)}
                 className="rounded-full p-1 text-muted hover:bg-cream hover:text-ink"
@@ -135,19 +308,86 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <p className="mb-4 text-xs leading-relaxed text-secondary">
-              Accounts are coming soon. All EduAgent tools are open and free to
-              use right now without signing in.
-            </p>
-            <button
-              onClick={() => {
-                setSignInOpen(false);
-                onNavigate("technical");
-              }}
-              className="btn-teal w-full py-3 text-sm uppercase"
-            >
-              Continue as guest
-            </button>
+
+            {user ? (
+              <div className="space-y-4">
+                <div className="flex items-center gap-3 rounded-xl bg-cream p-3">
+                  {user.picture ? (
+                    <img
+                      src={user.picture}
+                      alt={user.name}
+                      className="h-10 w-10 rounded-full object-cover"
+                      referrerPolicy="no-referrer"
+                    />
+                  ) : (
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-teal text-sm font-bold text-white">
+                      {firstName.charAt(0).toUpperCase()}
+                    </span>
+                  )}
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-ink">
+                      {user.name}
+                    </p>
+                    <p className="truncate text-xs text-secondary">
+                      {user.email}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  onClick={handleSignOut}
+                  className="btn-outline inline-flex w-full items-center justify-center gap-2 py-2.5 text-sm uppercase"
+                >
+                  <LogOut className="h-4 w-4" />
+                  Sign out
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                <p className="text-xs leading-relaxed text-secondary">
+                  Sign in with your Google account, or continue directly as a
+                  guest.
+                </p>
+
+                {configLoading ? (
+                  <div className="rounded-xl bg-cream py-3 text-center text-xs text-secondary">
+                    Loading Google Sign-In...
+                  </div>
+                ) : googleClientId ? (
+                  <div className="flex flex-col items-center gap-2">
+                    <div ref={googleBtnRef} className="min-h-[44px]" />
+                    {signingIn && (
+                      <p className="text-xs text-teal">Verifying account...</p>
+                    )}
+                  </div>
+                ) : (
+                  <div className="alert-info p-3 text-xs leading-relaxed">
+                    Google Sign-In is ready. Add <strong>GOOGLE_CLIENT_ID</strong>{" "}
+                    under Cloudflare <strong>Settings → Variables and Secrets</strong>{" "}
+                    to enable the button.
+                  </div>
+                )}
+
+                {authError && (
+                  <div className="alert-error p-3 text-xs">{authError}</div>
+                )}
+
+                <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.08em] text-muted">
+                  <span className="h-px flex-1 bg-line" />
+                  or
+                  <span className="h-px flex-1 bg-line" />
+                </div>
+
+                <button
+                  onClick={() => {
+                    setSignInOpen(false);
+                    onNavigate("technical");
+                  }}
+                  className="btn-teal w-full py-3 text-sm uppercase"
+                >
+                  Continue as guest
+                </button>
+              </div>
+            )}
           </div>
         </div>
       )}

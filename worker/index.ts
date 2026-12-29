@@ -1,4 +1,6 @@
 import type { Env } from "../functions/_lib/gemini";
+import { onRequestGet as authConfigGet } from "../functions/api/auth-config";
+import { onRequestPost as authGooglePost } from "../functions/api/auth-google";
 import { onRequestPost as evaluatePost } from "../functions/api/evaluate";
 import { onRequestGet as healthGet } from "../functions/api/health";
 import { onRequestPost as hrPost } from "../functions/api/hr";
@@ -11,6 +13,7 @@ interface WorkerEnv extends Env {
 }
 
 const POST_ROUTES: Record<string, PagesFunction<Env>> = {
+  "/api/auth-google": authGooglePost,
   "/api/research": researchPost,
   "/api/questions": questionsPost,
   "/api/evaluate": evaluatePost,
@@ -47,6 +50,10 @@ export default {
 
     if (path === "/api/health" && request.method === "GET") {
       return healthGet(makeContext(request, env, ctx, path));
+    }
+
+    if (path === "/api/auth-config" && request.method === "GET") {
+      return authConfigGet(makeContext(request, env, ctx, path));
     }
 
     if (request.method === "POST" && POST_ROUTES[path]) {
