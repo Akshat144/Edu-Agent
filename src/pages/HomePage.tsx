@@ -168,7 +168,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       if (!el) return;
       const top = el.getBoundingClientRect().top;
       const vh = window.innerHeight || 1;
-      if (top <= -vh * 0.45) {
+      if (top <= -vh * 0.25) {
         setCardArtVisible(true);
       } else if (top >= -vh * 0.05) {
         setCardArtVisible(false);
@@ -424,7 +424,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       <ArrowRight className="h-4 w-4" />
                     </span>
                     <div
-                      style={{ transitionDelay: "260ms" }}
+                      style={{ transitionDelay: "130ms" }}
                       className={`card-art-up -mr-4 -mb-4 ${
                         cardArtVisible ? "is-visible" : ""
                       }`}
