@@ -358,6 +358,25 @@
     manGentleMove 6s ease-in-out 1000ms infinite;
 }
 
+/* ── Live orbiting planets above hero man's raised hand ── */
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbitSpinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.orbit-ring-outer {
+  animation: orbitSpin 9s linear infinite;
+}
+
+.orbit-ring-inner {
+  animation: orbitSpinReverse 6.5s linear infinite;
+}
+
 /* ── Woman clicking tablet: locked perfectly in place (0px vertical shift!) ── */
 @keyframes tabletFrameA {
   0%, 46% { opacity: 1; }

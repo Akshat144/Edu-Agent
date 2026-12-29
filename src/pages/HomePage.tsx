@@ -7,6 +7,29 @@ interface HomePageProps {
   onNavigate: (page: PageId, initialTopic?: string) => void;
 }
 
+function OrbitPlanets({ className = "" }: { className?: string }) {
+  return (
+    <div
+      className={`pointer-events-none relative select-none ${className}`}
+      aria-hidden="true"
+    >
+      {/* Main solid teal center sphere (same color & size as video) */}
+      <span className="absolute left-1/2 top-1/2 h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#16829a]" />
+
+      {/* Outer orbit track with dark dot & small peach planet moving round and round */}
+      <div className="orbit-ring-outer absolute inset-0 rounded-full border border-[#262b2d]">
+        <span className="absolute left-1 top-1 h-2.5 w-2.5 rounded-full bg-[#262b2d]" />
+        <span className="absolute bottom-1 left-2 h-3.5 w-3.5 rounded-full bg-[#f3cbb7]" />
+      </div>
+
+      {/* Inner offset orbit ring moving counter-clockwise */}
+      <div className="orbit-ring-inner absolute inset-2 rounded-full border border-[#262b2d]/70">
+        <span className="absolute -right-1.5 top-1/2 h-4 w-4 -translate-y-1/2 rounded-full border border-[#262b2d] bg-transparent" />
+      </div>
+    </div>
+  );
+}
+
 function useReveal<T extends HTMLElement>() {
   const ref = useRef<T | null>(null);
   const [visible, setVisible] = useState(false);
@@ -79,6 +102,7 @@ const STEPS: Array<{
   page: PageId;
   title: string;
   description: string;
+  offset: boolean;
 }> = [
   {
     num: "01",
@@ -86,6 +110,7 @@ const STEPS: Array<{
     title: "Research any topic",
     description:
       "Turn any computer science or interview subject into a structured, readable study guide in seconds.",
+    offset: false,
   },
   {
     num: "02",
@@ -93,6 +118,7 @@ const STEPS: Array<{
     title: "Solve timed coding rounds",
     description:
       "Practice fresh coding questions generated for your role with instant code review and complexity feedback.",
+    offset: true,
   },
   {
     num: "03",
@@ -100,6 +126,7 @@ const STEPS: Array<{
     title: "Practice HR conversations",
     description:
       "Run realistic multi-turn behavioral interviews tailored to your experience level and get a clear report.",
+    offset: false,
   },
   {
     num: "04",
@@ -107,6 +134,7 @@ const STEPS: Array<{
     title: "Export ATS-ready resumes",
     description:
       "Build on a classic single-page navy serif template with optional AI tailoring and crisp PDF export.",
+    offset: true,
   },
 ];
 
@@ -155,7 +183,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
   return (
     <div className="bg-cream text-ink">
-      {/* 1 + 2. Unified Hero + Numbers Section on ONE seamless gradient with NO dots */}
+      {/* 1 + 2. Unified Hero + Numbers Section on ONE seamless gradient */}
       <section className="hero-gradient relative overflow-hidden rounded-b-[56px] pt-32 pb-14 sm:pt-36 sm:pb-16">
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[0.95fr_1.05fr]">
           <div>
@@ -182,15 +210,19 @@ export function HomePage({ onNavigate }: HomePageProps) {
               alt=""
               className="animate-plane pointer-events-none absolute -top-2 right-0 z-10 w-24 select-none sm:w-28"
             />
-            <img
-              src="/assets/hero-man.png"
-              alt="Student working on a laptop"
-              className="animate-man relative z-0 w-full max-w-[460px] select-none object-contain"
-            />
+            <div className="animate-man relative w-full max-w-[460px]">
+              {/* Live orbiting planets above the man's raised hand */}
+              <OrbitPlanets className="absolute left-[13%] top-[3%] z-20 h-16 w-16 sm:h-[74px] sm:w-[74px]" />
+              <img
+                src="/assets/hero-man.png"
+                alt="Student working on a laptop"
+                className="relative z-0 block w-full select-none object-contain"
+              />
+            </div>
           </div>
         </div>
 
-        {/* Numbers card sits seamlessly inside the SAME hero gradient (no seam, no dots!) */}
+        {/* Numbers card sits seamlessly inside the SAME hero gradient */}
         <div
           ref={stats.ref}
           className={`reveal-up relative z-10 mx-auto mt-10 max-w-6xl px-5 sm:mt-14 sm:px-8 ${
@@ -254,59 +286,124 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 3. Syllabus / Woman Clicking Tablet Section (single uncropped frame — ZERO jump!) */}
+      {/* 3. Syllabus / Animated Woman Clicking Tablet + Zig-Zag Steps with Curved Dashed Arrows */}
       <section
         ref={syllabus.ref}
-        className="relative overflow-hidden bg-cream pt-16 pb-16 sm:pt-20 sm:pb-20"
+        className="relative overflow-hidden bg-cream pt-16 pb-20 sm:pt-20 sm:pb-24"
       >
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[0.95fr_1.05fr]">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
+          {/* Animated woman: table-aligned so hand raises & clicks + graph draws with 0px jump! */}
           <div
             className={`reveal-up relative flex justify-center lg:justify-start ${
               syllabus.visible ? "is-visible" : ""
             }`}
           >
-            <img
-              src="/assets/syllabus-woman.png"
-              alt="Learner using a tablet with laptop analytics"
-              className="block w-full max-w-[460px] select-none object-contain"
-            />
+            <div className="relative w-full max-w-[460px]">
+              <img
+                src="/assets/syllabus-woman-up.png"
+                alt="Learner raising hand toward tablet"
+                className="woman-frame-a block w-full select-none object-contain"
+              />
+              <img
+                src="/assets/syllabus-woman-click.png"
+                alt=""
+                aria-hidden="true"
+                className="woman-frame-b absolute inset-0 block w-full select-none object-contain"
+              />
+            </div>
           </div>
 
           <div className={`reveal-down ${syllabus.visible ? "is-visible" : ""}`}>
-            <h2 className="mb-8 text-[36px] font-medium tracking-[-0.02em] text-ink sm:text-[46px]">
+            <h2 className="mb-10 text-[36px] font-medium tracking-[-0.02em] text-ink sm:text-[46px]">
               How EduAgent works
             </h2>
 
-            <div className="space-y-6">
+            <div className="relative space-y-8">
               {STEPS.map((step, i) => (
-                <button
+                <div
                   key={step.num}
-                  onClick={() => onNavigate(step.page)}
-                  style={{ transitionDelay: `${i * 80}ms` }}
-                  className="group flex w-full items-start gap-4 rounded-2xl p-3 text-left transition-colors hover:bg-white/75"
+                  className={`relative ${step.offset ? "sm:pl-16" : "sm:pr-12"}`}
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-teal font-condensed text-base font-bold text-white">
-                    {step.num}
-                  </span>
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between gap-2">
+                  <button
+                    onClick={() => onNavigate(step.page)}
+                    className="group flex w-full items-start gap-5 rounded-2xl p-2 text-left transition-colors hover:bg-white/60"
+                  >
+                    {/* Organic teal blob number badge with tiny circle + dot */}
+                    <span className="relative mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-[48%_52%_58%_42%/52%_44%_56%_48%] bg-[#368da1] font-condensed text-[15px] font-bold text-white">
+                      {step.num}
+                      <span
+                        className="absolute -left-2 -top-1 h-2.5 w-2.5 rounded-full border border-ink/80"
+                        aria-hidden="true"
+                      />
+                      <span
+                        className="absolute -bottom-1 right-0 h-1.5 w-1.5 rounded-full bg-ink/85"
+                        aria-hidden="true"
+                      />
+                    </span>
+
+                    <div className="flex-1">
                       <h3 className="text-[19px] font-semibold text-ink transition-colors group-hover:text-teal">
                         {step.title}
                       </h3>
-                      <ArrowRight className="h-4 w-4 text-muted transition-transform group-hover:translate-x-1 group-hover:text-teal" />
+                      <p className="mt-1.5 max-w-md text-[14px] leading-relaxed text-secondary">
+                        {step.description}
+                      </p>
                     </div>
-                    <p className="mt-1 text-[14px] leading-relaxed text-secondary">
-                      {step.description}
-                    </p>
-                  </div>
-                </button>
+                  </button>
+
+                  {/* Curved dashed teal connector arrows matching screenshot */}
+                  {i < STEPS.length - 1 && !step.offset && (
+                    <svg
+                      viewBox="0 0 80 96"
+                      fill="none"
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -right-2 top-8 hidden h-24 w-16 text-[#368da1]/70 sm:block"
+                    >
+                      <path
+                        d="M6 6 C68 12, 68 62, 42 88"
+                        stroke="currentColor"
+                        strokeWidth="1.4"
+                        strokeDasharray="4 4"
+                      />
+                      <path
+                        d="M40 80 L42 88 L50 86"
+                        stroke="currentColor"
+                        strokeWidth="1.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  )}
+                  {i < STEPS.length - 1 && step.offset && (
+                    <svg
+                      viewBox="0 0 80 96"
+                      fill="none"
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -left-2 top-8 hidden h-24 w-16 text-[#368da1]/70 sm:block"
+                    >
+                      <path
+                        d="M74 6 C12 12, 12 62, 38 88"
+                        stroke="currentColor"
+                        strokeWidth="1.4"
+                        strokeDasharray="4 4"
+                      />
+                      <path
+                        d="M30 86 L38 88 L40 80"
+                        stroke="currentColor"
+                        strokeWidth="1.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  )}
+                </div>
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4. Tall Feature Cards flush to bottom border (side-in solid white hover fill) */}
+      {/* 4. Tall Feature Cards flush to bottom border */}
       <section
         id="features"
         ref={cards.ref}
@@ -352,7 +449,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 5. Closing Brand Band (no separate footer, no search bar, no "Still have questions?") */}
+      {/* 5. Closing Brand Band */}
       <section
         ref={cta.ref}
         className="hero-gradient relative mt-14 overflow-hidden px-5 pt-0 pb-0 sm:px-10"
@@ -429,11 +526,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
             />
 
             <div className="relative z-10 flex h-full w-[290px] flex-col justify-between rounded-t-[32px] border border-b-0 border-ink/40 bg-teal px-6 pt-8 pb-6">
-              <img
-                src="/assets/hero-man.png"
-                alt="Student working on a laptop"
-                className="animate-man mx-auto mb-5 w-52 select-none object-contain"
-              />
+              <div className="animate-man relative mx-auto mb-5 w-52">
+                <OrbitPlanets className="absolute left-[10%] top-[2%] z-20 h-10 w-10" />
+                <img
+                  src="/assets/hero-man.png"
+                  alt="Student working on a laptop"
+                  className="block w-full select-none object-contain"
+                />
+              </div>
               <div>
                 <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/90">
                   EduAgent
