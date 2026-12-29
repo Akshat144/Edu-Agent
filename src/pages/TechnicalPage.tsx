@@ -17,7 +17,7 @@ function formatTime(seconds: number) {
 export function TechnicalPage() {
   const [stage, setStage] = useState<Stage>("setup");
   const [config, setConfig] = useState<TechConfig>({
-    role: "Software Engineer",
+    role: "",
     difficulty: "Medium",
     language: "Python",
     numQuestions: 3,
@@ -42,6 +42,7 @@ export function TechnicalPage() {
 
   async function startInterview(e: React.FormEvent) {
     e.preventDefault();
+    if (!config.role.trim()) return;
     setLoading(true);
     setError("");
     try {
@@ -129,38 +130,44 @@ export function TechnicalPage() {
 
   if (stage === "setup") {
     return (
-      <div className="mx-auto max-w-2xl px-5 py-10">
+      <div className="mx-auto max-w-xl px-4 py-12 sm:px-6">
         <div className="mb-6">
-          <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
-            Technical Interview
-          </div>
-          <h1 className="mt-1 text-2xl font-bold text-[#e8f4f6]">
-            Configure Your Session
+          <h1 className="text-2xl font-semibold tracking-tight text-ink">
+            Technical interview
           </h1>
-          <p className="mt-1 text-sm text-[#8eb8c0]">
-            Fresh coding questions are generated on demand for your target role.
+          <p className="mt-1.5 text-sm text-secondary">
+            Enter a target role and difficulty to generate a fresh problem set.
           </p>
         </div>
 
-        <form onSubmit={startInterview} className="edu-card space-y-5 p-6">
+        <form onSubmit={startInterview} className="panel space-y-5 p-6">
           <div>
-            <label className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.14em] text-[#8eb8c0]">
-              Target Role
+            <label
+              htmlFor="tech-role"
+              className="mb-1.5 block text-[13px] font-medium text-ink"
+            >
+              Target role
             </label>
             <input
+              id="tech-role"
               type="text"
               value={config.role}
               onChange={(e) => setConfig({ ...config, role: e.target.value })}
-              className="edu-input w-full px-3.5 py-2.5 text-sm"
+              placeholder="e.g. Software Engineer, Backend Intern"
+              className="field w-full px-3.5 py-2.5 text-sm"
             />
           </div>
 
           <div className="grid gap-4 sm:grid-cols-3">
             <div>
-              <label className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.14em] text-[#8eb8c0]">
+              <label
+                htmlFor="tech-difficulty"
+                className="mb-1.5 block text-[13px] font-medium text-ink"
+              >
                 Difficulty
               </label>
               <select
+                id="tech-difficulty"
                 value={config.difficulty}
                 onChange={(e) =>
                   setConfig({
@@ -168,7 +175,7 @@ export function TechnicalPage() {
                     difficulty: e.target.value as TechConfig["difficulty"],
                   })
                 }
-                className="edu-input w-full px-3 py-2.5 text-sm"
+                className="field w-full px-3 py-2.5 text-sm"
               >
                 <option value="Easy">Easy</option>
                 <option value="Medium">Medium</option>
@@ -178,13 +185,17 @@ export function TechnicalPage() {
             </div>
 
             <div>
-              <label className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.14em] text-[#8eb8c0]">
+              <label
+                htmlFor="tech-language"
+                className="mb-1.5 block text-[13px] font-medium text-ink"
+              >
                 Language
               </label>
               <select
+                id="tech-language"
                 value={config.language}
                 onChange={(e) => setConfig({ ...config, language: e.target.value })}
-                className="edu-input w-full px-3 py-2.5 text-sm"
+                className="field w-full px-3 py-2.5 text-sm"
               >
                 <option value="Python">Python</option>
                 <option value="JavaScript">JavaScript</option>
@@ -195,15 +206,19 @@ export function TechnicalPage() {
             </div>
 
             <div>
-              <label className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.14em] text-[#8eb8c0]">
+              <label
+                htmlFor="tech-count"
+                className="mb-1.5 block text-[13px] font-medium text-ink"
+              >
                 Questions
               </label>
               <select
+                id="tech-count"
                 value={config.numQuestions}
                 onChange={(e) =>
                   setConfig({ ...config, numQuestions: Number(e.target.value) })
                 }
-                className="edu-input w-full px-3 py-2.5 text-sm"
+                className="field w-full px-3 py-2.5 text-sm"
               >
                 <option value={3}>3</option>
                 <option value={5}>5</option>
@@ -212,24 +227,22 @@ export function TechnicalPage() {
             </div>
           </div>
 
-          {error && (
-            <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-300">
-              {error}
-            </p>
-          )}
+          {error && <p className="alert-error px-3 py-2 text-xs">{error}</p>}
 
           <button
             type="submit"
-            disabled={loading}
-            className="edu-btn flex w-full items-center justify-center gap-2 py-3 text-sm"
+            disabled={loading || !config.role.trim()}
+            className="btn-primary flex w-full items-center justify-center gap-2 py-2.5 text-sm"
           >
             {loading ? (
               <>
-                <Loader2 className="h-4 w-4 animate-spin" /> Generating Questions...
+                <Loader2 className="h-4 w-4 animate-spin" />
+                Generating questions
               </>
             ) : (
               <>
-                <Play className="h-4 w-4" /> Start Interview
+                <Play className="h-4 w-4" />
+                Start interview
               </>
             )}
           </button>
@@ -240,17 +253,18 @@ export function TechnicalPage() {
 
   if (stage === "report") {
     return (
-      <div className="mx-auto max-w-4xl px-5 py-10">
-        <div className="edu-card edu-markdown p-6 sm:p-8">
-          <div className="mb-4 flex items-center justify-between border-b border-accent/15 pb-3">
-            <span className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
-              Final Technical Report
+      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+        <div className="panel prose-doc p-6 sm:p-8">
+          <div className="mb-5 flex items-center justify-between border-b border-line pb-4">
+            <span className="text-base font-semibold text-ink">
+              Technical interview report
             </span>
             <button
               onClick={() => setStage("setup")}
-              className="flex items-center gap-1.5 rounded-lg border border-accent/30 px-3 py-1.5 text-xs text-accent hover:bg-accent/10"
+              className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-xs"
             >
-              <RotateCcw className="h-3.5 w-3.5" /> New Session
+              <RotateCcw className="h-3.5 w-3.5" />
+              New session
             </button>
           </div>
           <ReactMarkdown>{report}</ReactMarkdown>
@@ -263,25 +277,27 @@ export function TechnicalPage() {
   const currentEval = evaluations[currentIdx];
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-6">
-      <div className="edu-card mb-5 flex flex-wrap items-center justify-between gap-3 px-5 py-3">
-        <div className="font-mono text-xs text-[#8eb8c0]">
-          {config.role} · {config.difficulty} · {config.language}
+    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+      <div className="panel mb-5 flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+        <div className="text-sm text-secondary">
+          <span className="font-medium text-ink">{config.role}</span> ·{" "}
+          {config.difficulty} · {config.language}
         </div>
-        <div className="flex items-center gap-2 font-mono text-sm font-semibold text-accent">
-          <Clock className="h-4 w-4" /> {formatTime(remainingSeconds)}
+        <div className="flex items-center gap-2 font-mono text-sm tabular-nums text-ink">
+          <Clock className="h-4 w-4 text-muted" />
+          {formatTime(remainingSeconds)}
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           {questions.map((_, i) => (
             <button
               key={i}
               onClick={() => setCurrentIdx(i)}
-              className={`h-7 w-7 rounded-md font-mono text-xs transition ${
+              className={`h-7 w-7 rounded-md font-mono text-xs tabular-nums transition-colors ${
                 i === currentIdx
-                  ? "bg-accent font-semibold text-bg"
+                  ? "bg-ink font-medium text-bg"
                   : evaluations[i]
-                    ? "border border-accent/50 bg-accent/20 text-accent"
-                    : "border border-accent/15 bg-surface text-muted hover:text-ink"
+                    ? "bg-elevated text-ink ring-1 ring-inset ring-accent/60"
+                    : "bg-surface text-muted ring-1 ring-inset ring-line hover:text-ink"
               }`}
             >
               {i + 1}
@@ -290,48 +306,42 @@ export function TechnicalPage() {
         </div>
       </div>
 
-      {error && (
-        <p className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-300">
-          {error}
-        </p>
-      )}
+      {error && <p className="alert-error mb-4 px-3 py-2 text-xs">{error}</p>}
 
       <div className="grid gap-5 lg:grid-cols-2">
-        <div className="edu-card space-y-4 p-6">
+        <div className="panel space-y-5 p-6">
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
+            <div className="font-mono text-xs tabular-nums text-muted">
               Question {currentIdx + 1} of {questions.length}
             </div>
-            <h2 className="mt-1 text-xl font-bold text-[#e8f4f6]">
+            <h2 className="mt-1 text-xl font-semibold tracking-tight text-ink">
               {currentQuestion.title}
             </h2>
           </div>
-          <p className="text-sm leading-relaxed text-[#cfe3e8]">
+          <p className="text-sm leading-relaxed text-[#d4d4d8]">
             {currentQuestion.description}
           </p>
 
           <div>
-            <div className="mb-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-              Examples
-            </div>
+            <div className="mb-2 text-xs font-medium text-secondary">Examples</div>
             <div className="space-y-2">
               {currentQuestion.examples.map((ex, i) => (
                 <div
                   key={i}
-                  className="rounded-lg border border-accent/10 bg-bg/70 p-3 font-mono text-xs"
+                  className="rounded-lg border border-line bg-bg p-3 font-mono text-xs"
                 >
-                  <div className="text-[#8eb8c0]">Input: {ex.input}</div>
-                  <div className="mt-1 text-accent">Output: {ex.output}</div>
+                  <div className="text-secondary">Input: {ex.input}</div>
+                  <div className="mt-1 text-ink">Output: {ex.output}</div>
                 </div>
               ))}
             </div>
           </div>
 
           <div>
-            <div className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+            <div className="mb-1.5 text-xs font-medium text-secondary">
               Constraints
             </div>
-            <ul className="list-disc space-y-1 pl-5 text-xs text-[#8eb8c0]">
+            <ul className="list-disc space-y-1 pl-5 text-xs text-secondary">
               {currentQuestion.constraints.map((c, i) => (
                 <li key={i}>{c}</li>
               ))}
@@ -340,15 +350,15 @@ export function TechnicalPage() {
         </div>
 
         <div className="flex flex-col gap-4">
-          <div className="edu-card flex flex-1 flex-col p-5">
-            <div className="mb-2 flex items-center justify-between">
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
+          <div className="panel flex flex-1 flex-col p-5">
+            <div className="mb-2.5 flex items-center justify-between">
+              <span className="text-xs font-medium text-secondary">
                 Solution ({config.language})
               </span>
               {currentEval && (
-                <span className="inline-flex items-center gap-1 font-mono text-xs text-accent">
-                  <CheckCircle2 className="h-3.5 w-3.5" /> {currentEval.verdict} (
-                  {currentEval.score}/100)
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs tabular-nums text-ink">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-accent" />
+                  {currentEval.verdict} · {currentEval.score}/100
                 </span>
               )}
             </div>
@@ -358,40 +368,41 @@ export function TechnicalPage() {
                 setAnswers((prev) => ({ ...prev, [currentIdx]: e.target.value }))
               }
               spellCheck={false}
-              placeholder={`Write your ${config.language} solution here...`}
-              className="edu-input min-h-[260px] flex-1 resize-y p-3.5 font-mono text-xs leading-relaxed"
+              placeholder={`Write your ${config.language} solution here`}
+              className="field min-h-[300px] flex-1 resize-y p-3.5 font-mono text-xs leading-relaxed"
             />
-            <div className="mt-4 flex flex-wrap gap-3">
+            <div className="mt-4 flex flex-wrap gap-2.5">
               <button
                 onClick={submitCode}
                 disabled={evaluating || !(answers[currentIdx] || "").trim()}
-                className="edu-btn flex items-center gap-2 px-5 py-2.5 text-xs"
+                className="btn-primary flex items-center gap-2 px-4 py-2 text-xs"
               >
                 {evaluating ? (
                   <>
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" /> Evaluating...
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    Evaluating
                   </>
                 ) : (
-                  "Submit & Evaluate"
+                  "Submit & evaluate"
                 )}
               </button>
               <button
                 onClick={finishInterview}
                 disabled={loading}
-                className="rounded-lg border border-accent/35 px-5 py-2.5 text-xs font-medium text-accent transition hover:bg-accent/10"
+                className="btn-secondary px-4 py-2 text-xs"
               >
-                {loading ? "Generating Report..." : "Finish & View Report"}
+                {loading ? "Generating report..." : "Finish & view report"}
               </button>
             </div>
           </div>
 
           {currentEval && (
-            <div className="edu-card space-y-2 p-5 text-xs">
-              <div className="flex flex-wrap justify-between gap-2 font-mono text-[#8eb8c0]">
+            <div className="panel space-y-2 p-5 text-xs">
+              <div className="flex flex-wrap gap-6 font-mono text-secondary">
                 <span>Time: {currentEval.time_complexity}</span>
                 <span>Space: {currentEval.space_complexity}</span>
               </div>
-              <p className="text-sm leading-relaxed text-[#cfe3e8]">
+              <p className="text-sm leading-relaxed text-[#d4d4d8]">
                 {currentEval.feedback}
               </p>
             </div>

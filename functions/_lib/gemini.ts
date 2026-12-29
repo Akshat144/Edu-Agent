@@ -4,9 +4,41 @@ export interface Env {
 }
 
 const DEFAULT_MODEL = "gemini-flash-latest";
-const FALLBACK_MODELS = ["gemini-flash-latest", "gemini-3.8-flash", "gemini-3.5-flash-lite"];
+const FALLBACK_MODELS = [
+  "gemini-flash-latest",
+  "gemini-3.5-flash-lite",
+  "gemini-3.8-flash",
+  "gemini-3.1-flash-lite",
+];
 
-async function requestGemini(apiKey: string, model: string, prompt: string): Promise<Response> {
+function extractErrorMessage(errText: string): string {
+  try {
+    const parsed = JSON.parse(errText) as { error?: { message?: string } };
+    if (parsed.error?.message) return parsed.error.message;
+  } catch {
+    // plain text fallback
+  }
+  return errText;
+}
+
+function shouldFallback(status: number, message: string): boolean {
+  if (status === 404 || status === 503 || status === 500 || status === 429) {
+    return true;
+  }
+  const lower = message.toLowerCase();
+  return (
+    lower.includes("not found") ||
+    lower.includes("high demand") ||
+    lower.includes("unavailable") ||
+    lower.includes("overloaded")
+  );
+}
+
+async function requestGemini(
+  apiKey: string,
+  model: string,
+  prompt: string
+): Promise<Response> {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
     model
   )}:generateContent?key=${encodeURIComponent(apiKey)}`;
@@ -23,13 +55,15 @@ async function requestGemini(apiKey: string, model: string, prompt: string): Pro
 export async function callGemini(env: Env, prompt: string): Promise<string> {
   const apiKey = env.GEMINI_API_KEY;
   if (!apiKey) {
-    throw new Error("Missing GEMINI_API_KEY environment variable.");
+    throw new Error("Missing GEMINI_API_KEY secret in Cloudflare settings.");
   }
 
   const preferred = env.GEMINI_MODEL?.trim() || DEFAULT_MODEL;
   const modelsToTry = [preferred, ...FALLBACK_MODELS.filter((m) => m !== preferred)];
 
-  let lastError = "Gemini API request failed.";
+  let lastStatus = 500;
+  let lastMessage = "Gemini API request failed.";
+
   for (const model of modelsToTry) {
     const res = await requestGemini(apiKey, model, prompt);
 
@@ -39,21 +73,31 @@ export async function callGemini(env: Env, prompt: string): Promise<string> {
       };
       const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
       if (!text) {
-        throw new Error("Gemini returned an empty response.");
+        throw new Error("The AI model returned an empty response. Please try again.");
       }
       return text.trim();
     }
 
-    const errText = await res.text();
-    lastError = `Gemini API error (${res.status}) on ${model}: ${errText}`;
+    const rawErr = await res.text();
+    lastStatus = res.status;
+    lastMessage = extractErrorMessage(rawErr);
 
-    // Only fall back when a model is missing/retired/unsupported; stop on auth or quota errors
-    if (res.status !== 404 && !errText.toLowerCase().includes("not found")) {
-      throw new Error(lastError);
+    // Stop immediately on invalid API key / permission errors
+    if (res.status === 401 || res.status === 403) {
+      throw new Error(`Authentication error: ${lastMessage}`);
+    }
+
+    if (!shouldFallback(res.status, lastMessage)) {
+      throw new Error(lastMessage);
     }
   }
 
-  throw new Error(lastError);
+  if (lastStatus === 503 || lastStatus === 429) {
+    throw new Error(
+      "Gemini is temporarily busy right now. Please wait a few seconds and try again."
+    );
+  }
+  throw new Error(lastMessage);
 }
 
 export function stripJsonFences(text: string): string {

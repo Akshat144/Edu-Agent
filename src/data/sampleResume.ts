@@ -11,12 +11,7 @@ export const EMPTY_RESUME: ResumeData = {
   portfolio: "",
   summary: "",
   education: [{ institution: "", degree: "", dates: "", details: "" }],
-  skills: [
-    { category: "AI / ML", items: "" },
-    { category: "Frameworks & Libraries", items: "" },
-    { category: "Programming Languages", items: "" },
-    { category: "Tools & Practices", items: "" },
-  ],
+  skills: [{ category: "", items: "" }],
   experience: [],
   projects: [],
   achievements: [],

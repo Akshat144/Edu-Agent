@@ -1,4 +1,4 @@
-import { BookOpen, Briefcase, Code2, FileText, GraduationCap } from "lucide-react";
+import { BookOpen, Briefcase, Code2, FileText } from "lucide-react";
 import type { PageId } from "../types";
 
 interface NavbarProps {
@@ -7,47 +7,42 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS: Array<{ id: PageId; label: string; icon: typeof BookOpen }> = [
-  { id: "home", label: "Research Agent", icon: BookOpen },
-  { id: "technical", label: "Technical Interview", icon: Code2 },
-  { id: "hr", label: "HR Interview", icon: Briefcase },
-  { id: "resume", label: "Resume Builder", icon: FileText },
+  { id: "home", label: "Research", icon: BookOpen },
+  { id: "technical", label: "Technical", icon: Code2 },
+  { id: "hr", label: "HR interview", icon: Briefcase },
+  { id: "resume", label: "Resume", icon: FileText },
 ];
 
 export function Navbar({ activePage, onNavigate }: NavbarProps) {
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-accent/15 bg-bg/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5">
+    <header className="no-print sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
         <button
           onClick={() => onNavigate("home")}
           className="flex items-center gap-2.5 text-left"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-accent/30 bg-accent/10 text-accent">
-            <GraduationCap className="h-5 w-5" />
+          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-ink text-xs font-semibold text-bg">
+            E
           </span>
-          <div>
-            <div className="text-base font-bold tracking-tight text-[#e8f4f6]">
-              EduAgent <span className="text-accent">AI</span>
-            </div>
-            <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-              Cloudflare Pages Edition
-            </div>
-          </div>
+          <span className="text-[15px] font-semibold tracking-tight text-ink">
+            EduAgent
+          </span>
         </button>
 
-        <nav className="flex items-center gap-1.5">
+        <nav className="flex items-center gap-1" aria-label="Primary">
           {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
             const active = activePage === id;
             return (
               <button
                 key={id}
                 onClick={() => onNavigate(id)}
-                className={`flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-medium transition ${
+                className={`flex items-center gap-2 rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors ${
                   active
-                    ? "border border-accent/40 bg-accent/15 text-accent"
-                    : "border border-transparent text-[#8eb8c0] hover:bg-surface hover:text-ink"
+                    ? "bg-elevated text-ink ring-1 ring-inset ring-line-strong"
+                    : "text-secondary hover:bg-surface hover:text-ink"
                 }`}
               >
-                <Icon className="h-3.5 w-3.5" />
+                <Icon className="h-4 w-4 shrink-0" strokeWidth={1.6} />
                 <span className="hidden sm:inline">{label}</span>
               </button>
             );

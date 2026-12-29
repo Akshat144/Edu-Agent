@@ -1,43 +1,16 @@
-import { useEffect, useState } from "react";
-import {
-  Download,
-  Loader2,
-  Plus,
-  RotateCcw,
-  Sparkles,
-  Trash2,
-} from "lucide-react";
+import { useState } from "react";
+import { Download, Loader2, Plus, Sparkles, Trash2 } from "lucide-react";
 import { ResumePreview } from "../components/ResumePreview";
 import { EMPTY_RESUME, SAMPLE_RESUME } from "../data/sampleResume";
 import type { ResumeData } from "../types";
 
-const STORAGE_KEY = "eduagent_resume_v1";
-
-function loadInitialResume(): ResumeData {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) return JSON.parse(saved) as ResumeData;
-  } catch {
-    // ignore invalid localStorage data
-  }
-  return SAMPLE_RESUME;
-}
-
 export function ResumePage() {
-  const [resume, setResume] = useState<ResumeData>(loadInitialResume);
-  const [targetRole, setTargetRole] = useState("Python / AI Intern");
+  const [resume, setResume] = useState<ResumeData>(EMPTY_RESUME);
+  const [targetRole, setTargetRole] = useState("");
   const [jobDescription, setJobDescription] = useState("");
   const [aiLoading, setAiLoading] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(resume));
-    } catch {
-      // ignore storage quota errors
-    }
-  }, [resume]);
 
   async function polishFullResume() {
     setAiLoading("tailor");
@@ -49,7 +22,7 @@ export function ResumePage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           mode: "tailor",
-          targetRole,
+          targetRole: targetRole.trim() || resume.subtitle || "Software Engineer",
           jobDescription,
           resume,
         }),
@@ -81,7 +54,7 @@ export function ResumePage() {
             : proj.bullets,
         })),
       }));
-      setNotice("Resume polished and tailored for your target role.");
+      setNotice("Resume polished.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "AI polish failed.");
     } finally {
@@ -99,7 +72,7 @@ export function ResumePage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           mode: "summary",
-          targetRole,
+          targetRole: targetRole.trim() || resume.subtitle || "Software Engineer",
           jobDescription,
           resume,
         }),
@@ -109,7 +82,7 @@ export function ResumePage() {
         throw new Error(data.error || "Could not generate summary.");
       }
       setResume((prev) => ({ ...prev, summary: data.summary! }));
-      setNotice("Professional summary updated.");
+      setNotice("Summary updated.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Summary generation failed.");
     } finally {
@@ -117,144 +90,127 @@ export function ResumePage() {
     }
   }
 
-  function handleDownloadPdf() {
-    window.print();
-  }
-
   return (
-    <div className="mx-auto max-w-[1500px] px-4 py-6 sm:px-6 print-only-full">
-      {/* Top Toolbar */}
-      <div className="no-print edu-card mb-5 flex flex-wrap items-center justify-between gap-3 px-5 py-3.5">
+    <div className="mx-auto max-w-[1520px] px-4 py-6 sm:px-6 print-only-full">
+      <div className="no-print mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
         <div>
-          <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
-            ATS Navy Serif Template
-          </div>
-          <h1 className="text-lg font-bold text-[#e8f4f6]">Resume Builder</h1>
+          <h1 className="text-xl font-semibold tracking-tight text-ink">
+            Resume builder
+          </h1>
+          <p className="mt-0.5 text-xs text-secondary">
+            Single-page ATS navy serif format with live A4 preview.
+          </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => setResume(SAMPLE_RESUME)}
-            className="flex items-center gap-1.5 rounded-lg border border-accent/25 px-3 py-2 text-xs text-[#cfe3e8] hover:bg-surface"
+            className="btn-secondary px-3 py-1.5 text-xs"
           >
-            <RotateCcw className="h-3.5 w-3.5" /> Load Sample
+            Load example
           </button>
           <button
             onClick={() => setResume(EMPTY_RESUME)}
-            className="flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 text-xs text-[#8eb8c0] hover:bg-surface"
+            className="btn-secondary px-3 py-1.5 text-xs"
           >
             Clear
           </button>
           <button
-            onClick={handleDownloadPdf}
-            className="edu-btn flex items-center gap-2 px-4 py-2 text-xs"
+            onClick={() => window.print()}
+            className="btn-primary flex items-center gap-2 px-4 py-1.5 text-xs"
           >
-            <Download className="h-3.5 w-3.5" /> Download PDF
+            <Download className="h-3.5 w-3.5" />
+            Download PDF
           </button>
         </div>
       </div>
 
-      {/* Split Layout */}
       <div className="grid gap-6 xl:grid-cols-[minmax(380px,460px)_1fr] print-only-full">
-        {/* Left: Editor Panel */}
+        {/* Left: Form Editor */}
         <div className="no-print space-y-4">
-          {/* AI Tailor Card */}
-          <div className="edu-card space-y-3 p-4">
-            <div className="flex items-center justify-between">
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
-                AI Tailor & Polish
-              </span>
-            </div>
+          <div className="panel space-y-3 p-4">
+            <div className="text-xs font-medium text-ink">Tailor with AI</div>
             <input
               type="text"
               value={targetRole}
               onChange={(e) => setTargetRole(e.target.value)}
-              placeholder="Target role (e.g. Python / AI Intern)"
-              className="edu-input w-full px-3 py-2 text-xs"
+              placeholder="Target role (e.g. Python Intern)"
+              className="field w-full px-3 py-2 text-xs"
             />
             <textarea
               value={jobDescription}
               onChange={(e) => setJobDescription(e.target.value)}
               rows={2}
-              placeholder="Optional: paste a job description to tailor wording..."
-              className="edu-input w-full resize-y px-3 py-2 text-xs"
+              placeholder="Optional job description"
+              className="field w-full resize-y px-3 py-2 text-xs"
             />
             <button
               onClick={polishFullResume}
               disabled={aiLoading !== null}
-              className="edu-btn flex w-full items-center justify-center gap-2 py-2.5 text-xs"
+              className="btn-secondary flex w-full items-center justify-center gap-2 py-2 text-xs"
             >
               {aiLoading === "tailor" ? (
                 <>
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" /> Polishing Resume...
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  Polishing
                 </>
               ) : (
                 <>
-                  <Sparkles className="h-3.5 w-3.5" /> Polish Entire Resume with AI
+                  <Sparkles className="h-3.5 w-3.5 text-secondary" />
+                  Polish resume
                 </>
               )}
             </button>
-            {error && (
-              <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-300">
-                {error}
-              </p>
-            )}
-            {notice && (
-              <p className="rounded-lg border border-accent/30 bg-accent/10 px-3 py-2 text-xs text-accent">
-                {notice}
-              </p>
-            )}
+            {error && <p className="alert-error px-3 py-2 text-xs">{error}</p>}
+            {notice && <p className="alert-info px-3 py-2 text-xs">{notice}</p>}
           </div>
 
-          {/* Contact Info */}
-          <div className="edu-card space-y-2.5 p-4">
-            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
-              Header & Contact
-            </div>
+          <div className="panel space-y-2.5 p-4">
+            <div className="text-xs font-medium text-ink">Header & contact</div>
             <div className="grid gap-2 sm:grid-cols-2">
               <input
-                className="edu-input px-3 py-2 text-xs sm:col-span-2"
-                placeholder="Full Name"
+                className="field px-3 py-2 text-xs sm:col-span-2"
+                placeholder="Full name"
                 value={resume.name}
                 onChange={(e) => setResume({ ...resume, name: e.target.value })}
               />
               <input
-                className="edu-input px-3 py-2 text-xs sm:col-span-2"
-                placeholder="Subtitle (e.g. Computer Science (AI) Undergraduate)"
+                className="field px-3 py-2 text-xs sm:col-span-2"
+                placeholder="Headline (e.g. Computer Science Undergraduate)"
                 value={resume.subtitle}
                 onChange={(e) => setResume({ ...resume, subtitle: e.target.value })}
               />
               <input
-                className="edu-input px-3 py-2 text-xs"
-                placeholder="Location"
+                className="field px-3 py-2 text-xs"
+                placeholder="City, Country"
                 value={resume.location}
                 onChange={(e) => setResume({ ...resume, location: e.target.value })}
               />
               <input
-                className="edu-input px-3 py-2 text-xs"
+                className="field px-3 py-2 text-xs"
                 placeholder="Phone"
                 value={resume.phone}
                 onChange={(e) => setResume({ ...resume, phone: e.target.value })}
               />
               <input
-                className="edu-input px-3 py-2 text-xs sm:col-span-2"
+                className="field px-3 py-2 text-xs sm:col-span-2"
                 placeholder="Email"
                 value={resume.email}
                 onChange={(e) => setResume({ ...resume, email: e.target.value })}
               />
               <input
-                className="edu-input px-3 py-2 text-xs"
+                className="field px-3 py-2 text-xs"
                 placeholder="LinkedIn URL"
                 value={resume.linkedin}
                 onChange={(e) => setResume({ ...resume, linkedin: e.target.value })}
               />
               <input
-                className="edu-input px-3 py-2 text-xs"
+                className="field px-3 py-2 text-xs"
                 placeholder="GitHub URL"
                 value={resume.github}
                 onChange={(e) => setResume({ ...resume, github: e.target.value })}
               />
               <input
-                className="edu-input px-3 py-2 text-xs sm:col-span-2"
+                className="field px-3 py-2 text-xs sm:col-span-2"
                 placeholder="Portfolio URL (optional)"
                 value={resume.portfolio}
                 onChange={(e) => setResume({ ...resume, portfolio: e.target.value })}
@@ -262,16 +218,15 @@ export function ResumePage() {
             </div>
           </div>
 
-          {/* Summary */}
-          <div className="edu-card space-y-2 p-4">
+          <div className="panel space-y-2 p-4">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
-                Professional Summary
+              <span className="text-xs font-medium text-ink">
+                Professional summary
               </span>
               <button
                 onClick={polishSummary}
                 disabled={aiLoading !== null}
-                className="flex items-center gap-1 text-[11px] text-accent hover:underline"
+                className="flex items-center gap-1 text-xs text-secondary hover:text-ink"
               >
                 {aiLoading === "summary" ? (
                   <Loader2 className="h-3 w-3 animate-spin" />
@@ -283,19 +238,16 @@ export function ResumePage() {
             </div>
             <textarea
               rows={3}
-              className="edu-input w-full resize-y px-3 py-2 text-xs"
+              className="field w-full resize-y px-3 py-2 text-xs"
               value={resume.summary}
               onChange={(e) => setResume({ ...resume, summary: e.target.value })}
-              placeholder="2-3 concise sentences highlighting your strengths and goal..."
+              placeholder="2–3 concise sentences summarizing your background and goal"
             />
           </div>
 
-          {/* Education */}
-          <div className="edu-card space-y-3 p-4">
+          <div className="panel space-y-3 p-4">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
-                Education
-              </span>
+              <span className="text-xs font-medium text-ink">Education</span>
               <button
                 onClick={() =>
                   setResume({
@@ -306,13 +258,14 @@ export function ResumePage() {
                     ],
                   })
                 }
-                className="flex items-center gap-1 text-[11px] text-accent hover:underline"
+                className="flex items-center gap-1 text-xs text-secondary hover:text-ink"
               >
-                <Plus className="h-3 w-3" /> Add
+                <Plus className="h-3.5 w-3.5" />
+                Add
               </button>
             </div>
             {resume.education.map((edu, i) => (
-              <div key={i} className="space-y-2 rounded-lg border border-accent/10 p-3">
+              <div key={i} className="space-y-2 rounded-lg border border-line p-3">
                 <div className="flex justify-end">
                   <button
                     onClick={() =>
@@ -322,12 +275,13 @@ export function ResumePage() {
                       })
                     }
                     className="text-muted hover:text-red-400"
+                    aria-label="Remove education"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
                 </div>
                 <input
-                  className="edu-input w-full px-2.5 py-1.5 text-xs"
+                  className="field w-full px-2.5 py-1.5 text-xs"
                   placeholder="Institution, City"
                   value={edu.institution}
                   onChange={(e) => {
@@ -337,8 +291,8 @@ export function ResumePage() {
                   }}
                 />
                 <input
-                  className="edu-input w-full px-2.5 py-1.5 text-xs"
-                  placeholder="Degree & Major"
+                  className="field w-full px-2.5 py-1.5 text-xs"
+                  placeholder="Degree & major"
                   value={edu.degree}
                   onChange={(e) => {
                     const next = [...resume.education];
@@ -348,8 +302,8 @@ export function ResumePage() {
                 />
                 <div className="grid grid-cols-2 gap-2">
                   <input
-                    className="edu-input px-2.5 py-1.5 text-xs"
-                    placeholder="Aug 2024 – May 2028"
+                    className="field px-2.5 py-1.5 text-xs"
+                    placeholder="Start – End"
                     value={edu.dates}
                     onChange={(e) => {
                       const next = [...resume.education];
@@ -358,8 +312,8 @@ export function ResumePage() {
                     }}
                   />
                   <input
-                    className="edu-input px-2.5 py-1.5 text-xs"
-                    placeholder="CGPA: 8.5 / 10"
+                    className="field px-2.5 py-1.5 text-xs"
+                    placeholder="CGPA / GPA"
                     value={edu.details}
                     onChange={(e) => {
                       const next = [...resume.education];
@@ -372,12 +326,9 @@ export function ResumePage() {
             ))}
           </div>
 
-          {/* Skills */}
-          <div className="edu-card space-y-2.5 p-4">
+          <div className="panel space-y-2.5 p-4">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
-                Skills
-              </span>
+              <span className="text-xs font-medium text-ink">Skills</span>
               <button
                 onClick={() =>
                   setResume({
@@ -385,15 +336,16 @@ export function ResumePage() {
                     skills: [...resume.skills, { category: "", items: "" }],
                   })
                 }
-                className="flex items-center gap-1 text-[11px] text-accent hover:underline"
+                className="flex items-center gap-1 text-xs text-secondary hover:text-ink"
               >
-                <Plus className="h-3 w-3" /> Add Row
+                <Plus className="h-3.5 w-3.5" />
+                Add row
               </button>
             </div>
             {resume.skills.map((skill, i) => (
               <div key={i} className="grid grid-cols-[120px_1fr_auto] items-center gap-2">
                 <input
-                  className="edu-input px-2.5 py-1.5 text-xs"
+                  className="field px-2.5 py-1.5 text-xs"
                   placeholder="Category"
                   value={skill.category}
                   onChange={(e) => {
@@ -403,8 +355,8 @@ export function ResumePage() {
                   }}
                 />
                 <input
-                  className="edu-input px-2.5 py-1.5 text-xs"
-                  placeholder="Python, React, SQL..."
+                  className="field px-2.5 py-1.5 text-xs"
+                  placeholder="Comma-separated skills"
                   value={skill.items}
                   onChange={(e) => {
                     const next = [...resume.skills];
@@ -420,6 +372,7 @@ export function ResumePage() {
                     })
                   }
                   className="text-muted hover:text-red-400"
+                  aria-label="Remove skill row"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
@@ -427,12 +380,9 @@ export function ResumePage() {
             ))}
           </div>
 
-          {/* Work Experience */}
-          <div className="edu-card space-y-3 p-4">
+          <div className="panel space-y-3 p-4">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
-                Work Experience
-              </span>
+              <span className="text-xs font-medium text-ink">Work experience</span>
               <button
                 onClick={() =>
                   setResume({
@@ -443,13 +393,14 @@ export function ResumePage() {
                     ],
                   })
                 }
-                className="flex items-center gap-1 text-[11px] text-accent hover:underline"
+                className="flex items-center gap-1 text-xs text-secondary hover:text-ink"
               >
-                <Plus className="h-3 w-3" /> Add
+                <Plus className="h-3.5 w-3.5" />
+                Add
               </button>
             </div>
             {resume.experience.map((exp, i) => (
-              <div key={i} className="space-y-2 rounded-lg border border-accent/10 p-3">
+              <div key={i} className="space-y-2 rounded-lg border border-line p-3">
                 <div className="flex justify-end">
                   <button
                     onClick={() =>
@@ -459,12 +410,13 @@ export function ResumePage() {
                       })
                     }
                     className="text-muted hover:text-red-400"
+                    aria-label="Remove experience"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
                 </div>
                 <input
-                  className="edu-input w-full px-2.5 py-1.5 text-xs"
+                  className="field w-full px-2.5 py-1.5 text-xs"
                   placeholder="Role"
                   value={exp.role}
                   onChange={(e) => {
@@ -475,8 +427,8 @@ export function ResumePage() {
                 />
                 <div className="grid grid-cols-2 gap-2">
                   <input
-                    className="edu-input px-2.5 py-1.5 text-xs"
-                    placeholder="Company (Remote)"
+                    className="field px-2.5 py-1.5 text-xs"
+                    placeholder="Company"
                     value={exp.company}
                     onChange={(e) => {
                       const next = [...resume.experience];
@@ -485,8 +437,8 @@ export function ResumePage() {
                     }}
                   />
                   <input
-                    className="edu-input px-2.5 py-1.5 text-xs"
-                    placeholder="Jul 2026 – Present"
+                    className="field px-2.5 py-1.5 text-xs"
+                    placeholder="Dates"
                     value={exp.dates}
                     onChange={(e) => {
                       const next = [...resume.experience];
@@ -497,8 +449,8 @@ export function ResumePage() {
                 </div>
                 <textarea
                   rows={3}
-                  className="edu-input w-full resize-y px-2.5 py-1.5 text-xs"
-                  placeholder="One bullet point per line..."
+                  className="field w-full resize-y px-2.5 py-1.5 text-xs"
+                  placeholder="One bullet point per line"
                   value={exp.bullets.join("\n")}
                   onChange={(e) => {
                     const next = [...resume.experience];
@@ -507,8 +459,8 @@ export function ResumePage() {
                   }}
                 />
                 <input
-                  className="edu-input w-full px-2.5 py-1.5 text-xs"
-                  placeholder="Technologies: Python, Git..."
+                  className="field w-full px-2.5 py-1.5 text-xs"
+                  placeholder="Technologies"
                   value={exp.technologies}
                   onChange={(e) => {
                     const next = [...resume.experience];
@@ -520,12 +472,9 @@ export function ResumePage() {
             ))}
           </div>
 
-          {/* Projects */}
-          <div className="edu-card space-y-3 p-4">
+          <div className="panel space-y-3 p-4">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
-                Projects
-              </span>
+              <span className="text-xs font-medium text-ink">Projects</span>
               <button
                 onClick={() =>
                   setResume({
@@ -543,13 +492,14 @@ export function ResumePage() {
                     ],
                   })
                 }
-                className="flex items-center gap-1 text-[11px] text-accent hover:underline"
+                className="flex items-center gap-1 text-xs text-secondary hover:text-ink"
               >
-                <Plus className="h-3 w-3" /> Add
+                <Plus className="h-3.5 w-3.5" />
+                Add
               </button>
             </div>
             {resume.projects.map((proj, i) => (
-              <div key={i} className="space-y-2 rounded-lg border border-accent/10 p-3">
+              <div key={i} className="space-y-2 rounded-lg border border-line p-3">
                 <div className="flex justify-end">
                   <button
                     onClick={() =>
@@ -559,14 +509,15 @@ export function ResumePage() {
                       })
                     }
                     className="text-muted hover:text-red-400"
+                    aria-label="Remove project"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
                 </div>
                 <div className="grid grid-cols-[1fr_110px] gap-2">
                   <input
-                    className="edu-input px-2.5 py-1.5 text-xs"
-                    placeholder="Project Title"
+                    className="field px-2.5 py-1.5 text-xs"
+                    placeholder="Project title"
                     value={proj.title}
                     onChange={(e) => {
                       const next = [...resume.projects];
@@ -575,8 +526,8 @@ export function ResumePage() {
                     }}
                   />
                   <input
-                    className="edu-input px-2.5 py-1.5 text-xs"
-                    placeholder="Jul 2026"
+                    className="field px-2.5 py-1.5 text-xs"
+                    placeholder="Date"
                     value={proj.dates}
                     onChange={(e) => {
                       const next = [...resume.projects];
@@ -587,7 +538,7 @@ export function ResumePage() {
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <input
-                    className="edu-input px-2.5 py-1.5 text-xs"
+                    className="field px-2.5 py-1.5 text-xs"
                     placeholder="GitHub link"
                     value={proj.githubUrl}
                     onChange={(e) => {
@@ -597,7 +548,7 @@ export function ResumePage() {
                     }}
                   />
                   <input
-                    className="edu-input px-2.5 py-1.5 text-xs"
+                    className="field px-2.5 py-1.5 text-xs"
                     placeholder="Live URL (optional)"
                     value={proj.liveUrl}
                     onChange={(e) => {
@@ -609,8 +560,8 @@ export function ResumePage() {
                 </div>
                 <textarea
                   rows={3}
-                  className="edu-input w-full resize-y px-2.5 py-1.5 text-xs"
-                  placeholder="One bullet point per line..."
+                  className="field w-full resize-y px-2.5 py-1.5 text-xs"
+                  placeholder="One bullet point per line"
                   value={proj.bullets.join("\n")}
                   onChange={(e) => {
                     const next = [...resume.projects];
@@ -619,8 +570,8 @@ export function ResumePage() {
                   }}
                 />
                 <input
-                  className="edu-input w-full px-2.5 py-1.5 text-xs"
-                  placeholder="Technologies: React, Gemini API..."
+                  className="field w-full px-2.5 py-1.5 text-xs"
+                  placeholder="Technologies"
                   value={proj.technologies}
                   onChange={(e) => {
                     const next = [...resume.projects];
@@ -632,15 +583,12 @@ export function ResumePage() {
             ))}
           </div>
 
-          {/* Achievements */}
-          <div className="edu-card space-y-2 p-4">
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
-              Achievements
-            </span>
+          <div className="panel space-y-2 p-4">
+            <span className="text-xs font-medium text-ink">Achievements</span>
             <textarea
               rows={3}
-              className="edu-input w-full resize-y px-2.5 py-1.5 text-xs"
-              placeholder="One achievement per line..."
+              className="field w-full resize-y px-2.5 py-1.5 text-xs"
+              placeholder="One achievement per line"
               value={resume.achievements.join("\n")}
               onChange={(e) =>
                 setResume({ ...resume, achievements: e.target.value.split("\n") })
@@ -648,15 +596,12 @@ export function ResumePage() {
             />
           </div>
 
-          {/* Certifications */}
-          <div className="edu-card space-y-2 p-4">
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
-              Certifications
-            </span>
+          <div className="panel space-y-2 p-4">
+            <span className="text-xs font-medium text-ink">Certifications</span>
             <textarea
               rows={3}
-              className="edu-input w-full resize-y px-2.5 py-1.5 text-xs"
-              placeholder="One certification per line (e.g. Python — freeCodeCamp (2026))"
+              className="field w-full resize-y px-2.5 py-1.5 text-xs"
+              placeholder="One certification per line"
               value={resume.certifications.map((c) => c.text).join("\n")}
               onChange={(e) =>
                 setResume({
@@ -666,8 +611,8 @@ export function ResumePage() {
               }
             />
             <input
-              className="edu-input w-full px-2.5 py-1.5 text-xs"
-              placeholder="Verify URL (optional)"
+              className="field w-full px-2.5 py-1.5 text-xs"
+              placeholder="Verification URL (optional)"
               value={resume.certificationsVerifyUrl}
               onChange={(e) =>
                 setResume({ ...resume, certificationsVerifyUrl: e.target.value })
@@ -678,9 +623,8 @@ export function ResumePage() {
 
         {/* Right: Live Printable Preview */}
         <div className="overflow-x-auto pb-8 print-only-full">
-          <div className="no-print mb-2 flex items-center justify-between px-1 text-[11px] font-mono text-muted">
-            <span>LIVE A4 PREVIEW · AUTO-SAVED LOCALLY</span>
-            <span>Tip: Enable &ldquo;Background graphics&rdquo; if printing</span>
+          <div className="no-print mb-2 text-xs text-muted">
+            Live A4 preview
           </div>
           <ResumePreview data={resume} />
         </div>

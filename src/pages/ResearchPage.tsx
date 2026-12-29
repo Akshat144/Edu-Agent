@@ -1,6 +1,6 @@
 import { useState } from "react";
 import ReactMarkdown from "react-markdown";
-import { ArrowRight, Loader2, Sparkles } from "lucide-react";
+import { ArrowRight, Briefcase, Code2, FileText, Loader2 } from "lucide-react";
 import type { PageId } from "../types";
 
 interface ResearchPageProps {
@@ -40,125 +40,118 @@ export function ResearchPage({ onNavigate }: ResearchPageProps) {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-5 py-10">
-      <div className="mb-10 text-center">
-        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
-          <Sparkles className="h-3.5 w-3.5" /> Multi-Agent Learning Platform
-        </div>
-        <h1 className="text-3xl font-bold tracking-tight text-[#e8f4f6] sm:text-5xl">
-          Prepare Smarter with <span className="text-accent">EduAgent</span>
+    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+      <div className="mb-10 max-w-2xl">
+        <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+          Interview and study workspace
         </h1>
-        <p className="mx-auto mt-3 max-w-2xl text-sm text-[#8eb8c0] sm:text-base">
-          Generate structured study guides, practice dynamically generated coding
-          interviews, and simulate realistic HR sessions — powered by Gemini on
-          Cloudflare Pages.
+        <p className="mt-3 text-[15px] leading-relaxed text-secondary">
+          Generate structured notes on any computer science topic, practice timed
+          coding and behavioral interviews, and export clean single-page resumes.
         </p>
       </div>
 
-      <form onSubmit={handleResearch} className="edu-card mb-8 p-6">
-        <label className="mb-2 block font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
-          Research Assistant
+      <form onSubmit={handleResearch} className="panel mb-8 p-5 sm:p-6">
+        <label
+          htmlFor="research-topic"
+          className="mb-2 block text-[13px] font-medium text-ink"
+        >
+          Study guide topic
         </label>
         <div className="flex flex-col gap-3 sm:flex-row">
           <input
+            id="research-topic"
             type="text"
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
-            placeholder="e.g. Dynamic Programming, Transformer Architecture, ACID Transactions..."
-            className="edu-input flex-1 px-4 py-3 text-sm placeholder:text-muted"
+            placeholder="e.g. Dynamic programming, database indexing, transformers"
+            className="field flex-1 px-3.5 py-2.5 text-sm"
           />
           <button
             type="submit"
             disabled={loading || !topic.trim()}
-            className="edu-btn flex items-center justify-center gap-2 px-6 py-3 text-sm"
+            className="btn-primary flex items-center justify-center gap-2 px-5 py-2.5 text-sm whitespace-nowrap"
           >
             {loading ? (
               <>
-                <Loader2 className="h-4 w-4 animate-spin" /> Researching...
+                <Loader2 className="h-4 w-4 animate-spin" />
+                Generating
               </>
             ) : (
               <>
-                Generate Guide <ArrowRight className="h-4 w-4" />
+                Generate guide
+                <ArrowRight className="h-4 w-4" />
               </>
             )}
           </button>
         </div>
-        {error && (
-          <p className="mt-3 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-300">
-            {error}
-          </p>
-        )}
+        {error && <p className="alert-error mt-3 px-3 py-2 text-xs">{error}</p>}
       </form>
 
       {studyGuide && (
-        <div className="edu-card edu-markdown mb-10 p-6 sm:p-8">
-          <div className="mb-4 flex items-center justify-between border-b border-accent/15 pb-3">
-            <span className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
-              Study Guide · {topic}
-            </span>
+        <article className="panel prose-doc mb-10 p-6 sm:p-8">
+          <div className="mb-4 flex items-center justify-between border-b border-line pb-3">
+            <span className="text-sm font-medium text-ink">{topic}</span>
+            <span className="font-mono text-xs text-muted">Study guide</span>
           </div>
           <ReactMarkdown>{studyGuide}</ReactMarkdown>
-        </div>
+        </article>
       )}
 
       <div className="grid gap-4 md:grid-cols-3">
         <button
           onClick={() => onNavigate("technical")}
-          className="edu-card group p-6 text-left transition hover:border-accent/40"
+          className="panel group flex flex-col justify-between p-5 text-left transition-colors hover:border-line-strong hover:bg-elevated/60"
         >
-          <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
-            Agent 02
+          <div>
+            <Code2 className="mb-4 h-5 w-5 text-secondary" strokeWidth={1.6} />
+            <h2 className="text-[15px] font-medium text-ink">
+              Technical interview
+            </h2>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-secondary">
+              Timed coding problems generated for your target role with code
+              evaluation and complexity feedback.
+            </p>
           </div>
-          <div className="mt-1.5 text-lg font-semibold text-[#e8f4f6]">
-            Technical Interview
-          </div>
-          <p className="mt-1 text-sm text-[#8eb8c0]">
-            Dynamically generated coding questions, live timer, instant code
-            review, complexity analysis, and final report.
-          </p>
-          <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-accent">
-            Launch session{" "}
-            <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" />
+          <div className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-medium text-ink">
+            Open
+            <ArrowRight className="h-3.5 w-3.5 text-muted transition-transform group-hover:translate-x-0.5" />
           </div>
         </button>
 
         <button
           onClick={() => onNavigate("hr")}
-          className="edu-card group p-6 text-left transition hover:border-accent/40"
+          className="panel group flex flex-col justify-between p-5 text-left transition-colors hover:border-line-strong hover:bg-elevated/60"
         >
-          <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
-            Agent 03
+          <div>
+            <Briefcase className="mb-4 h-5 w-5 text-secondary" strokeWidth={1.6} />
+            <h2 className="text-[15px] font-medium text-ink">HR interview</h2>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-secondary">
+              Multi-turn behavioral interview tailored to your experience level,
+              ending with structured feedback.
+            </p>
           </div>
-          <div className="mt-1.5 text-lg font-semibold text-[#e8f4f6]">
-            HR Interview Simulator
-          </div>
-          <p className="mt-1 text-sm text-[#8eb8c0]">
-            Realistic multi-turn behavioral interview tailored to your role and
-            experience, ending with actionable feedback.
-          </p>
-          <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-accent">
-            Start interview{" "}
-            <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" />
+          <div className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-medium text-ink">
+            Open
+            <ArrowRight className="h-3.5 w-3.5 text-muted transition-transform group-hover:translate-x-0.5" />
           </div>
         </button>
 
         <button
           onClick={() => onNavigate("resume")}
-          className="edu-card group p-6 text-left transition hover:border-accent/40"
+          className="panel group flex flex-col justify-between p-5 text-left transition-colors hover:border-line-strong hover:bg-elevated/60"
         >
-          <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
-            Agent 04
+          <div>
+            <FileText className="mb-4 h-5 w-5 text-secondary" strokeWidth={1.6} />
+            <h2 className="text-[15px] font-medium text-ink">Resume builder</h2>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-secondary">
+              Single-page ATS navy serif format with live A4 preview, optional
+              AI tailoring, and clean PDF export.
+            </p>
           </div>
-          <div className="mt-1.5 text-lg font-semibold text-[#e8f4f6]">
-            Resume Builder
-          </div>
-          <p className="mt-1 text-sm text-[#8eb8c0]">
-            Classic ATS-friendly navy serif template with live preview, AI
-            tailoring, and single-page PDF export.
-          </p>
-          <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-accent">
-            Build resume{" "}
-            <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" />
+          <div className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-medium text-ink">
+            Open
+            <ArrowRight className="h-3.5 w-3.5 text-muted transition-transform group-hover:translate-x-0.5" />
           </div>
         </button>
       </div>

@@ -5,95 +5,147 @@
 @layer base {
   html,
   body {
-    background-color: #060d10;
-    color: #e0eef2;
-    font-family: "Sora", sans-serif;
+    background-color: #0a0a0c;
+    color: #f4f4f5;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  select option {
+    background-color: #18181b;
+    color: #f4f4f5;
   }
 }
 
-.edu-card {
-  background: rgba(8, 22, 26, 0.85);
-  border: 1px solid rgba(0, 210, 180, 0.14);
-  border-radius: 14px;
+.panel {
+  background-color: #111114;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
 }
 
-.edu-input {
-  background: rgba(10, 26, 30, 0.92);
-  border: 1px solid rgba(0, 210, 180, 0.2);
-  border-radius: 10px;
-  color: #e0eef2;
+.field {
+  background-color: #0a0a0c;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #f4f4f5;
   outline: none;
-  transition: border-color 0.15s ease;
+  transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.edu-input:focus {
-  border-color: #00d4b4;
+.field::placeholder {
+  color: #71717a;
 }
 
-.edu-btn {
-  background: #00d4b4;
-  color: #060d10;
-  font-weight: 600;
-  border-radius: 10px;
-  transition: opacity 0.15s ease, transform 0.15s ease;
+.field:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
 }
 
-.edu-btn:hover:not(:disabled) {
-  opacity: 0.92;
-  transform: translateY(-1px);
+.btn-primary {
+  background-color: #f4f4f5;
+  color: #09090b;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.edu-btn:disabled {
+.btn-primary:hover:not(:disabled) {
+  background-color: #e4e4e7;
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.btn-primary:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
-.edu-markdown h1,
-.edu-markdown h2,
-.edu-markdown h3 {
-  color: #e8f4f6;
+.btn-secondary {
+  background-color: #18181b;
+  color: #f4f4f5;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-weight: 500;
+  border-radius: 8px;
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #27272a;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.alert-error {
+  background-color: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: #fca5a5;
+  border-radius: 8px;
+}
+
+.alert-info {
+  background-color: rgba(59, 130, 246, 0.08);
+  border: 1px solid rgba(59, 130, 246, 0.24);
+  color: #93c5fd;
+  border-radius: 8px;
+}
+
+.prose-doc h1,
+.prose-doc h2,
+.prose-doc h3 {
+  color: #f4f4f5;
   font-weight: 600;
-  margin-top: 1.25rem;
+  margin-top: 1.5rem;
   margin-bottom: 0.5rem;
+  letter-spacing: -0.015em;
 }
 
-.edu-markdown h2 {
-  font-size: 1.15rem;
-  color: #00d4b4;
-  border-bottom: 1px solid rgba(0, 210, 180, 0.14);
-  padding-bottom: 0.35rem;
+.prose-doc h2 {
+  font-size: 1.05rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 0.4rem;
 }
 
-.edu-markdown p,
-.edu-markdown li {
-  color: #cfe3e8;
+.prose-doc p,
+.prose-doc li {
+  color: #d4d4d8;
+  font-size: 0.925rem;
   line-height: 1.7;
 }
 
-.edu-markdown ul,
-.edu-markdown ol {
+.prose-doc ul,
+.prose-doc ol {
   padding-left: 1.4rem;
   margin: 0.5rem 0;
 }
 
-.edu-markdown ul {
+.prose-doc ul {
   list-style: disc;
 }
 
-.edu-markdown ol {
+.prose-doc ol {
   list-style: decimal;
 }
 
-.edu-markdown code {
-  font-family: "DM Mono", monospace;
-  background: rgba(0, 210, 180, 0.1);
-  color: #8af5e3;
+.prose-doc code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e4e4e7;
   padding: 0.1rem 0.35rem;
   border-radius: 4px;
-  font-size: 0.88em;
+  font-size: 0.85em;
 }
 
-/* ── Classic ATS Navy Resume Sheet (matches reference PDF) ── */
+/* ── Classic ATS Navy Serif Resume Sheet (matches reference PDF) ── */
 .resume-sheet {
   font-family: "Times New Roman", Times, Georgia, serif;
   color: #111827;
@@ -104,7 +156,8 @@
   padding: 0.42in 0.5in;
   line-height: 1.28;
   font-size: 9.8pt;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  border-radius: 2px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 
 .resume-sheet a {
@@ -163,10 +216,10 @@
 
   .resume-sheet {
     box-shadow: none !important;
+    border-radius: 0 !important;
     padding: 0 !important;
     margin: 0 !important;
     max-width: none !important;
     width: 100% !important;
   }
 }
-
