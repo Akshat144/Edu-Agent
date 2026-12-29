@@ -196,12 +196,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
     <div className="reveal-wrapper bg-cream text-ink">
       {/* Card 1 (z-index: 4): Hero — pure full-screen on mobile; desktop includes clean redesigned stats bar */}
       <div className="reveal-slot">
-        <section className="reveal-card hero-gradient flex flex-col justify-between overflow-hidden rounded-b-[36px] pt-[92px] pb-8 sm:rounded-b-[64px] sm:pt-28 sm:pb-10 lg:rounded-b-[88px] lg:pt-24 lg:pb-8">
+        <section className="reveal-card hero-gradient flex flex-col justify-between overflow-hidden rounded-b-[36px] pt-[92px] pb-8 sm:rounded-b-[64px] sm:pt-28 sm:pb-10 lg:rounded-b-[72px] lg:pt-20 lg:pb-5">
           <HeroBackgroundArcs />
 
-          <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-6 px-6 sm:px-8 lg:grid-cols-[1.06fr_0.94fr]">
+          <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-6 px-6 sm:px-8 lg:min-h-0 lg:grid-cols-[1.06fr_0.94fr]">
             <div className="order-2 py-2 text-center lg:order-1 lg:text-left">
-              <h1 className="animate-drop delay-100 font-display text-[38px] font-normal leading-[1.08] tracking-[-0.01em] text-white sm:text-[48px] lg:text-[58px]">
+              <h1 className="animate-drop delay-100 font-display text-[38px] font-normal leading-[1.08] tracking-[-0.01em] text-white sm:text-[48px] lg:text-[clamp(42px,6vh,58px)]">
                 Your next big
                 <br className="hidden sm:inline" /> idea starts here
               </h1>
@@ -209,7 +209,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 The ideal workspace to research topics, crack interviews, and
                 build clean ATS resumes.
               </p>
-              <div className="animate-drop delay-300 mt-6 sm:mt-7">
+              <div className="animate-drop delay-300 mt-6 sm:mt-7 lg:mt-5">
                 <a
                   href="#features"
                   className="btn-peach inline-flex items-center px-10 py-3.5 text-[15px] uppercase"
@@ -219,16 +219,16 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </div>
             </div>
 
-            <HeroIllustrationScene className="order-1 flex justify-center lg:order-2 lg:justify-end [&>div]:max-w-[270px] sm:[&>div]:max-w-[330px] lg:[&>div]:max-w-[400px]" />
+            <HeroIllustrationScene className="order-1 flex justify-center lg:order-2 lg:justify-end [&>div]:max-w-[270px] sm:[&>div]:max-w-[330px] lg:[&>div]:max-w-[clamp(240px,36vh,390px)]" />
           </div>
 
           {/* Redesigned clean stats card on desktop (moved to Card 2 on mobile) */}
           <div
-            className={`relative z-10 mx-auto mt-4 hidden w-full max-w-6xl px-8 transition-opacity duration-300 lg:block ${
+            className={`relative z-10 mx-auto mt-3 hidden w-full max-w-6xl shrink-0 px-8 transition-opacity duration-300 lg:block ${
               statsVisible ? "opacity-100" : "opacity-0"
             }`}
           >
-            <div className="rounded-[36px] border border-white/60 bg-[#f8f0e8] px-10 py-7 shadow-[0_14px_40px_rgba(22,60,72,0.08)]">
+            <div className="rounded-[32px] border border-white/60 bg-[#f8f0e8] px-8 py-5 shadow-[0_14px_40px_rgba(22,60,72,0.08)]">
               <div className="grid grid-cols-3 divide-x divide-dashed divide-line-strong">
                 {[
                   {
@@ -258,10 +258,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 ].map((item, idx) => (
                   <div
                     key={idx}
-                    className="flex flex-col items-center px-6 text-center"
+                    className="flex flex-col items-center px-5 text-center"
                   >
                     <div className="flex items-baseline gap-2.5">
-                      <span className="font-display text-[44px] leading-none tracking-tight text-teal">
+                      <span className="font-display text-[38px] leading-none tracking-tight text-teal">
                         <CountNumber
                           target={item.target}
                           prefix={item.prefix}
@@ -275,10 +275,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       </span>
                     </div>
                     <span
-                      className="mt-2.5 h-0.5 w-8 rounded-full bg-peach"
+                      className="mt-2 h-0.5 w-8 rounded-full bg-peach"
                       aria-hidden="true"
                     />
-                    <p className="mt-2 max-w-[220px] text-[13px] leading-snug text-secondary">
+                    <p className="mt-1.5 max-w-[220px] text-[12.5px] leading-snug text-secondary">
                       {item.text}
                     </p>
                   </div>
@@ -415,22 +415,22 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </section>
       </div>
 
-      {/* Card 3 (z-index: 2): Feature Cards — larger roomier cards on mobile, crisp regenerated art */}
+      {/* Card 3 (z-index: 2): Feature Cards — larger roomier cards on mobile & tall 78vh on laptop */}
       <div id="features" ref={cardsSlotRef} className="reveal-slot">
-        <section className="reveal-card reveal-card-static band-gradient-reverse flex flex-col justify-start overflow-hidden rounded-b-[28px] px-5 py-10 sm:rounded-b-[64px] sm:px-8 lg:justify-end lg:rounded-b-[88px] lg:pt-20 lg:pb-0">
+        <section className="reveal-card reveal-card-static band-gradient-reverse flex flex-col justify-start overflow-hidden rounded-b-[28px] px-5 py-10 sm:rounded-b-[64px] sm:px-8 lg:justify-end lg:rounded-b-[88px] lg:pt-14 lg:pb-0">
           <div className="relative mx-auto w-full max-w-6xl">
             <div className="grid gap-4 md:grid-cols-3 md:gap-7">
               {FEATURE_CARDS.map((card) => (
                 <button
                   key={card.id}
                   onClick={() => onNavigate(card.id)}
-                  className="relative flex min-h-[210px] flex-col justify-between rounded-[24px] bg-[#f8f0e8] p-6 text-left shadow-[0_14px_38px_rgba(22,60,72,0.12)] sm:p-7 lg:min-h-[70vh] lg:rounded-b-none lg:p-8"
+                  className="relative flex min-h-[210px] flex-col justify-between rounded-[24px] bg-[#f8f0e8] p-6 text-left shadow-[0_14px_38px_rgba(22,60,72,0.12)] sm:p-7 lg:min-h-[78vh] lg:rounded-b-none lg:p-9"
                 >
                   <div className="relative z-10 pr-24 md:pr-0">
                     <span className="font-condensed text-[13px] font-semibold uppercase tracking-[0.08em] text-secondary sm:text-[15px]">
                       {card.tag}
                     </span>
-                    <h3 className="mt-1.5 text-[20px] font-semibold leading-snug text-ink sm:mt-2 sm:text-[22px] lg:mt-3 lg:text-[24px]">
+                    <h3 className="mt-1.5 text-[20px] font-semibold leading-snug text-ink sm:mt-2 sm:text-[22px] lg:mt-3 lg:text-[25px]">
                       {card.title}
                     </h3>
                     <p className="mt-2 text-[13.5px] leading-relaxed text-secondary sm:mt-3 sm:text-[14px] lg:mt-4">
@@ -445,7 +445,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     </span>
                     <div
                       style={{ transitionDelay: "130ms" }}
-                      className={`card-art-up -mr-2 -mb-2 lg:-mr-3 lg:-mb-3 ${
+                      className={`card-art-up ${
                         cardArtVisible ? "is-visible" : ""
                       }`}
                     >
