@@ -32,6 +32,46 @@ function useReveal<T extends HTMLElement>(threshold = 0.08) {
   return { ref, visible };
 }
 
+function useUncoverProgress<T extends HTMLElement>(
+  startRatio = 0.98,
+  endRatio = 0.28
+) {
+  const ref = useRef<T | null>(null);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    let raf = 0;
+
+    const update = () => {
+      raf = 0;
+      const el = ref.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      const start = vh * startRatio;
+      const end = vh * endRatio;
+      const raw = (start - rect.top) / Math.max(1, start - end);
+      const clamped = Math.max(0, Math.min(1, raw));
+      setProgress(clamped);
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [startRatio, endRatio]);
+
+  return { ref, progress };
+}
+
 function CountNumber({
   target,
   prefix = ".",
@@ -156,9 +196,26 @@ const FEATURE_CARDS: Array<{
 
 export function HomePage({ onNavigate }: HomePageProps) {
   const stats = useReveal<HTMLDivElement>();
-  const syllabus = useReveal<HTMLElement>();
-  const cards = useReveal<HTMLElement>(0.38);
+  const syllabus = useReveal<HTMLElement>(0.05);
+  const cards = useReveal<HTMLElement>(0.1);
   const cta = useReveal<HTMLElement>(0.35);
+
+  const syllabusUncover = useUncoverProgress<HTMLElement>(0.95, 0.2);
+  const cardsUncover = useUncoverProgress<HTMLElement>(0.98, 0.35);
+
+  const setSyllabusRef = (node: HTMLElement | null) => {
+    syllabus.ref.current = node;
+    syllabusUncover.ref.current = node;
+  };
+
+  const setCardsRef = (node: HTMLElement | null) => {
+    cards.ref.current = node;
+    cardsUncover.ref.current = node;
+  };
+
+  const womanOffset = Math.round((1 - syllabusUncover.progress) * -170);
+  const syllabusTextOffset = Math.round((1 - syllabusUncover.progress) * -95);
+  const cardsOffset = Math.round((1 - cardsUncover.progress) * -110);
 
   return (
     <div className="bg-cream text-ink">
@@ -254,13 +311,16 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
       {/* 3. Syllabus / Sticky Woman Clicking Tablet + Scrolling Zig-Zag Steps */}
       <section
-        ref={syllabus.ref}
-        className="relative z-20 -mt-[120px] rounded-b-[88px] bg-cream pt-[52px] pb-24 [overflow-x:clip] sm:-mt-[168px] sm:rounded-b-[116px] sm:pt-[64px] sm:pb-28"
+        ref={setSyllabusRef}
+        className="relative z-20 -mt-[88px] rounded-b-[88px] bg-cream pt-[128px] pb-24 [overflow-x:clip] sm:-mt-[116px] sm:rounded-b-[116px] sm:pt-[168px] sm:pb-28"
       >
         <div className="mx-auto grid max-w-6xl items-start gap-14 px-5 sm:px-8 lg:grid-cols-[0.88fr_1.12fr] lg:gap-24">
-          {/* Sticky animated woman: stays pinned in view while the steps scroll past */}
+          {/* Sticky animated woman: starts deeper behind the upper sheet and uncovers downward on scroll */}
           <div className="relative flex justify-center lg:sticky lg:top-28 lg:justify-start lg:self-start">
-            <div className="relative w-full max-w-[460px]">
+            <div
+              style={{ transform: `translateY(${womanOffset}px)` }}
+              className="relative w-full max-w-[460px] will-change-transform"
+            >
               <img
                 src="/assets/syllabus-woman-up.png"
                 alt="Learner raising hand toward tablet"
@@ -275,7 +335,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </div>
           </div>
 
-          <div>
+          <div
+            style={{ transform: `translateY(${syllabusTextOffset}px)` }}
+            className="will-change-transform"
+          >
             <h2 className="mb-10 flex flex-wrap gap-x-3 font-display text-[38px] font-normal tracking-[-0.01em] text-ink sm:text-[48px]">
               {["How", "EduAgent", "works"].map((word, wi) => (
                 <span
@@ -379,16 +442,19 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {/* 4. Tall Feature Cards uncovering from behind the rounded Syllabus sheet */}
       <section
         id="features"
-        ref={cards.ref}
-        className="band-gradient-reverse relative z-10 -mt-[112px] overflow-hidden rounded-b-[72px] px-5 pt-[52px] pb-0 sm:-mt-[148px] sm:rounded-b-[96px] sm:px-8 sm:pt-[68px]"
+        ref={setCardsRef}
+        className="band-gradient-reverse relative z-10 -mt-[88px] overflow-hidden rounded-b-[72px] px-5 pt-[128px] pb-0 sm:-mt-[116px] sm:rounded-b-[96px] sm:px-8 sm:pt-[156px]"
       >
-        <div className="relative mx-auto max-w-6xl">
+        <div
+          style={{ transform: `translateY(${cardsOffset}px)` }}
+          className="relative mx-auto max-w-6xl will-change-transform"
+        >
           <div className="grid gap-7 md:grid-cols-3">
             {FEATURE_CARDS.map((card, i) => (
               <button
                 key={card.id}
                 onClick={() => onNavigate(card.id)}
-                style={{ transitionDelay: `${i * 110}ms` }}
+                style={{ transitionDelay: `${i * 90}ms` }}
                 className={`feature-card-fill reveal-up group relative flex min-h-[480px] flex-col justify-between rounded-t-[24px] rounded-b-none p-8 text-left shadow-[0_14px_38px_rgba(22,60,72,0.12)] ${
                   cards.visible ? "is-visible" : ""
                 }`}
@@ -411,7 +477,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
                   <div
-                    style={{ transitionDelay: `${420 + i * 150}ms` }}
+                    style={{ transitionDelay: `${200 + i * 110}ms` }}
                     className={`card-art-up -mr-4 -mb-4 ${cards.visible ? "is-visible" : ""}`}
                   >
                     <img
