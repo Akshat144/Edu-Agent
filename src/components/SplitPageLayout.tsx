@@ -40,6 +40,24 @@ export function HeroBackgroundArcs() {
   );
 }
 
+export function HeroManAnimation({ className = "" }: { className?: string }) {
+  return (
+    <div className={`relative ${className}`}>
+      <img
+        src="/assets/hero-man.png"
+        alt="Student working on a laptop"
+        className="man-frame-a relative z-0 block w-full select-none object-contain"
+      />
+      <img
+        src="/assets/hero-man-folded.png"
+        alt=""
+        aria-hidden="true"
+        className="man-frame-b absolute inset-0 z-0 block w-full select-none object-contain"
+      />
+    </div>
+  );
+}
+
 export function HeroIllustrationScene({ className = "" }: { className?: string }) {
   return (
     <div className={`relative items-end justify-end ${className}`}>
@@ -55,11 +73,7 @@ export function HeroIllustrationScene({ className = "" }: { className?: string }
       />
       <div className="animate-man relative w-full max-w-[390px] xl:max-w-[430px]">
         <OrbitPlanets className="absolute left-[13%] top-[12%] z-20 h-[60px] w-[60px]" />
-        <img
-          src="/assets/hero-man.png"
-          alt="Student working on a laptop"
-          className="relative z-0 block w-full select-none object-contain"
-        />
+        <HeroManAnimation />
       </div>
     </div>
   );

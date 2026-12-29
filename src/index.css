@@ -385,6 +385,27 @@
   animation: tabletFrameB 2.6s steps(1, end) infinite;
 }
 
+/* ── Hero man folding elbow in a natural talking gesture (locked 0px shift) ── */
+@keyframes manFrameA {
+  0%, 44% { opacity: 1; }
+  48%, 94% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes manFrameB {
+  0%, 44% { opacity: 0; }
+  48%, 94% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.man-frame-a {
+  animation: manFrameA 2.4s steps(1, end) infinite;
+}
+
+.man-frame-b {
+  animation: manFrameB 2.4s steps(1, end) infinite;
+}
+
 /* ── Scroll reveal section transitions ── */
 .reveal-down {
   opacity: 0;

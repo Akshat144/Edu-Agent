@@ -4,6 +4,7 @@ import { BrandMark } from "../components/Navbar";
 import {
   HeroBackgroundArcs,
   HeroIllustrationScene,
+  HeroManAnimation,
   OrbitPlanets,
 } from "../components/SplitPageLayout";
 import type { PageId } from "../types";
@@ -371,12 +372,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
                 {/* Compact illustrated card accent visible on tablet */}
                 <div className="hidden shrink-0 flex-col items-center rounded-t-2xl border border-b-0 border-white/25 bg-teal/70 px-2.5 pt-2.5 pb-1 shadow-lg sm:flex lg:hidden">
-                  <img
-                    src="/assets/hero-man.png"
-                    alt=""
-                    aria-hidden="true"
-                    className="w-24 select-none object-contain"
-                  />
+                  <HeroManAnimation className="w-24" />
                 </div>
               </div>
 
@@ -450,11 +446,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <div className="relative z-10 flex w-[265px] flex-col justify-between rounded-t-[28px] border border-b-0 border-ink/40 bg-teal px-5 pt-6 pb-5">
                 <div className="animate-man relative mx-auto mb-3 w-44">
                   <OrbitPlanets className="absolute left-[10%] top-[2%] z-20 h-9 w-9" />
-                  <img
-                    src="/assets/hero-man.png"
-                    alt="Student working on a laptop"
-                    className="block w-full select-none object-contain"
-                  />
+                  <HeroManAnimation />
                 </div>
                 <div>
                   <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/90">
