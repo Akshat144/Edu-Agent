@@ -443,13 +443,22 @@
 .reveal-slot:nth-child(4) {
   z-index: 1;
   margin-top: -100vh;
-  height: 200vh;
+  height: calc(100vh + 460px);
+  display: flex;
+  align-items: flex-end;
 }
 
 .reveal-card {
   position: sticky;
   top: 0;
   height: 100vh;
+  width: 100%;
+}
+
+.reveal-card-footer {
+  position: sticky;
+  bottom: 0;
+  height: 460px;
   width: 100%;
 }
 

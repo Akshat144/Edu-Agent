@@ -53,9 +53,11 @@ async function requestGemini(
 }
 
 export async function callGemini(env: Env, prompt: string): Promise<string> {
-  const apiKey = env.GEMINI_API_KEY;
+  const apiKey = env.GEMINI_API_KEY?.trim();
   if (!apiKey) {
-    throw new Error("Missing GEMINI_API_KEY secret in Cloudflare settings.");
+    throw new Error(
+      "Missing GEMINI_API_KEY secret in Cloudflare settings. Ensure it is set under Runtime variables and secrets (Production and Previews Base if using a preview URL) and redeploy."
+    );
   }
 
   const preferred = env.GEMINI_MODEL?.trim() || DEFAULT_MODEL;

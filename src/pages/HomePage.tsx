@@ -401,11 +401,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </section>
       </div>
 
-      {/* Card 4 (z-index: 1): Footer / Closing Brand Band — retains footer animations */}
+      {/* Card 4 (z-index: 1): Footer / Closing Brand Band — natural card height + top space */}
       <div className="reveal-slot">
         <section
           ref={cta.ref}
-          className="reveal-card hero-gradient flex items-end overflow-hidden px-5 pb-0 sm:px-10"
+          className="reveal-card-footer hero-gradient flex items-end overflow-hidden px-5 pt-16 pb-0 sm:px-10 sm:pt-20"
         >
           <div className="relative mx-auto grid w-full max-w-6xl items-end gap-10 lg:grid-cols-[1.05fr_0.95fr]">
             <div
