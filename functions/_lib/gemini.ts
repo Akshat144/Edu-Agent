@@ -35,25 +35,45 @@ function shouldFallback(status: number, message: string): boolean {
   );
 }
 
+const REQUEST_TIMEOUT_MS = 12000;
+
 async function requestGemini(
   apiKey: string,
   model: string,
-  prompt: string
+  prompt: string,
+  jsonMode = false
 ): Promise<Response> {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
     model
   )}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
-  return fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+  try {
+    const body: Record<string, unknown> = {
       contents: [{ parts: [{ text: prompt }] }],
-    }),
-  });
+    };
+    if (jsonMode) {
+      body.generationConfig = { responseMimeType: "application/json" };
+    }
+
+    return await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: controller.signal,
+    });
+  } finally {
+    clearTimeout(timeoutId);
+  }
 }
 
-export async function callGemini(env: Env, prompt: string): Promise<string> {
+export async function callGemini(
+  env: Env,
+  prompt: string,
+  options?: { jsonMode?: boolean }
+): Promise<string> {
   const apiKey = env.GEMINI_API_KEY?.trim();
   if (!apiKey) {
     throw new Error(
@@ -68,7 +88,19 @@ export async function callGemini(env: Env, prompt: string): Promise<string> {
   let lastMessage = "Gemini API request failed.";
 
   for (const model of modelsToTry) {
-    const res = await requestGemini(apiKey, model, prompt);
+    let res: Response;
+    try {
+      res = await requestGemini(apiKey, model, prompt, Boolean(options?.jsonMode));
+    } catch (err) {
+      const isTimeout = err instanceof Error && err.name === "AbortError";
+      lastStatus = isTimeout ? 504 : 500;
+      lastMessage = isTimeout
+        ? `Model ${model} timed out after ${REQUEST_TIMEOUT_MS / 1000}s.`
+        : err instanceof Error
+          ? err.message
+          : "Network error calling Gemini.";
+      continue;
+    }
 
     if (res.ok) {
       const data = (await res.json()) as {
@@ -95,9 +127,9 @@ export async function callGemini(env: Env, prompt: string): Promise<string> {
     }
   }
 
-  if (lastStatus === 503 || lastStatus === 429) {
+  if (lastStatus === 503 || lastStatus === 429 || lastStatus === 504) {
     throw new Error(
-      "Gemini is temporarily busy right now. Please wait a few seconds and try again."
+      "Gemini is taking too long or is busy right now. Please try again in a few seconds."
     );
   }
   throw new Error(lastMessage);

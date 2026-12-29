@@ -51,11 +51,14 @@ export function TechnicalPage() {
     if (!config.role.trim()) return;
     setLoading(true);
     setError("");
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 35000);
     try {
       const res = await fetch("/api/questions", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(config),
+        signal: controller.signal,
       });
       const data = (await res.json()) as { questions?: TechQuestion[]; error?: string };
       if (!res.ok || data.error || !data.questions?.length) {
@@ -73,8 +76,13 @@ export function TechnicalPage() {
       setRemainingSeconds(config.numQuestions * 10 * 60);
       setStage("interview");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to start interview.");
+      if (err instanceof Error && err.name === "AbortError") {
+        setError("Generating questions took too long. Please try again.");
+      } else {
+        setError(err instanceof Error ? err.message : "Failed to start interview.");
+      }
     } finally {
+      window.clearTimeout(timeoutId);
       setLoading(false);
     }
   }

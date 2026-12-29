@@ -31,7 +31,7 @@ Return ONLY a valid JSON array with no extra text. Each item must have exactly t
 - "constraints": list of 2-3 constraint strings
 - "test_cases": list of 3 objects with "input" and "expected" string keys`;
 
-    const raw = await callGemini(context.env, prompt);
+    const raw = await callGemini(context.env, prompt, { jsonMode: true });
     const questions = JSON.parse(stripJsonFences(raw));
 
     return jsonResponse({ questions });
