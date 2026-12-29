@@ -400,7 +400,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <section className="reveal-card reveal-card-static band-gradient-reverse flex flex-col justify-end overflow-hidden rounded-b-[56px] px-5 pt-20 pb-0 sm:rounded-b-[88px] sm:px-8">
           <div className="relative mx-auto w-full max-w-6xl">
             <div className="grid gap-7 md:grid-cols-3">
-              {FEATURE_CARDS.map((card, i) => (
+              {FEATURE_CARDS.map((card) => (
                 <button
                   key={card.id}
                   onClick={() => onNavigate(card.id)}
@@ -424,7 +424,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       <ArrowRight className="h-4 w-4" />
                     </span>
                     <div
-                      style={{ transitionDelay: `${260 + i * 160}ms` }}
+                      style={{ transitionDelay: "260ms" }}
                       className={`card-art-up -mr-4 -mb-4 ${
                         cardArtVisible ? "is-visible" : ""
                       }`}
