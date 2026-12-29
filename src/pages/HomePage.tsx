@@ -198,10 +198,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
   const stats = useReveal<HTMLDivElement>();
   const syllabus = useReveal<HTMLElement>(0.05);
   const cards = useReveal<HTMLElement>(0.1);
-  const cta = useReveal<HTMLElement>(0.35);
+  const cta = useReveal<HTMLElement>(0.2);
 
-  const syllabusUncover = useUncoverProgress<HTMLElement>(1.0, 0.08);
-  const cardsUncover = useUncoverProgress<HTMLElement>(1.0, 0.14);
+  const syllabusUncover = useUncoverProgress<HTMLElement>(1.0, 0.05);
+  const cardsUncover = useUncoverProgress<HTMLElement>(1.0, 0.12);
+  const ctaUncover = useUncoverProgress<HTMLElement>(1.0, 0.18);
 
   const setSyllabusRef = (node: HTMLElement | null) => {
     syllabus.ref.current = node;
@@ -213,9 +214,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
     cardsUncover.ref.current = node;
   };
 
-  const womanOffset = Math.round((1 - syllabusUncover.progress) * -250);
-  const syllabusTextOffset = Math.round((1 - syllabusUncover.progress) * -170);
-  const cardsOffset = Math.round((1 - cardsUncover.progress) * -200);
+  const setCtaRef = (node: HTMLElement | null) => {
+    cta.ref.current = node;
+    ctaUncover.ref.current = node;
+  };
+
+  const womanOffset = Math.round((1 - syllabusUncover.progress) * -420);
+  const syllabusTextOffset = Math.round((1 - syllabusUncover.progress) * -280);
+  const cardsOffset = Math.round((1 - cardsUncover.progress) * -420);
+  const ctaOffset = Math.round((1 - ctaUncover.progress) * -320);
 
   return (
     <div className="bg-cream text-ink">
@@ -495,10 +502,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
       {/* 5. Closing Brand Band uncovering from behind the rounded Feature Cards sheet */}
       <section
-        ref={cta.ref}
+        ref={setCtaRef}
         className="hero-gradient relative z-0 -mt-[72px] overflow-hidden px-5 pt-[132px] pb-0 sm:-mt-[96px] sm:px-10 sm:pt-[172px]"
       >
-        <div className="relative mx-auto grid max-w-6xl items-end gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+        <div
+          style={{ transform: `translateY(${ctaOffset}px)` }}
+          className="relative mx-auto grid max-w-6xl items-end gap-10 will-change-transform lg:grid-cols-[1.05fr_0.95fr]"
+        >
           <div
             className={`reveal-up flex flex-col items-start gap-6 py-16 sm:py-20 ${
               cta.visible ? "is-visible" : ""
