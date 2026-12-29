@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { CheckCircle2, Clock, Loader2, Play, RotateCcw } from "lucide-react";
-import { PageHeader } from "../components/PageHeader";
+import { SplitPageLayout } from "../components/SplitPageLayout";
 import type { CodeEvaluation, TechConfig, TechQuestion } from "../types";
 
 type Stage = "setup" | "interview" | "report";
@@ -131,19 +131,16 @@ export function TechnicalPage() {
 
   if (stage === "setup") {
     return (
-      <div className="hero-gradient min-h-screen pb-16">
-        <PageHeader
-          eyebrow="Technical Interview"
-          title="Configure your coding session"
-          subtitle="Enter a target role and difficulty to generate a fresh problem set with instant review."
-        />
-
-        <div className="relative z-10 mx-auto max-w-xl px-5 sm:px-8">
-          <form onSubmit={startInterview} className="panel space-y-5 p-6 sm:p-7">
+      <SplitPageLayout
+        eyebrow="Technical Interview"
+        title="Configure your coding session"
+        subtitle="Enter a target role and difficulty to generate a fresh problem set with instant review."
+      >
+        <form onSubmit={startInterview} className="space-y-4">
           <div>
             <label
               htmlFor="tech-role"
-              className="mb-1.5 block text-xs font-bold uppercase tracking-[0.1em] text-secondary"
+              className="mb-1.5 block font-condensed text-[13px] font-bold uppercase tracking-[0.08em] text-ink"
             >
               Target role
             </label>
@@ -157,11 +154,11 @@ export function TechnicalPage() {
             />
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-3">
             <div>
               <label
                 htmlFor="tech-difficulty"
-                className="mb-1.5 block text-xs font-bold uppercase tracking-[0.1em] text-secondary"
+                className="mb-1.5 block font-condensed text-[13px] font-bold uppercase tracking-[0.08em] text-ink"
               >
                 Difficulty
               </label>
@@ -186,7 +183,7 @@ export function TechnicalPage() {
             <div>
               <label
                 htmlFor="tech-language"
-                className="mb-1.5 block text-xs font-bold uppercase tracking-[0.1em] text-secondary"
+                className="mb-1.5 block font-condensed text-[13px] font-bold uppercase tracking-[0.08em] text-ink"
               >
                 Language
               </label>
@@ -207,7 +204,7 @@ export function TechnicalPage() {
             <div>
               <label
                 htmlFor="tech-count"
-                className="mb-1.5 block text-xs font-bold uppercase tracking-[0.1em] text-secondary"
+                className="mb-1.5 block font-condensed text-[13px] font-bold uppercase tracking-[0.08em] text-ink"
               >
                 Questions
               </label>
@@ -231,23 +228,24 @@ export function TechnicalPage() {
           <button
             type="submit"
             disabled={loading || !config.role.trim()}
-            className="btn-teal flex w-full items-center justify-center gap-2 py-3 text-xs uppercase tracking-[0.06em]"
+            className="btn-peach flex w-full items-center justify-center gap-2 py-3.5 text-[15px] uppercase"
           >
-            {loading ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" />
-                Generating questions
-              </>
-            ) : (
-              <>
-                <Play className="h-4 w-4" />
-                Start interview
-              </>
-            )}
+            <span className="inline-flex items-center gap-2">
+              {loading ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Generating questions
+                </>
+              ) : (
+                <>
+                  <Play className="h-4 w-4" />
+                  Start interview
+                </>
+              )}
+            </span>
           </button>
         </form>
-        </div>
-      </div>
+      </SplitPageLayout>
     );
   }
 

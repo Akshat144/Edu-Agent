@@ -440,6 +440,20 @@
   transform: translateX(0);
 }
 
+/* ── Upward appearing animation for bottom images inside feature cards ── */
+.card-art-up {
+  opacity: 0;
+  transform: translateY(52px);
+  transition:
+    opacity 760ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 820ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-art-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* ── Subtle inner-page header banner ── */
 .inner-hero-gradient {
   background: linear-gradient(112deg, #178098 0%, #3d98a5 48%, #d7c0b4 82%, #f3cbb7 100%);

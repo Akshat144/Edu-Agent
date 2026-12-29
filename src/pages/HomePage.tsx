@@ -437,11 +437,16 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     Read more
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
-                  <img
-                    src={card.art}
-                    alt={card.artAlt}
-                    className="pointer-events-none -mr-4 -mb-4 w-36 select-none object-contain transition-transform duration-300 group-hover:scale-105"
-                  />
+                  <div
+                    style={{ transitionDelay: `${220 + i * 120}ms` }}
+                    className={`card-art-up -mr-4 -mb-4 ${cards.visible ? "is-visible" : ""}`}
+                  >
+                    <img
+                      src={card.art}
+                      alt={card.artAlt}
+                      className="pointer-events-none w-36 select-none object-contain transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
                 </div>
               </button>
             ))}

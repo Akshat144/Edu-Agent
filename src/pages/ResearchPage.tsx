@@ -1,7 +1,7 @@
 import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { ArrowRight, Loader2 } from "lucide-react";
-import { PageHeader } from "../components/PageHeader";
+import { SplitPageLayout } from "../components/SplitPageLayout";
 
 interface ResearchPageProps {
   initialTopic?: string;
@@ -40,35 +40,50 @@ export function ResearchPage({ initialTopic = "" }: ResearchPageProps) {
   }
 
   return (
-    <div className="hero-gradient min-h-screen pb-16">
-      <PageHeader
-        eyebrow="Research Agent"
-        title="Generate a structured study guide"
-        subtitle="Enter any topic to get clear explanations, organized headers, and key takeaways."
-      />
-
-      <div className="relative z-10 mx-auto max-w-4xl px-5 sm:px-8">
-        <form onSubmit={handleResearch} className="panel mb-8 p-6 sm:p-7">
-        <label
-          htmlFor="research-topic"
-          className="mb-2 block text-xs font-bold uppercase tracking-[0.1em] text-secondary"
-        >
-          Topic
-        </label>
-        <div className="flex flex-col gap-3 sm:flex-row">
+    <SplitPageLayout
+      eyebrow="Research Agent"
+      title="Generate a structured study guide"
+      subtitle="Enter any topic to get clear explanations, organized headers, and key takeaways."
+      below={
+        studyGuide ? (
+          <article className="panel prose-doc p-6 sm:p-8">
+            <div className="mb-4 flex items-center justify-between border-b border-line pb-3">
+              <span className="text-sm font-bold text-ink">{topic}</span>
+              <span className="rounded-full bg-teal-soft px-3 py-1 font-mono text-[10px] font-semibold uppercase text-teal">
+                Study guide
+              </span>
+            </div>
+            <ReactMarkdown>{studyGuide}</ReactMarkdown>
+          </article>
+        ) : undefined
+      }
+    >
+      <form onSubmit={handleResearch} className="space-y-4">
+        <div>
+          <label
+            htmlFor="research-topic"
+            className="mb-1.5 block font-condensed text-[13px] font-bold uppercase tracking-[0.08em] text-ink"
+          >
+            Topic
+          </label>
           <input
             id="research-topic"
             type="text"
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
-            placeholder="e.g. Dynamic programming, database indexing, transformers"
-            className="field flex-1 px-4 py-3 text-sm"
+            placeholder="e.g. Dynamic programming, SQL joins"
+            className="field w-full px-4 py-3 text-sm"
           />
-          <button
-            type="submit"
-            disabled={loading || !topic.trim()}
-            className="btn-teal flex items-center justify-center gap-2 px-6 py-3 text-xs uppercase tracking-[0.06em] whitespace-nowrap"
-          >
+        </div>
+
+        {error && <p className="alert-error px-4 py-2.5 text-xs">{error}</p>}
+
+        <button
+          type="submit"
+          disabled={loading || !topic.trim()}
+          className="btn-peach flex w-full items-center justify-center gap-2 py-3.5 text-[15px] uppercase"
+        >
+          <span className="inline-flex items-center gap-2">
             {loading ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -80,23 +95,9 @@ export function ResearchPage({ initialTopic = "" }: ResearchPageProps) {
                 <ArrowRight className="h-4 w-4" />
               </>
             )}
-          </button>
-        </div>
-        {error && <p className="alert-error mt-3 px-4 py-2.5 text-xs">{error}</p>}
+          </span>
+        </button>
       </form>
-
-      {studyGuide && (
-        <article className="panel prose-doc p-6 sm:p-8">
-          <div className="mb-4 flex items-center justify-between border-b border-line pb-3">
-            <span className="text-sm font-bold text-ink">{topic}</span>
-            <span className="rounded-full bg-teal-soft px-3 py-1 font-mono text-[10px] font-semibold uppercase text-teal">
-              Study guide
-            </span>
-          </div>
-          <ReactMarkdown>{studyGuide}</ReactMarkdown>
-        </article>
-      )}
-      </div>
-    </div>
+    </SplitPageLayout>
   );
 }
