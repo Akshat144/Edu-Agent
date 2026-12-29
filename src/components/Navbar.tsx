@@ -36,7 +36,7 @@ export function BrandMark({
         <circle cx="25.5" cy="26.2" r="2.8" fill={fill} opacity="0.86" />
       </svg>
       <span
-        className={`${textSize} font-medium tracking-[-0.02em] ${
+        className={`${textSize} font-display font-normal tracking-[-0.01em] ${
           light ? "text-white" : "text-ink"
         }`}
       >

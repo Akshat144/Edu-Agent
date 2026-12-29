@@ -176,21 +176,21 @@ export function HomePage({ onNavigate }: HomePageProps) {
   return (
     <div className="bg-cream text-ink">
       {/* 1 + 2. Unified Hero + Numbers Section on ONE seamless gradient */}
-      <section className="hero-gradient relative overflow-hidden rounded-b-[56px] pt-24 pb-12 sm:pt-24 sm:pb-16">
-        <div className="relative mx-auto grid max-w-6xl items-end gap-8 px-5 sm:px-8 lg:grid-cols-[1.02fr_0.98fr]">
-          <div className="pb-10 lg:pb-16">
-            <h1 className="animate-drop delay-100 text-[40px] font-medium leading-[1.08] tracking-[-0.02em] text-white sm:text-[50px] lg:text-[58px]">
+      <section className="hero-gradient relative overflow-hidden rounded-b-[56px] pt-24 pb-12 sm:pt-28 sm:pb-16">
+        <div className="relative mx-auto grid max-w-6xl items-end gap-8 px-5 sm:px-8 lg:grid-cols-[1.06fr_0.94fr]">
+          <div className="self-start pt-4 pb-8 lg:pt-10 lg:pb-12">
+            <h1 className="animate-drop delay-100 font-display text-[44px] font-normal leading-[1.12] tracking-[-0.01em] text-white sm:text-[54px] lg:text-[62px]">
               Your next big
               <br className="hidden sm:inline" /> idea starts here
             </h1>
-            <p className="animate-drop delay-200 mt-4 max-w-md text-[16px] leading-relaxed text-white/95 sm:text-[18px]">
+            <p className="animate-drop delay-200 mt-5 max-w-md text-[16px] font-light leading-relaxed text-white/95 sm:text-[18px]">
               The ideal workspace to research topics, crack interviews, and
               build clean ATS resumes.
             </p>
-            <div className="animate-drop delay-300 mt-7">
+            <div className="animate-drop delay-300 mt-8">
               <a
                 href="#features"
-                className="btn-peach inline-flex items-center px-10 py-3.5 text-[15px] uppercase"
+                className="btn-peach inline-flex items-center px-11 py-4 text-[15px] uppercase"
               >
                 <span>Start for free</span>
               </a>
@@ -201,11 +201,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <img
               src="/assets/paper-plane.png"
               alt=""
-              className="animate-plane pointer-events-none absolute top-0 right-0 z-10 w-24 select-none sm:w-28"
+              className="animate-plane pointer-events-none absolute top-4 right-0 z-10 w-20 select-none sm:w-24"
             />
-            <div className="animate-man relative w-full max-w-[440px] sm:max-w-[490px] lg:max-w-[520px]">
-              {/* Live orbiting planets above the man's raised hand */}
-              <OrbitPlanets className="absolute left-[14%] top-[8%] z-20 h-16 w-16 sm:h-[74px] sm:w-[74px]" />
+            <div className="animate-man relative w-full max-w-[390px] sm:max-w-[430px] lg:max-w-[450px]">
+              {/* Live orbiting planets positioned right above the man's raised hand */}
+              <OrbitPlanets className="absolute left-[13%] top-[14%] z-20 h-14 w-14 sm:h-[64px] sm:w-[64px]" />
               <img
                 src="/assets/hero-man.png"
                 alt="Student working on a laptop"
@@ -215,7 +215,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
         </div>
 
-        {/* Numbers card sits seamlessly flush beneath the hero illustration */}
+        {/* Numbers card sits seamlessly beneath the hero illustration */}
         <div
           ref={stats.ref}
           className={`reveal-up relative z-10 mx-auto mt-0 max-w-6xl px-5 sm:px-8 ${
@@ -307,7 +307,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
 
           <div className={`reveal-down ${syllabus.visible ? "is-visible" : ""}`}>
-            <h2 className="mb-10 text-[36px] font-medium tracking-[-0.02em] text-ink sm:text-[46px]">
+            <h2 className="mb-10 font-display text-[38px] font-normal tracking-[-0.01em] text-ink sm:text-[48px]">
               How EduAgent works
             </h2>
 

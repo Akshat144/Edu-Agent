@@ -29,7 +29,7 @@ export function PageHeader({ eyebrow, title, subtitle, rightSlot }: PageHeaderPr
           <span className="font-condensed text-[13px] font-bold uppercase tracking-[0.14em] text-white/90">
             {eyebrow}
           </span>
-          <h1 className="mt-1.5 text-3xl font-medium tracking-[-0.02em] text-white sm:text-[42px] sm:leading-[1.12]">
+          <h1 className="mt-1.5 font-display text-3xl font-normal tracking-[-0.01em] text-white sm:text-[44px] sm:leading-[1.12]">
             {title}
           </h1>
           <p className="mt-2.5 text-sm leading-relaxed text-white/90 sm:text-[15px]">

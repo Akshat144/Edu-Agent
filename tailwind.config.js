@@ -20,6 +20,7 @@ export default {
       },
       fontFamily: {
         sans: ['"Poppins"', "system-ui", "-apple-system", "sans-serif"],
+        display: ['"Questrial"', '"Poppins"', "system-ui", "sans-serif"],
         condensed: ['"Barlow Condensed"', '"Poppins"', "sans-serif"],
         mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
       },
