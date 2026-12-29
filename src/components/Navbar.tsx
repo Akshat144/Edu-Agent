@@ -265,18 +265,18 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
           )}
         </div>
 
-        {/* Mobile nav */}
-        <div className="flex items-center gap-2 overflow-x-auto px-5 pb-3 md:hidden">
+        {/* Mobile nav: same underline tabs as desktop (no capsules) */}
+        <div className="flex items-center gap-6 overflow-x-auto px-5 pb-3 md:hidden">
           {NAV_LINKS.map(({ id, label }) => {
             const active = activePage === id;
             return (
               <button
                 key={id}
                 onClick={() => onNavigate(id)}
-                className={`shrink-0 rounded-full px-3.5 py-1 font-condensed text-xs font-bold tracking-[0.08em] ${
+                className={`shrink-0 border-b-2 pb-1 font-condensed text-[15px] font-semibold tracking-[0.07em] transition-colors ${
                   active
-                    ? "bg-white text-ink"
-                    : "border border-white/30 text-white"
+                    ? "border-white text-white"
+                    : "border-transparent text-white/90 hover:border-peach/70 hover:text-peach"
                 }`}
               >
                 {label}
