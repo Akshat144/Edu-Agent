@@ -640,9 +640,6 @@ export function ResumePage() {
 
         {/* Right: Live Printable Preview */}
         <div className="overflow-x-auto pb-8 print-only-full">
-          <div className="no-print mb-2 text-xs font-semibold text-muted">
-            Live A4 preview
-          </div>
           <ResumePreview data={resume} />
         </div>
         </div>
