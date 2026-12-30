@@ -268,7 +268,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
         </div>
 
         {/* Mobile nav: same underline tabs as desktop (no capsules) */}
-        <div className="flex items-center gap-5 overflow-x-auto px-4 pb-2 md:hidden">
+        <div className="flex items-center justify-center gap-5 overflow-x-auto px-4 pb-2 md:hidden">
           {NAV_LINKS.map(({ id, label }) => {
             const active = activePage === id;
             return (
