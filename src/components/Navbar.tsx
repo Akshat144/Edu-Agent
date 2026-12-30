@@ -210,7 +210,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
 
   return (
     <>
-      <header className="no-print absolute top-0 left-0 right-0 z-40 w-full bg-transparent">
+      <header className="no-print fixed top-0 left-0 right-0 z-40 w-full bg-transparent">
         <div className="animate-drop mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:h-20 sm:px-8">
           <button
             onClick={() => onNavigate("home")}

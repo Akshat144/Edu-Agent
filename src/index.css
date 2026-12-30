@@ -456,6 +456,7 @@
   }
 
   .reveal-card,
+  .reveal-card-syllabus,
   .reveal-card-footer {
     position: relative;
     width: 100%;
@@ -468,7 +469,7 @@
     min-height: 100svh;
   }
 
-  .reveal-slot:nth-child(2) .reveal-card {
+  .reveal-slot:nth-child(2) .reveal-card-syllabus {
     padding-top: 56px;
   }
 
@@ -488,7 +489,7 @@
 
   .reveal-slot:nth-child(2) {
     margin-top: -100vh;
-    height: 255vh;
+    height: auto;
   }
 
   .reveal-slot:nth-child(3) {
@@ -509,6 +510,12 @@
     height: 100vh;
     width: 100%;
     overflow: hidden;
+  }
+
+  .reveal-card-syllabus {
+    position: relative;
+    height: auto;
+    width: 100%;
   }
 
   .reveal-card-footer {

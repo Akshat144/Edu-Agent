@@ -124,7 +124,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       if (!el) return;
       const top = el.getBoundingClientRect().top;
       const vh = window.innerHeight || 1;
-      setCardArtVisible(top <= -vh * 0.25);
+      setCardArtVisible(top <= -vh * 0.1);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(check);
@@ -171,52 +171,54 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </section>
       </div>
 
-      {/* Card 2 (z-index: 3): Syllabus — zoomed-in woman + spacious step cards on mobile */}
+      {/* Card 2 (z-index: 3): Syllabus — woman stays static at bottom while enlarged text scrolls */}
       <div className="reveal-slot">
-        <section className="reveal-card reveal-card-static flex items-start rounded-b-[28px] bg-cream px-5 py-10 sm:rounded-b-[64px] sm:px-8 lg:items-center lg:rounded-b-[88px] lg:pt-16 lg:pb-8">
-          <div className="mx-auto grid w-full max-w-6xl items-center gap-6 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
-            <div className="flex justify-center rounded-3xl bg-peach/20 px-4 pt-4 pb-0 lg:justify-start lg:rounded-none lg:bg-transparent lg:p-0">
-              <div className="relative w-full max-w-[290px] sm:max-w-[360px] lg:max-w-[580px]">
-                <img
-                  src="/assets/syllabus-woman-up.png"
-                  alt="Learner raising hand toward tablet"
-                  className="woman-frame-a block w-full select-none object-contain"
-                />
-                <img
-                  src="/assets/syllabus-woman-click.png"
-                  alt=""
-                  aria-hidden="true"
-                  className="woman-frame-b absolute inset-0 block w-full select-none object-contain"
-                />
+        <section className="reveal-card-syllabus reveal-card-static flex items-start rounded-b-[28px] bg-cream px-5 py-10 sm:rounded-b-[64px] sm:px-8 lg:rounded-b-[88px] lg:py-0">
+          <div className="mx-auto grid w-full max-w-6xl items-center gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-stretch lg:gap-12">
+            <div className="flex justify-center rounded-3xl bg-peach/20 px-4 pt-4 pb-0 lg:block lg:rounded-none lg:bg-transparent lg:p-0">
+              <div className="relative w-full max-w-[290px] sm:max-w-[360px] lg:sticky lg:top-0 lg:flex lg:h-screen lg:max-w-none lg:items-end lg:justify-start lg:pointer-events-none">
+                <div className="relative w-full lg:max-w-[540px]">
+                  <img
+                    src="/assets/syllabus-woman-up.png"
+                    alt="Learner raising hand toward tablet"
+                    className="woman-frame-a block w-full select-none object-contain object-bottom lg:max-h-[82vh]"
+                  />
+                  <img
+                    src="/assets/syllabus-woman-click.png"
+                    alt=""
+                    aria-hidden="true"
+                    className="woman-frame-b absolute inset-0 block w-full select-none object-contain object-bottom lg:max-h-[82vh]"
+                  />
+                </div>
               </div>
             </div>
 
-            <div className="pb-4 lg:pb-0">
-              <h2 className="mb-4 font-display text-[30px] font-normal tracking-[-0.01em] text-ink sm:mb-5 sm:text-[38px] lg:mb-6 lg:text-[44px]">
+            <div className="relative z-10 pb-4 lg:pt-[calc(100vh+6rem)] lg:pb-[55vh]">
+              <h2 className="mb-6 font-display text-[34px] font-normal leading-[1.08] tracking-[-0.01em] text-ink sm:mb-8 sm:text-[44px] lg:mb-16 lg:text-[64px]">
                 How EduAgent works
               </h2>
 
-              <div className="relative space-y-3 lg:space-y-4">
+              <div className="relative space-y-5 lg:space-y-24">
                 {STEPS.map((step, i) => (
                   <div
                     key={step.num}
                     className={`relative ${
-                      step.offset ? "lg:pl-14" : "lg:pr-10"
+                      step.offset ? "lg:pl-12" : "lg:pr-8"
                     }`}
                   >
                     <button
                       onClick={() => onNavigate(step.page)}
-                      className="flex w-full items-center gap-4 rounded-2xl border border-line/80 bg-white px-4 py-3.5 text-left shadow-[0_6px_16px_rgba(22,60,72,0.06)] lg:items-start lg:gap-4 lg:border-0 lg:bg-transparent lg:p-1.5 lg:shadow-none"
+                      className="flex w-full items-center gap-4 rounded-2xl border border-line/80 bg-white px-4 py-4 text-left shadow-[0_6px_16px_rgba(22,60,72,0.06)] lg:items-start lg:gap-6 lg:border-0 lg:bg-transparent lg:p-2 lg:shadow-none"
                     >
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#368da1] font-condensed text-[15px] font-bold text-white lg:mt-0.5 lg:h-10 lg:w-10 lg:rounded-[48%_52%_58%_42%/52%_44%_56%_48%] lg:text-[14px]">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#368da1] font-condensed text-[16px] font-bold text-white lg:mt-1 lg:h-14 lg:w-14 lg:rounded-[48%_52%_58%_42%/52%_44%_56%_48%] lg:text-[24px]">
                         {step.num}
                       </span>
 
                       <div className="min-w-0 flex-1">
-                        <h3 className="text-[16px] font-semibold leading-snug text-ink lg:text-[18px]">
+                        <h3 className="text-[20px] font-semibold leading-[1.16] text-ink sm:text-[24px] lg:text-[36px]">
                           {step.title}
                         </h3>
-                        <p className="mt-1 max-w-md text-[13.5px] leading-relaxed text-secondary lg:text-[13px]">
+                        <p className="mt-2 max-w-xl text-[15px] leading-[1.45] text-secondary sm:text-[17px] lg:mt-3 lg:text-[26px]">
                           {step.description}
                         </p>
                       </div>
@@ -232,7 +234,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                         viewBox="0 0 80 96"
                         fill="none"
                         aria-hidden="true"
-                        className="pointer-events-none absolute -right-2 top-6 hidden h-20 w-14 text-[#368da1]/70 lg:block"
+                        className="pointer-events-none absolute -right-4 top-20 hidden h-24 w-16 text-[#368da1]/70 lg:block"
                       >
                         <path
                           d="M6 6 C68 12, 68 62, 42 88"
@@ -254,7 +256,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                         viewBox="0 0 80 96"
                         fill="none"
                         aria-hidden="true"
-                        className="pointer-events-none absolute -left-2 top-6 hidden h-20 w-14 text-[#368da1]/70 lg:block"
+                        className="pointer-events-none absolute -left-4 top-20 hidden h-24 w-16 text-[#368da1]/70 lg:block"
                       >
                         <path
                           d="M74 6 C12 12, 12 62, 38 88"
@@ -283,7 +285,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       <div id="features" ref={cardsSlotRef} className="reveal-slot">
         <section className="reveal-card reveal-card-static band-gradient-reverse flex flex-col justify-start overflow-hidden rounded-b-[28px] px-5 py-10 sm:rounded-b-[64px] sm:px-8 lg:justify-end lg:rounded-b-[88px] lg:pt-20 lg:pb-0">
           <div className="relative mx-auto w-full max-w-6xl">
-            <h2 className="mb-5 font-display text-[30px] font-normal leading-tight tracking-[-0.01em] text-ink sm:mb-6 sm:text-[38px] lg:mb-7 lg:text-[44px]">
+            <h2 className="mb-7 font-display text-[30px] font-normal leading-tight tracking-[-0.01em] text-white sm:mb-8 sm:text-[38px] lg:mb-12 lg:text-[44px]">
               Everything you need to prepare
             </h2>
             <div className="grid gap-4 md:grid-cols-3 md:gap-7">
@@ -311,7 +313,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       <ArrowRight className="h-4 w-4" />
                     </span>
                     <div
-                      style={{ transitionDelay: "130ms" }}
+                      style={{ transitionDelay: "0ms" }}
                       className={`card-art-up -mr-2 -mb-2 lg:-mr-4 lg:-mb-4 ${
                         cardArtVisible ? "is-visible" : ""
                       }`}
