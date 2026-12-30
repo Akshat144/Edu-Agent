@@ -40,25 +40,45 @@ export function HeroBackgroundArcs() {
   );
 }
 
-export function HeroManAnimation({ className = "" }: { className?: string }) {
+export function HeroManAnimation({
+  className = "",
+  handExtended,
+}: {
+  className?: string;
+  handExtended?: boolean;
+}) {
+  const scrollControlled = typeof handExtended === "boolean";
+
   return (
     <div className={`relative ${className}`}>
       <img
         src="/assets/hero-man.png"
         alt="Student working on a laptop"
-        className="man-frame-a relative z-0 block w-full select-none object-contain"
+        className={`${
+          scrollControlled ? "" : "man-frame-a "
+        }relative z-0 block w-full select-none object-contain`}
+        style={scrollControlled ? { opacity: handExtended ? 1 : 0 } : undefined}
       />
       <img
         src="/assets/hero-man-folded.png"
         alt=""
         aria-hidden="true"
-        className="man-frame-b absolute inset-0 z-0 block w-full select-none object-contain"
+        className={`${
+          scrollControlled ? "" : "man-frame-b "
+        }absolute inset-0 z-0 block w-full select-none object-contain`}
+        style={scrollControlled ? { opacity: handExtended ? 0 : 1 } : undefined}
       />
     </div>
   );
 }
 
-export function HeroIllustrationScene({ className = "" }: { className?: string }) {
+export function HeroIllustrationScene({
+  className = "",
+  handExtended,
+}: {
+  className?: string;
+  handExtended?: boolean;
+}) {
   return (
     <div className={`relative items-end justify-end ${className}`}>
       <span
@@ -73,7 +93,7 @@ export function HeroIllustrationScene({ className = "" }: { className?: string }
       />
       <div className="animate-man relative w-full max-w-[390px] xl:max-w-[430px]">
         <OrbitPlanets className="absolute left-[13%] top-[12%] z-20 h-[60px] w-[60px]" />
-        <HeroManAnimation />
+        <HeroManAnimation handExtended={handExtended} />
       </div>
     </div>
   );

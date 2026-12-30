@@ -107,7 +107,8 @@ const FEATURE_CARDS: Array<{
 export function HomePage({ onNavigate, navbar }: HomePageProps) {
   const cardsSlotRef = useRef<HTMLDivElement | null>(null);
   const ctaSlotRef = useRef<HTMLDivElement | null>(null);
-  const [cardArtVisible, setCardArtVisible] = useState(false);
+  const [cardArtProgress, setCardArtProgress] = useState(0);
+  const [heroHandExtended, setHeroHandExtended] = useState(false);
   const [footerProgress, setFooterProgress] = useState(0);
 
   useEffect(() => {
@@ -115,10 +116,12 @@ export function HomePage({ onNavigate, navbar }: HomePageProps) {
     const check = () => {
       raf = 0;
       const vh = window.innerHeight || 1;
+      setHeroHandExtended(window.scrollY >= vh * 0.14);
+
       const cardsEl = cardsSlotRef.current;
       if (cardsEl) {
         const top = cardsEl.getBoundingClientRect().top;
-        setCardArtVisible(top <= -vh * 0.1);
+        setCardArtProgress(clamp01(-top / (vh * 0.72)));
       }
 
       const footerEl = ctaSlotRef.current;
@@ -146,6 +149,7 @@ export function HomePage({ onNavigate, navbar }: HomePageProps) {
     };
   }, []);
 
+  const cardArtT = easeOutCubic(cardArtProgress);
   const footerTextT = easeOutCubic(segmentProgress(footerProgress, 0.04, 0.72));
   const leafLeftT = easeOutCubic(segmentProgress(footerProgress, 0.1, 0.78));
   const leafRightT = easeOutCubic(segmentProgress(footerProgress, 0.2, 0.85));
@@ -180,7 +184,10 @@ export function HomePage({ onNavigate, navbar }: HomePageProps) {
               </div>
             </div>
 
-            <HeroIllustrationScene className="order-1 flex justify-center lg:order-2 lg:justify-end [&>div]:max-w-[270px] sm:[&>div]:max-w-[330px] lg:[&>div]:max-w-[400px]" />
+            <HeroIllustrationScene
+              handExtended={heroHandExtended}
+              className="order-1 flex justify-center lg:order-2 lg:justify-end [&>div]:max-w-[270px] sm:[&>div]:max-w-[330px] lg:[&>div]:max-w-[400px]"
+            />
           </div>
         </section>
       </div>
@@ -327,10 +334,10 @@ export function HomePage({ onNavigate, navbar }: HomePageProps) {
                       <ArrowRight className="h-4 w-4" />
                     </span>
                     <div
-                      style={{ transitionDelay: "0ms" }}
-                      className={`card-art-up -mr-2 -mb-2 lg:-mr-4 lg:-mb-4 ${
-                        cardArtVisible ? "is-visible" : ""
-                      }`}
+                      style={
+                        { "--card-art-t": cardArtT } as React.CSSProperties
+                      }
+                      className="card-art-up -mr-2 -mb-2 lg:-mr-4 lg:-mb-4"
                     >
                       <img
                         src={card.art}

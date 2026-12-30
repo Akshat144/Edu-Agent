@@ -542,16 +542,9 @@
 
 @media (min-width: 1024px) {
   .card-art-up {
-    opacity: 0;
-    transform: translateY(56px);
-    transition:
-      opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .card-art-up.is-visible {
-    opacity: 1;
-    transform: translateY(0);
+    opacity: var(--card-art-t, 0);
+    transform: translateY(calc((1 - var(--card-art-t, 0)) * 56px));
+    will-change: opacity, transform;
   }
 }
 
