@@ -107,9 +107,7 @@ const FEATURE_CARDS: Array<{
 export function HomePage({ onNavigate, navbar }: HomePageProps) {
   const cardsSlotRef = useRef<HTMLDivElement | null>(null);
   const ctaSlotRef = useRef<HTMLDivElement | null>(null);
-  const wasAwayFromHeroRef = useRef(false);
   const [cardArtProgress, setCardArtProgress] = useState(0);
-  const [heroHandKey, setHeroHandKey] = useState(0);
   const [footerProgress, setFooterProgress] = useState(0);
 
   useEffect(() => {
@@ -117,17 +115,6 @@ export function HomePage({ onNavigate, navbar }: HomePageProps) {
     const check = () => {
       raf = 0;
       const vh = window.innerHeight || 1;
-      const isDesktop = window.innerWidth >= 1024;
-      const awayThreshold = isDesktop ? vh * 1.05 : vh * 0.6;
-      const returnThreshold = isDesktop ? vh * 0.55 : vh * 0.1;
-
-      if (window.scrollY >= awayThreshold) {
-        wasAwayFromHeroRef.current = true;
-      } else if (wasAwayFromHeroRef.current && window.scrollY <= returnThreshold) {
-        wasAwayFromHeroRef.current = false;
-        setHeroHandKey((k) => k + 1);
-      }
-
       const cardsEl = cardsSlotRef.current;
       if (cardsEl) {
         const top = cardsEl.getBoundingClientRect().top;
@@ -194,10 +181,7 @@ export function HomePage({ onNavigate, navbar }: HomePageProps) {
               </div>
             </div>
 
-            <HeroIllustrationScene
-              handReplayKey={heroHandKey}
-              className="order-1 flex justify-center lg:order-2 lg:justify-end [&>div]:max-w-[270px] sm:[&>div]:max-w-[330px] lg:[&>div]:max-w-[400px]"
-            />
+            <HeroIllustrationScene className="order-1 flex justify-center lg:order-2 lg:justify-end [&>div]:max-w-[270px] sm:[&>div]:max-w-[330px] lg:[&>div]:max-w-[400px]" />
           </div>
         </section>
       </div>

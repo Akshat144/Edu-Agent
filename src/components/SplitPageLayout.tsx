@@ -58,13 +58,7 @@ export function HeroManAnimation({ className = "" }: { className?: string }) {
   );
 }
 
-export function HeroIllustrationScene({
-  className = "",
-  handReplayKey = 0,
-}: {
-  className?: string;
-  handReplayKey?: number;
-}) {
+export function HeroIllustrationScene({ className = "" }: { className?: string }) {
   return (
     <div className={`relative items-end justify-end ${className}`}>
       <span
@@ -79,7 +73,7 @@ export function HeroIllustrationScene({
       />
       <div className="animate-man relative w-full max-w-[390px] xl:max-w-[430px]">
         <OrbitPlanets className="absolute left-[13%] top-[12%] z-20 h-[60px] w-[60px]" />
-        <HeroManAnimation key={handReplayKey} />
+        <HeroManAnimation />
       </div>
     </div>
   );
