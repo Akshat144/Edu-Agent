@@ -40,33 +40,19 @@ export function HeroBackgroundArcs() {
   );
 }
 
-export function HeroManAnimation({
-  className = "",
-  handExtended,
-}: {
-  className?: string;
-  handExtended?: boolean;
-}) {
-  const scrollControlled = typeof handExtended === "boolean";
-
+export function HeroManAnimation({ className = "" }: { className?: string }) {
   return (
     <div className={`relative ${className}`}>
       <img
         src="/assets/hero-man.png"
         alt="Student working on a laptop"
-        className={`${
-          scrollControlled ? "" : "man-frame-a "
-        }relative z-0 block w-full select-none object-contain`}
-        style={scrollControlled ? { opacity: handExtended ? 1 : 0 } : undefined}
+        className="man-frame-a relative z-0 block w-full select-none object-contain"
       />
       <img
         src="/assets/hero-man-folded.png"
         alt=""
         aria-hidden="true"
-        className={`${
-          scrollControlled ? "" : "man-frame-b "
-        }absolute inset-0 z-0 block w-full select-none object-contain`}
-        style={scrollControlled ? { opacity: handExtended ? 0 : 1 } : undefined}
+        className="man-frame-b absolute inset-0 z-0 block w-full select-none object-contain"
       />
     </div>
   );
@@ -74,10 +60,10 @@ export function HeroManAnimation({
 
 export function HeroIllustrationScene({
   className = "",
-  handExtended,
+  handReplayKey = 0,
 }: {
   className?: string;
-  handExtended?: boolean;
+  handReplayKey?: number;
 }) {
   return (
     <div className={`relative items-end justify-end ${className}`}>
@@ -93,7 +79,7 @@ export function HeroIllustrationScene({
       />
       <div className="animate-man relative w-full max-w-[390px] xl:max-w-[430px]">
         <OrbitPlanets className="absolute left-[13%] top-[12%] z-20 h-[60px] w-[60px]" />
-        <HeroManAnimation handExtended={handExtended} />
+        <HeroManAnimation key={handReplayKey} />
       </div>
     </div>
   );
