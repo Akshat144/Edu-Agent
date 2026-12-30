@@ -321,7 +321,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       <img
                         src={card.art}
                         alt={card.artAlt}
-                        className="pointer-events-none w-24 select-none object-contain sm:w-28 lg:w-36"
+                        className="pointer-events-none w-28 select-none object-contain sm:w-36 lg:w-52"
                       />
                     </div>
                   </div>
