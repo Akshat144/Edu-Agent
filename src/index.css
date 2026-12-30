@@ -256,6 +256,8 @@
 .loader-active .animate-drop,
 .loader-active .animate-plane,
 .loader-active .animate-man,
+.loader-active .man-frame-a,
+.loader-active .man-frame-b,
 .loader-active .page-enter {
   animation-play-state: paused !important;
 }
@@ -385,25 +387,23 @@
   animation: tabletFrameB 2.6s steps(1, end) infinite;
 }
 
-/* ── Hero man folding elbow in a natural talking gesture (locked 0px shift, continuous loop) ── */
+/* ── Hero & footer man: single load gesture from folded to extended (locked 0px shift, plays once) ── */
 @keyframes manFrameA {
-  0% { opacity: 1; }
-  50% { opacity: 0; }
+  0% { opacity: 0; }
   100% { opacity: 1; }
 }
 
 @keyframes manFrameB {
-  0% { opacity: 0; }
-  50% { opacity: 1; }
+  0% { opacity: 1; }
   100% { opacity: 0; }
 }
 
 .man-frame-a {
-  animation: manFrameA 1.6s steps(1, end) infinite;
+  animation: manFrameA 700ms steps(1, end) 200ms both;
 }
 
 .man-frame-b {
-  animation: manFrameB 1.6s steps(1, end) infinite;
+  animation: manFrameB 700ms steps(1, end) 200ms both;
 }
 
 /* ── Scroll reveal section transitions ── */
@@ -483,17 +483,17 @@
 
 @media (min-width: 1024px) {
   .reveal-slot:nth-child(1) {
-    height: 100vh;
+    height: 155vh;
   }
 
   .reveal-slot:nth-child(2) {
     margin-top: -100vh;
-    height: 200vh;
+    height: 255vh;
   }
 
   .reveal-slot:nth-child(3) {
     margin-top: -100vh;
-    height: 200vh;
+    height: 255vh;
   }
 
   .reveal-slot:nth-child(4) {

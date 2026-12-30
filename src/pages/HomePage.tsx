@@ -124,7 +124,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       if (!el) return;
       const top = el.getBoundingClientRect().top;
       const vh = window.innerHeight || 1;
-      setCardArtVisible(top <= -vh * 0.25 && top >= -vh * 1.08);
+      setCardArtVisible(top <= -vh * 0.25 && top >= -vh * 1.63);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(check);
