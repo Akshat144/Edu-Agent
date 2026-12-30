@@ -124,7 +124,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       if (!el) return;
       const top = el.getBoundingClientRect().top;
       const vh = window.innerHeight || 1;
-      setCardArtVisible(top <= -vh * 0.25 && top >= -vh * 1.63);
+      setCardArtVisible(top <= -vh * 0.25);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(check);
@@ -283,6 +283,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
       <div id="features" ref={cardsSlotRef} className="reveal-slot">
         <section className="reveal-card reveal-card-static band-gradient-reverse flex flex-col justify-start overflow-hidden rounded-b-[28px] px-5 py-10 sm:rounded-b-[64px] sm:px-8 lg:justify-end lg:rounded-b-[88px] lg:pt-20 lg:pb-0">
           <div className="relative mx-auto w-full max-w-6xl">
+            <h2 className="mb-5 font-display text-[30px] font-normal leading-tight tracking-[-0.01em] text-ink sm:mb-6 sm:text-[38px] lg:mb-7 lg:text-[44px]">
+              Everything you need to prepare
+            </h2>
             <div className="grid gap-4 md:grid-cols-3 md:gap-7">
               {FEATURE_CARDS.map((card) => (
                 <button

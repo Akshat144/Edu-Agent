@@ -399,11 +399,11 @@
 }
 
 .man-frame-a {
-  animation: manFrameA 700ms steps(1, end) 200ms both;
+  animation: manFrameA 380ms steps(1, end) 60ms both;
 }
 
 .man-frame-b {
-  animation: manFrameB 700ms steps(1, end) 200ms both;
+  animation: manFrameB 380ms steps(1, end) 60ms both;
 }
 
 /* ── Scroll reveal section transitions ── */
