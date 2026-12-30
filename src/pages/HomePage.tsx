@@ -207,7 +207,7 @@ export function HomePage({ onNavigate, navbar }: HomePageProps) {
               </div>
             </div>
 
-            <div className="relative z-10 pb-4 lg:pt-[calc(100vh+6rem)] lg:pb-[55vh]">
+            <div className="relative z-10 pb-4 lg:pt-[calc(100vh+6rem)] lg:pb-24">
               <h2 className="mb-6 font-display text-[34px] font-normal leading-[1.08] tracking-[-0.01em] text-ink sm:mb-8 sm:text-[44px] lg:mb-16 lg:text-[64px]">
                 How EduAgent works
               </h2>
