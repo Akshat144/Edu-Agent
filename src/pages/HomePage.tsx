@@ -208,11 +208,11 @@ export function HomePage({ onNavigate, navbar }: HomePageProps) {
             </div>
 
             <div className="relative z-10 pb-4 lg:pt-[calc(100vh+6rem)] lg:pb-24">
-              <h2 className="mb-6 font-display text-[32px] font-normal leading-[1.08] tracking-[-0.01em] text-ink sm:mb-8 sm:text-[40px] lg:mb-14 lg:text-[52px]">
+              <h2 className="mb-5 font-display text-[30px] font-normal leading-[1.08] tracking-[-0.01em] text-ink sm:mb-7 sm:text-[36px] lg:mb-12 lg:text-[44px]">
                 How EduAgent works
               </h2>
 
-              <div className="relative space-y-5 lg:space-y-20">
+              <div className="relative space-y-4 lg:space-y-16">
                 {STEPS.map((step, i) => (
                   <div
                     key={step.num}
@@ -222,17 +222,17 @@ export function HomePage({ onNavigate, navbar }: HomePageProps) {
                   >
                     <button
                       onClick={() => onNavigate(step.page)}
-                      className="flex w-full items-center gap-4 rounded-2xl border border-line/80 bg-white px-4 py-4 text-left shadow-[0_6px_16px_rgba(22,60,72,0.06)] lg:items-start lg:gap-5 lg:border-0 lg:bg-transparent lg:p-2 lg:shadow-none"
+                      className="flex w-full items-center gap-4 rounded-2xl border border-line/80 bg-white px-4 py-3.5 text-left shadow-[0_6px_16px_rgba(22,60,72,0.06)] lg:items-start lg:gap-4 lg:border-0 lg:bg-transparent lg:p-1.5 lg:shadow-none"
                     >
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#368da1] font-condensed text-[15px] font-bold text-white lg:mt-1 lg:h-12 lg:w-12 lg:rounded-[48%_52%_58%_42%/52%_44%_56%_48%] lg:text-[20px]">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#368da1] font-condensed text-[14px] font-bold text-white lg:mt-0.5 lg:h-11 lg:w-11 lg:rounded-[48%_52%_58%_42%/52%_44%_56%_48%] lg:text-[17px]">
                         {step.num}
                       </span>
 
                       <div className="min-w-0 flex-1">
-                        <h3 className="text-[18px] font-semibold leading-[1.2] text-ink sm:text-[21px] lg:text-[28px]">
+                        <h3 className="text-[16px] font-semibold leading-[1.2] text-ink sm:text-[19px] lg:text-[23px]">
                           {step.title}
                         </h3>
-                        <p className="mt-1.5 max-w-xl text-[14px] leading-[1.5] text-secondary sm:text-[15.5px] lg:mt-2.5 lg:text-[20px]">
+                        <p className="mt-1 max-w-xl text-[13px] leading-[1.5] text-secondary sm:text-[14.5px] lg:mt-2 lg:text-[16px]">
                           {step.description}
                         </p>
                       </div>
