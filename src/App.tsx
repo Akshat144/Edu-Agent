@@ -34,9 +34,18 @@ export function App() {
       }`}
     >
       <PageLoader onRevealStart={handleRevealStart} />
-      <Navbar activePage={page} onNavigate={(p) => handleNavigate(p)} />
+      {page !== "home" && (
+        <Navbar activePage={page} onNavigate={(p) => handleNavigate(p)} />
+      )}
       <main key={page} className="page-enter">
-        {page === "home" && <HomePage onNavigate={handleNavigate} />}
+        {page === "home" && (
+          <HomePage
+            onNavigate={handleNavigate}
+            navbar={
+              <Navbar activePage={page} onNavigate={(p) => handleNavigate(p)} />
+            }
+          />
+        )}
         {page === "research" && <ResearchPage initialTopic={initialTopic} />}
         {page === "technical" && <TechnicalPage />}
         {page === "hr" && <HrPage />}

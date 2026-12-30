@@ -11,26 +11,19 @@ import type { PageId } from "../types";
 
 interface HomePageProps {
   onNavigate: (page: PageId, initialTopic?: string) => void;
+  navbar?: React.ReactNode;
 }
 
-function useReveal<T extends HTMLElement>(threshold = 0.08) {
-  const ref = useRef<T | null>(null);
-  const [visible, setVisible] = useState(false);
+function clamp01(value: number) {
+  return Math.min(1, Math.max(0, value));
+}
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setVisible(entry.isIntersecting);
-      },
-      { threshold, rootMargin: "0px 0px -30px 0px" }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [threshold]);
+function segmentProgress(p: number, start: number, end: number) {
+  return clamp01((p - start) / (end - start));
+}
 
-  return { ref, visible };
+function easeOutCubic(t: number) {
+  return 1 - Math.pow(1 - t, 3);
 }
 
 const STEPS: Array<{
@@ -111,20 +104,34 @@ const FEATURE_CARDS: Array<{
   },
 ];
 
-export function HomePage({ onNavigate }: HomePageProps) {
-  const cta = useReveal<HTMLElement>(0.2);
+export function HomePage({ onNavigate, navbar }: HomePageProps) {
   const cardsSlotRef = useRef<HTMLDivElement | null>(null);
+  const ctaSlotRef = useRef<HTMLDivElement | null>(null);
   const [cardArtVisible, setCardArtVisible] = useState(false);
+  const [footerProgress, setFooterProgress] = useState(0);
 
   useEffect(() => {
     let raf = 0;
     const check = () => {
       raf = 0;
-      const el = cardsSlotRef.current;
-      if (!el) return;
-      const top = el.getBoundingClientRect().top;
       const vh = window.innerHeight || 1;
-      setCardArtVisible(top <= -vh * 0.1);
+      const cardsEl = cardsSlotRef.current;
+      if (cardsEl) {
+        const top = cardsEl.getBoundingClientRect().top;
+        setCardArtVisible(top <= -vh * 0.1);
+      }
+
+      const footerEl = ctaSlotRef.current;
+      if (footerEl) {
+        const top = footerEl.getBoundingClientRect().top;
+        if (window.innerWidth >= 1024) {
+          // On desktop, footer slot starts at y=0 as Card 3 begins lifting and finishes at -380px
+          setFooterProgress(clamp01(-top / 380));
+        } else {
+          // On mobile/tablet, scrub as the footer enters from the bottom of the viewport
+          setFooterProgress(clamp01((vh - top) / 360));
+        }
+      }
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(check);
@@ -139,11 +146,18 @@ export function HomePage({ onNavigate }: HomePageProps) {
     };
   }, []);
 
+  const footerTextT = easeOutCubic(segmentProgress(footerProgress, 0.04, 0.72));
+  const leafLeftT = easeOutCubic(segmentProgress(footerProgress, 0.1, 0.78));
+  const leafRightT = easeOutCubic(segmentProgress(footerProgress, 0.2, 0.85));
+  const planeT = easeOutCubic(segmentProgress(footerProgress, 0.3, 0.95));
+  const popT = easeOutCubic(segmentProgress(footerProgress, 0.45, 1));
+
   return (
     <div className="reveal-wrapper bg-cream text-ink">
-      {/* Card 1 (z-index: 4): Hero — pure full-screen on mobile; exact c27133a Hero + Numbers on laptop */}
+      {/* Card 1 (z-index: 4): Hero — navbar lives inside so both stay locked together on scroll */}
       <div className="reveal-slot">
         <section className="reveal-card hero-gradient flex flex-col justify-between overflow-hidden rounded-b-[36px] pt-[92px] pb-8 sm:rounded-b-[64px] sm:pt-28 sm:pb-10 lg:rounded-b-[88px] lg:pt-24 lg:pb-8">
+          {navbar}
           <HeroBackgroundArcs />
 
           <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-6 px-6 sm:px-8 lg:grid-cols-[1.06fr_0.94fr]">
@@ -176,18 +190,18 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <section className="reveal-card-syllabus reveal-card-static flex items-start rounded-b-[28px] bg-cream px-5 py-10 sm:rounded-b-[64px] sm:px-8 lg:rounded-b-[88px] lg:py-0">
           <div className="mx-auto grid w-full max-w-6xl items-center gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-stretch lg:gap-12">
             <div className="flex justify-center rounded-3xl bg-peach/20 px-4 pt-4 pb-0 lg:block lg:rounded-none lg:bg-transparent lg:p-0">
-              <div className="relative w-full max-w-[290px] sm:max-w-[360px] lg:sticky lg:top-0 lg:flex lg:h-screen lg:max-w-none lg:items-end lg:justify-start lg:pointer-events-none">
-                <div className="relative w-full lg:max-w-[600px]">
+              <div className="relative w-full max-w-[340px] sm:max-w-[430px] lg:sticky lg:top-0 lg:flex lg:h-screen lg:max-w-none lg:items-end lg:justify-start lg:pointer-events-none">
+                <div className="relative w-full lg:-ml-[16%] lg:w-[128%] lg:max-w-[720px]">
                   <img
                     src="/assets/syllabus-woman-up.png"
                     alt="Learner raising hand toward tablet"
-                    className="woman-frame-a block w-full select-none object-contain object-bottom lg:max-h-[88vh]"
+                    className="woman-frame-a block w-full select-none object-contain object-bottom lg:max-h-[92vh]"
                   />
                   <img
                     src="/assets/syllabus-woman-click.png"
                     alt=""
                     aria-hidden="true"
-                    className="woman-frame-b absolute inset-0 block w-full select-none object-contain object-bottom lg:max-h-[88vh]"
+                    className="woman-frame-b absolute inset-0 block w-full select-none object-contain object-bottom lg:max-h-[92vh]"
                   />
                 </div>
               </div>
@@ -332,12 +346,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </section>
       </div>
 
-      {/* Card 4 (z-index: 1): Footer / Closing Brand Band — exact c27133a on laptop, clean no-capsule on mobile */}
-      <div className="reveal-slot">
-        <section
-          ref={cta.ref}
-          className="reveal-card-footer hero-gradient relative flex items-end overflow-hidden px-6 pt-8 pb-0 sm:px-10 sm:pt-10"
-        >
+      {/* Card 4 (z-index: 1): Footer / Closing Brand Band — animations scrub reversibly with scroll */}
+      <div ref={ctaSlotRef} className="reveal-slot">
+        <section className="reveal-card-footer hero-gradient relative flex items-end overflow-hidden px-6 pt-8 pb-0 sm:px-10 sm:pt-10">
           {/* Subtle decorative rings on mobile/tablet background */}
           <span
             className="pointer-events-none -right-20 -top-20 h-60 w-60 rounded-full border border-white/15 lg:hidden"
@@ -352,9 +363,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
           <div className="relative z-10 mx-auto grid w-full max-w-6xl items-end gap-6 lg:grid-cols-[1.08fr_0.92fr] lg:gap-8">
             <div
-              className={`reveal-up flex flex-col items-start gap-4 py-8 sm:py-10 ${
-                cta.visible ? "is-visible" : ""
-              }`}
+              className="flex flex-col items-start gap-4 py-8 will-change-transform sm:py-10"
+              style={{
+                opacity: footerTextT,
+                transform: `translateY(${((1 - footerTextT) * 56).toFixed(2)}px) scale(${(
+                  0.98 +
+                  0.02 * footerTextT
+                ).toFixed(4)})`,
+              }}
             >
               <div className="flex w-full items-end justify-between gap-4 pb-3">
                 <div className="space-y-2.5">
@@ -411,40 +427,65 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <img
                 src="/assets/paper-plane.png"
                 alt=""
-                className={`cta-plane pointer-events-none absolute left-4 top-6 z-20 w-16 select-none ${
-                  cta.visible ? "is-visible" : ""
-                }`}
+                className="pointer-events-none absolute left-4 top-6 z-20 w-16 select-none will-change-transform"
+                style={{
+                  opacity: planeT,
+                  transform: `translate(${(-(1 - planeT) * 90).toFixed(2)}px, ${(
+                    (1 - planeT) *
+                    55
+                  ).toFixed(2)}px) rotate(${(-(1 - planeT) * 18).toFixed(
+                    2
+                  )}deg) scale(${(0.8 + 0.2 * planeT).toFixed(4)})`,
+                }}
               />
 
               <span
-                className={`cta-pop absolute left-8 top-36 z-10 h-4 w-4 rounded-full bg-peach ${
-                  cta.visible ? "is-visible" : ""
-                }`}
+                className="absolute left-8 top-36 z-10 h-4 w-4 rounded-full bg-peach will-change-transform"
+                style={{
+                  opacity: popT,
+                  transform: `scale(${popT.toFixed(4)})`,
+                }}
                 aria-hidden="true"
               />
               <span
-                className={`cta-pop absolute left-16 top-48 z-10 h-2.5 w-2.5 rounded-full bg-ink ${
-                  cta.visible ? "is-visible" : ""
-                }`}
+                className="absolute left-16 top-48 z-10 h-2.5 w-2.5 rounded-full bg-ink will-change-transform"
+                style={{
+                  opacity: popT,
+                  transform: `scale(${popT.toFixed(4)})`,
+                }}
                 aria-hidden="true"
               />
               <span
-                className={`cta-pop absolute right-10 top-8 z-10 h-4 w-4 rounded-full border-2 border-ink ${
-                  cta.visible ? "is-visible" : ""
-                }`}
+                className="absolute right-10 top-8 z-10 h-4 w-4 rounded-full border-2 border-ink will-change-transform"
+                style={{
+                  opacity: popT,
+                  transform: `scale(${popT.toFixed(4)})`,
+                }}
                 aria-hidden="true"
               />
 
               <div
-                className={`cta-leaf-left absolute bottom-0 left-10 z-0 h-[150px] w-[120px] rounded-tl-[100px] rounded-tr-[36px] border border-ink/50 bg-peach ${
-                  cta.visible ? "is-visible" : ""
-                }`}
+                className="absolute bottom-0 left-10 z-0 h-[150px] w-[120px] rounded-tl-[100px] rounded-tr-[36px] border border-ink/50 bg-peach will-change-transform"
+                style={{
+                  opacity: leafLeftT,
+                  transform: `translateX(${((1 - leafLeftT) * 48).toFixed(
+                    2
+                  )}px) translateY(${((1 - leafLeftT) * 30).toFixed(
+                    2
+                  )}px) scale(${(0.6 + 0.4 * leafLeftT).toFixed(4)})`,
+                }}
                 aria-hidden="true"
               />
               <div
-                className={`cta-leaf-right absolute bottom-0 right-8 z-0 h-[195px] w-[130px] rounded-tl-[52px] rounded-tr-[96px] border border-ink/50 bg-peach ${
-                  cta.visible ? "is-visible" : ""
-                }`}
+                className="absolute bottom-0 right-8 z-0 h-[195px] w-[130px] rounded-tl-[52px] rounded-tr-[96px] border border-ink/50 bg-peach will-change-transform"
+                style={{
+                  opacity: leafRightT,
+                  transform: `translateX(${(-(1 - leafRightT) * 48).toFixed(
+                    2
+                  )}px) translateY(${((1 - leafRightT) * 30).toFixed(
+                    2
+                  )}px) scale(${(0.6 + 0.4 * leafRightT).toFixed(4)})`,
+                }}
                 aria-hidden="true"
               />
 
