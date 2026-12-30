@@ -638,6 +638,8 @@
     padding: 0.25in 0.22in;
     font-size: 8.6pt;
     min-height: 520px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 }
 

@@ -92,7 +92,7 @@ export function ResumePage() {
   }
 
   return (
-    <div className="hero-gradient min-h-screen pb-12 print:min-h-0 print:bg-white print:bg-none print:pb-0 print-only-full">
+    <div className="hero-gradient min-h-screen overflow-x-clip pb-12 print:min-h-0 print:bg-white print:bg-none print:pb-0 print-only-full">
       <PageHeader
         eyebrow="ATS Resume Builder"
         title="Single-page navy serif resume"
@@ -124,11 +124,11 @@ export function ResumePage() {
         }
       />
 
-      <div className="relative z-10 mx-auto max-w-[1520px] px-5 sm:px-8 print-only-full">
+      <div className="relative z-10 mx-auto max-w-[1520px] px-4 sm:px-8 print-only-full">
         <div className="grid gap-6 xl:grid-cols-[minmax(380px,460px)_1fr] print-only-full">
         {/* Left: Editor Panel */}
-        <div className="no-print space-y-4">
-          <div className="panel space-y-3 p-5">
+        <div className="no-print min-w-0 space-y-4">
+          <div className="panel space-y-3 p-4 sm:p-5">
             <div className="text-xs font-bold uppercase tracking-[0.1em] text-teal">
               Tailor with AI
             </div>
@@ -167,55 +167,55 @@ export function ResumePage() {
             {notice && <p className="alert-info px-3 py-2 text-xs">{notice}</p>}
           </div>
 
-          <div className="panel space-y-2.5 p-5">
+          <div className="panel space-y-2.5 p-4 sm:p-5">
             <div className="text-xs font-bold uppercase tracking-[0.1em] text-teal">
               Header & contact
             </div>
-            <div className="grid gap-2 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <input
-                className="field px-3 py-2 text-xs sm:col-span-2"
+                className="field min-w-0 w-full px-3 py-2 text-xs sm:col-span-2"
                 placeholder="Full name"
                 value={resume.name}
                 onChange={(e) => setResume({ ...resume, name: e.target.value })}
               />
               <input
-                className="field px-3 py-2 text-xs sm:col-span-2"
+                className="field min-w-0 w-full px-3 py-2 text-xs sm:col-span-2"
                 placeholder="Headline (e.g. Computer Science Undergraduate)"
                 value={resume.subtitle}
                 onChange={(e) => setResume({ ...resume, subtitle: e.target.value })}
               />
               <input
-                className="field px-3 py-2 text-xs"
+                className="field min-w-0 w-full px-3 py-2 text-xs"
                 placeholder="City, Country"
                 value={resume.location}
                 onChange={(e) => setResume({ ...resume, location: e.target.value })}
               />
               <input
-                className="field px-3 py-2 text-xs"
+                className="field min-w-0 w-full px-3 py-2 text-xs"
                 placeholder="Phone"
                 value={resume.phone}
                 onChange={(e) => setResume({ ...resume, phone: e.target.value })}
               />
               <input
-                className="field px-3 py-2 text-xs sm:col-span-2"
+                className="field min-w-0 w-full px-3 py-2 text-xs sm:col-span-2"
                 placeholder="Email"
                 value={resume.email}
                 onChange={(e) => setResume({ ...resume, email: e.target.value })}
               />
               <input
-                className="field px-3 py-2 text-xs"
+                className="field min-w-0 w-full px-3 py-2 text-xs"
                 placeholder="LinkedIn URL"
                 value={resume.linkedin}
                 onChange={(e) => setResume({ ...resume, linkedin: e.target.value })}
               />
               <input
-                className="field px-3 py-2 text-xs"
+                className="field min-w-0 w-full px-3 py-2 text-xs"
                 placeholder="GitHub URL"
                 value={resume.github}
                 onChange={(e) => setResume({ ...resume, github: e.target.value })}
               />
               <input
-                className="field px-3 py-2 text-xs sm:col-span-2"
+                className="field min-w-0 w-full px-3 py-2 text-xs sm:col-span-2"
                 placeholder="Portfolio URL (optional)"
                 value={resume.portfolio}
                 onChange={(e) => setResume({ ...resume, portfolio: e.target.value })}
@@ -223,7 +223,7 @@ export function ResumePage() {
             </div>
           </div>
 
-          <div className="panel space-y-2 p-5">
+          <div className="panel space-y-2 p-4 sm:p-5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-[0.1em] text-teal">
                 Professional summary
@@ -250,7 +250,7 @@ export function ResumePage() {
             />
           </div>
 
-          <div className="panel space-y-3 p-5">
+          <div className="panel space-y-3 p-4 sm:p-5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-[0.1em] text-teal">
                 Education
@@ -288,7 +288,7 @@ export function ResumePage() {
                   </button>
                 </div>
                 <input
-                  className="field w-full px-2.5 py-1.5 text-xs"
+                  className="field min-w-0 w-full px-2.5 py-1.5 text-xs"
                   placeholder="Institution, City"
                   value={edu.institution}
                   onChange={(e) => {
@@ -298,7 +298,7 @@ export function ResumePage() {
                   }}
                 />
                 <input
-                  className="field w-full px-2.5 py-1.5 text-xs"
+                  className="field min-w-0 w-full px-2.5 py-1.5 text-xs"
                   placeholder="Degree & major"
                   value={edu.degree}
                   onChange={(e) => {
@@ -307,9 +307,9 @@ export function ResumePage() {
                     setResume({ ...resume, education: next });
                   }}
                 />
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   <input
-                    className="field px-2.5 py-1.5 text-xs"
+                    className="field min-w-0 w-full px-2.5 py-1.5 text-xs"
                     placeholder="Start – End"
                     value={edu.dates}
                     onChange={(e) => {
@@ -319,7 +319,7 @@ export function ResumePage() {
                     }}
                   />
                   <input
-                    className="field px-2.5 py-1.5 text-xs"
+                    className="field min-w-0 w-full px-2.5 py-1.5 text-xs"
                     placeholder="CGPA / GPA"
                     value={edu.details}
                     onChange={(e) => {
@@ -333,7 +333,7 @@ export function ResumePage() {
             ))}
           </div>
 
-          <div className="panel space-y-2.5 p-5">
+          <div className="panel space-y-2.5 p-4 sm:p-5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-[0.1em] text-teal">
                 Skills
@@ -352,9 +352,12 @@ export function ResumePage() {
               </button>
             </div>
             {resume.skills.map((skill, i) => (
-              <div key={i} className="grid grid-cols-[120px_1fr_auto] items-center gap-2">
+              <div
+                key={i}
+                className="grid grid-cols-[1fr_auto] items-center gap-2 sm:grid-cols-[120px_1fr_auto]"
+              >
                 <input
-                  className="field px-2.5 py-1.5 text-xs"
+                  className="field col-span-2 min-w-0 w-full px-2.5 py-1.5 text-xs sm:col-span-1"
                   placeholder="Category"
                   value={skill.category}
                   onChange={(e) => {
@@ -364,7 +367,7 @@ export function ResumePage() {
                   }}
                 />
                 <input
-                  className="field px-2.5 py-1.5 text-xs"
+                  className="field min-w-0 w-full px-2.5 py-1.5 text-xs"
                   placeholder="Comma-separated skills"
                   value={skill.items}
                   onChange={(e) => {
@@ -389,7 +392,7 @@ export function ResumePage() {
             ))}
           </div>
 
-          <div className="panel space-y-3 p-5">
+          <div className="panel space-y-3 p-4 sm:p-5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-[0.1em] text-teal">
                 Work experience
@@ -427,7 +430,7 @@ export function ResumePage() {
                   </button>
                 </div>
                 <input
-                  className="field w-full px-2.5 py-1.5 text-xs"
+                  className="field min-w-0 w-full px-2.5 py-1.5 text-xs"
                   placeholder="Role"
                   value={exp.role}
                   onChange={(e) => {
@@ -436,9 +439,9 @@ export function ResumePage() {
                     setResume({ ...resume, experience: next });
                   }}
                 />
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   <input
-                    className="field px-2.5 py-1.5 text-xs"
+                    className="field min-w-0 w-full px-2.5 py-1.5 text-xs"
                     placeholder="Company"
                     value={exp.company}
                     onChange={(e) => {
@@ -448,7 +451,7 @@ export function ResumePage() {
                     }}
                   />
                   <input
-                    className="field px-2.5 py-1.5 text-xs"
+                    className="field min-w-0 w-full px-2.5 py-1.5 text-xs"
                     placeholder="Dates"
                     value={exp.dates}
                     onChange={(e) => {
@@ -460,7 +463,7 @@ export function ResumePage() {
                 </div>
                 <textarea
                   rows={3}
-                  className="field w-full resize-y px-2.5 py-1.5 text-xs"
+                  className="field min-w-0 w-full resize-y px-2.5 py-1.5 text-xs"
                   placeholder="One bullet point per line"
                   value={exp.bullets.join("\n")}
                   onChange={(e) => {
@@ -470,7 +473,7 @@ export function ResumePage() {
                   }}
                 />
                 <input
-                  className="field w-full px-2.5 py-1.5 text-xs"
+                  className="field min-w-0 w-full px-2.5 py-1.5 text-xs"
                   placeholder="Technologies"
                   value={exp.technologies}
                   onChange={(e) => {
@@ -483,7 +486,7 @@ export function ResumePage() {
             ))}
           </div>
 
-          <div className="panel space-y-3 p-5">
+          <div className="panel space-y-3 p-4 sm:p-5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-[0.1em] text-teal">
                 Projects
@@ -527,9 +530,9 @@ export function ResumePage() {
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
                 </div>
-                <div className="grid grid-cols-[1fr_110px] gap-2">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_110px]">
                   <input
-                    className="field px-2.5 py-1.5 text-xs"
+                    className="field min-w-0 w-full px-2.5 py-1.5 text-xs"
                     placeholder="Project title"
                     value={proj.title}
                     onChange={(e) => {
@@ -539,7 +542,7 @@ export function ResumePage() {
                     }}
                   />
                   <input
-                    className="field px-2.5 py-1.5 text-xs"
+                    className="field min-w-0 w-full px-2.5 py-1.5 text-xs"
                     placeholder="Date"
                     value={proj.dates}
                     onChange={(e) => {
@@ -549,9 +552,9 @@ export function ResumePage() {
                     }}
                   />
                 </div>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   <input
-                    className="field px-2.5 py-1.5 text-xs"
+                    className="field min-w-0 w-full px-2.5 py-1.5 text-xs"
                     placeholder="GitHub link"
                     value={proj.githubUrl}
                     onChange={(e) => {
@@ -561,7 +564,7 @@ export function ResumePage() {
                     }}
                   />
                   <input
-                    className="field px-2.5 py-1.5 text-xs"
+                    className="field min-w-0 w-full px-2.5 py-1.5 text-xs"
                     placeholder="Live URL (optional)"
                     value={proj.liveUrl}
                     onChange={(e) => {
@@ -573,7 +576,7 @@ export function ResumePage() {
                 </div>
                 <textarea
                   rows={3}
-                  className="field w-full resize-y px-2.5 py-1.5 text-xs"
+                  className="field min-w-0 w-full resize-y px-2.5 py-1.5 text-xs"
                   placeholder="One bullet point per line"
                   value={proj.bullets.join("\n")}
                   onChange={(e) => {
@@ -583,7 +586,7 @@ export function ResumePage() {
                   }}
                 />
                 <input
-                  className="field w-full px-2.5 py-1.5 text-xs"
+                  className="field min-w-0 w-full px-2.5 py-1.5 text-xs"
                   placeholder="Technologies"
                   value={proj.technologies}
                   onChange={(e) => {
@@ -596,13 +599,13 @@ export function ResumePage() {
             ))}
           </div>
 
-          <div className="panel space-y-2 p-5">
+          <div className="panel space-y-2 p-4 sm:p-5">
             <span className="text-xs font-bold uppercase tracking-[0.1em] text-teal">
               Achievements
             </span>
             <textarea
               rows={3}
-              className="field w-full resize-y px-2.5 py-1.5 text-xs"
+              className="field min-w-0 w-full resize-y px-2.5 py-1.5 text-xs"
               placeholder="One achievement per line"
               value={resume.achievements.join("\n")}
               onChange={(e) =>
@@ -611,13 +614,13 @@ export function ResumePage() {
             />
           </div>
 
-          <div className="panel space-y-2 p-5">
+          <div className="panel space-y-2 p-4 sm:p-5">
             <span className="text-xs font-bold uppercase tracking-[0.1em] text-teal">
               Certifications
             </span>
             <textarea
               rows={3}
-              className="field w-full resize-y px-2.5 py-1.5 text-xs"
+              className="field min-w-0 w-full resize-y px-2.5 py-1.5 text-xs"
               placeholder="One certification per line"
               value={resume.certifications.map((c) => c.text).join("\n")}
               onChange={(e) =>
@@ -628,7 +631,7 @@ export function ResumePage() {
               }
             />
             <input
-              className="field w-full px-2.5 py-1.5 text-xs"
+              className="field min-w-0 w-full px-2.5 py-1.5 text-xs"
               placeholder="Verification URL (optional)"
               value={resume.certificationsVerifyUrl}
               onChange={(e) =>
@@ -639,7 +642,7 @@ export function ResumePage() {
         </div>
 
         {/* Right: Live Printable Preview */}
-        <div className="overflow-x-auto pb-8 print-only-full">
+        <div className="min-w-0 overflow-x-auto pb-8 print-only-full">
           <ResumePreview data={resume} />
         </div>
         </div>
