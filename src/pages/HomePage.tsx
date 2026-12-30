@@ -177,17 +177,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <div className="mx-auto grid w-full max-w-6xl items-center gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-stretch lg:gap-12">
             <div className="flex justify-center rounded-3xl bg-peach/20 px-4 pt-4 pb-0 lg:block lg:rounded-none lg:bg-transparent lg:p-0">
               <div className="relative w-full max-w-[290px] sm:max-w-[360px] lg:sticky lg:top-0 lg:flex lg:h-screen lg:max-w-none lg:items-end lg:justify-start lg:pointer-events-none">
-                <div className="relative w-full lg:max-w-[540px]">
+                <div className="relative w-full lg:max-w-[600px]">
                   <img
                     src="/assets/syllabus-woman-up.png"
                     alt="Learner raising hand toward tablet"
-                    className="woman-frame-a block w-full select-none object-contain object-bottom lg:max-h-[82vh]"
+                    className="woman-frame-a block w-full select-none object-contain object-bottom lg:max-h-[88vh]"
                   />
                   <img
                     src="/assets/syllabus-woman-click.png"
                     alt=""
                     aria-hidden="true"
-                    className="woman-frame-b absolute inset-0 block w-full select-none object-contain object-bottom lg:max-h-[82vh]"
+                    className="woman-frame-b absolute inset-0 block w-full select-none object-contain object-bottom lg:max-h-[88vh]"
                   />
                 </div>
               </div>
